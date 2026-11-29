@@ -270,7 +270,7 @@ const FONT_BODY = "'Work Sans', sans-serif";
 // Affiché en petit sur l'écran d'accueil pour diagnostiquer facilement si un appareil tourne
 // sur une vieille version mise en cache — à incrémenter à chaque déploiement, en même temps
 // que CACHE_NAME dans sw.js.
-const APP_VERSION = "108";
+const APP_VERSION = "109";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -13157,6 +13157,200 @@ const STREAMING_ACCENT = "#9146FF";
 const ATELIER_SRC = "./streaming/atelier.html?v=6";
 const ATELIER_KEYS = ["pokelote-atelier-v1", "pokelote-atelier-v1-mascot"];
 
+// Plan de la semaine des lives (skill « planning-lives-pokelote », demande de Clément du 29/11/2026) :
+// tableau, listes à cocher par jour (cochées dans window.storage « pokelote-plan-<cle> », donc synchronisées
+// entre appareils), textes prêts à copier et annonce de la semaine. Horaires = agenda Google du 29/11 (Anno à
+// 15h30, GTA jeudi à 22h après le foot, arrêt avant 23h les veilles de lever tôt). Numéros d'épisode et pseudo
+// TikTok inconnus : laissés « [à compléter] ».
+const STREAM_PLAN = {
+  cle: "2026-11-29",
+  titre: "Plan de la semaine du 29/11",
+  jours: [
+    { date: "2026-11-29", nom: "Dimanche", court: "Dim 29/11", anno: "15h30", annoFin: "17h30", gta: "20h30", gtaFin: "22h30", remarque: "Arrêt 22h30, coucher 23h : observation en classe lundi 8h30." },
+    { date: "2026-11-30", nom: "Lundi", court: "Lun 30/11", gta: "20h30", gtaFin: "22h45", remarque: "Apesanteur mardi 8h : tout éteint à 23h." },
+    { date: "2026-12-01", nom: "Mardi", court: "Mar 01/12", anno: "15h30", annoFin: "17h30", remarque: "Retour d'Apesanteur à 15h15. Soirée OFF (foot 19h30), coucher 23h." },
+    { date: "2026-12-02", nom: "Mercredi", court: "Mer 02/12", gta: "21h30", gtaFin: "00h30", remarque: "Muscu 15h30, prépa 17h." },
+    { date: "2026-12-03", nom: "Jeudi", court: "Jeu 03/12", anno: "15h30", annoFin: "17h30", gta: "22h", gtaFin: "00h30", remarque: "Foot 19h30–21h30, GTA décalé à 22h." },
+    { date: "2026-12-04", nom: "Vendredi", court: "Ven 04/12", anno: "15h30", annoFin: "17h30", gta: "21h", gtaFin: "00h", remarque: "" },
+    { date: "2026-12-05", nom: "Samedi", court: "Sam 05/12", anno: "15h30", annoFin: "17h30", gta: "21h", gtaFin: "00h", remarque: "" },
+    { date: "2026-12-06", nom: "Dimanche", court: "Dim 06/12", anno: "15h30", annoFin: "17h30", gta: "21h", gtaFin: "00h", remarque: "" },
+  ],
+};
+const STREAM_JEUX = {
+  anno: {
+    nom: "Anno 1800",
+    titre: "Anno 1800 | Campagne – Ép. [N] : [titre, ex. « On agrandit le port »]",
+    tags: ["Français", "Anno1800", "Stratégie", "CityBuilder", "Gestion", "Simulation", "Chill", "SansWebcam", "AprèsMidiStratégie", "Communauté"],
+    dix: "Live dans 10 minutes ! Après-midi stratégie sur Anno 1800 : on fait tourner l'économie et on agrandit la ville. Ramène ton café, on t'attend. twitch.tv/pokelote",
+    legende: "[le moment du clip] — extrait de l'après-midi stratégie sur Anno 1800. Le live complet est sur Twitch (lien en bio).",
+  },
+  gta: {
+    nom: "GTA RP",
+    titre: "Dominique Santoni | Épisode [N] : [titre, ex. « Retour en ville »] | GTA RP Reroll",
+    tags: ["Français", "GTARP", "GTA5", "RolePlay", "RP", "Histoire", "Soirée", "SansWebcam", "Chill", "Communauté"],
+    dix: "Live dans 10 minutes ! Soirée RP sur GTA : de nouvelles galères en ville, on n'attend plus que toi. twitch.tv/pokelote",
+    legende: "[le moment du clip] — extrait de la soirée GTA RP d'hier. Le live complet est sur Twitch (lien en bio).",
+  },
+};
+
+function streamPlanLives() {
+  const out = [];
+  STREAM_PLAN.jours.forEach((j) => {
+    if (j.anno) out.push({ j, jeu: "anno", h: j.anno });
+    if (j.gta) out.push({ j, jeu: "gta", h: j.gta });
+  });
+  return out;
+}
+
+function streamPlanTaches(j) {
+  const lives = [j.anno && "anno", j.gta && "gta"].filter(Boolean);
+  const t = [["veille", "Veille ou matin : titre + tags prêts pour " + lives.map((k) => STREAM_JEUX[k].nom).join(" et ") + " ; annonce du planning du jour (Discord + story Instagram)"]];
+  lives.forEach((k, i) => {
+    const n = STREAM_JEUX[k].nom;
+    const h = k === "anno" ? j.anno : j.gta;
+    if (i > 0) t.push([k + "-pause", "Entre les deux lives : vraie pause (manger, bouger), PC qui souffle"]);
+    t.push([k + "-1h", `1 h avant ${n} (${h}) : OBS ouvert, musique et alertes sur la piste 1, enregistrement local piste 2, test d'alerte, espace disque, playlist`]);
+    t.push([k + "-10", `10 min avant ${n} : post « live dans 10 minutes » (Discord + story)`]);
+    t.push([k + "-pendant", `Pendant ${n} : rappel réseaux toutes les 30–45 min, clips des bons moments, une pause, raid de fin`]);
+    t.push([k + "-apres", `Juste après ${n} : fichier local vérifié, post de fin sur Discord avec un clip`]);
+  });
+  t.push(["24h", "Dans les 24 h : export YouTube de " + (lives.length > 1 ? "chaque VOD" : "la VOD") + " (vérifier les doublons) + un clip court Instagram / TikTok"]);
+  t.push(["semaine", "Dans la semaine : télécharger " + (lives.length > 1 ? "les VOD" : "la VOD") + " sur le PC (les rediffusions Twitch expirent au bout de 14 jours)"]);
+  return t;
+}
+
+function streamPlanAnnonce() {
+  const lignes = STREAM_PLAN.jours.map((j) => {
+    const p = [];
+    if (j.anno) p.push(`${j.anno} Anno 1800`);
+    if (j.gta) p.push(`${j.gta} GTA RP`);
+    return `${j.court} : ${p.join(" · ")}`;
+  });
+  return {
+    discord: `📅 Le programme de la semaine sur la chaîne !\n\n${lignes.join("\n")}\n\nAprès-midi stratégie sur Anno, soirées RP sur GTA. Le mardi soir, c'est relâche. On se retrouve sur twitch.tv/pokelote, et les rediffs arrivent sur YouTube.`,
+    instagram: `Le programme de la semaine 🐧\n${lignes.join("\n")}\nStratégie l'après-midi, RP le soir. Lien Twitch en bio, les clips sur TikTok [pseudo à compléter].`,
+  };
+}
+
+function CopyBloc({ label, texte }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <div style={{ marginBottom: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+        <span style={{ fontSize: 12, color: COLORS.muted, textTransform: "uppercase", letterSpacing: 0.4 }}>{label}</span>
+        <button
+          onClick={() => navigator.clipboard && navigator.clipboard.writeText(texte).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); })}
+          style={{ marginLeft: "auto", background: ok ? COLORS.checked : STREAMING_ACCENT, color: "white", border: "none", borderRadius: 6, padding: "3px 10px", fontSize: 12, cursor: "pointer" }}
+        >
+          {ok ? "Copié" : "Copier"}
+        </button>
+      </div>
+      <div style={{ whiteSpace: "pre-wrap", background: COLORS.track, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "8px 10px", fontSize: 13.5, color: COLORS.text }}>{texte}</div>
+    </div>
+  );
+}
+
+function StreamPlanSemaine() {
+  const cle = "pokelote-plan-" + STREAM_PLAN.cle;
+  const [fait, setFait] = useState({});
+  const [ouvert, setOuvert] = useState(true);
+  const [onglet, setOnglet] = useState("semaine");
+  useEffect(() => {
+    window.storage.get(cle).then((r) => r && r.value && setFait(JSON.parse(r.value))).catch(() => {});
+  }, []);
+  const coche = (id) =>
+    setFait((f) => {
+      const n = { ...f, [id]: !f[id] };
+      window.storage.set(cle, JSON.stringify(n)).catch(() => {});
+      return n;
+    });
+  const lives = streamPlanLives();
+  const annonce = streamPlanAnnonce();
+  const carte = { background: COLORS.card, border: `1px solid ${COLORS.cardBorder}`, borderRadius: 12, padding: 14, marginBottom: 12 };
+  const ongletBtn = (k, l) => (
+    <button key={k} onClick={() => setOnglet(k)} style={{ background: onglet === k ? STREAMING_ACCENT : "transparent", color: COLORS.text, border: `1px solid ${onglet === k ? STREAMING_ACCENT : COLORS.border}`, borderRadius: 999, padding: "5px 12px", fontSize: 13, cursor: "pointer" }}>{l}</button>
+  );
+  const total = STREAM_PLAN.jours.reduce((s, j) => s + (j.anno || j.gta ? streamPlanTaches(j).length : 0), 0);
+  const nbFait = Object.values(fait).filter(Boolean).length;
+  return (
+    <section style={{ ...carte, padding: 16, marginBottom: 22 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 22, margin: 0, color: COLORS.text }}>📅 {STREAM_PLAN.titre}</h2>
+        <span style={{ fontSize: 13, color: COLORS.muted }}>{nbFait}/{total} cases cochées</span>
+        <button onClick={() => setOuvert(!ouvert)} style={{ marginLeft: "auto", background: "transparent", color: COLORS.muted, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "3px 10px", cursor: "pointer" }}>{ouvert ? "Replier" : "Déplier"}</button>
+      </div>
+      {ouvert && (
+        <>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0" }}>
+            {[["semaine", "Vue de la semaine"], ["jours", "À cocher par jour"], ["textes", "Textes à copier"], ["annonce", "Annonce de la semaine"]].map(([k, l]) => ongletBtn(k, l))}
+          </div>
+          {onglet === "semaine" && (
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5, color: COLORS.text }}>
+                <thead>
+                  <tr>{["Jour", "Date", "Anno / Stratégie", "GTA RP", "Remarque"].map((h) => <th key={h} style={{ textAlign: "left", padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}`, color: COLORS.muted, fontWeight: 500 }}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {STREAM_PLAN.jours.map((j) => (
+                    <tr key={j.date}>
+                      <td style={{ padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}` }}>{j.nom}</td>
+                      <td style={{ padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}` }}>{j.court.slice(4)}</td>
+                      <td style={{ padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}` }}>{j.anno ? `${j.anno}–${j.annoFin}` : "—"}</td>
+                      <td style={{ padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}` }}>{j.gta ? `${j.gta}–${j.gtaFin}` : "OFF"}</td>
+                      <td style={{ padding: "6px 8px", borderBottom: `1px solid ${COLORS.border}`, color: COLORS.muted }}>{j.remarque}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {onglet === "jours" &&
+            STREAM_PLAN.jours.map((j) => (
+              <div key={j.date} style={carte}>
+                <div style={{ fontWeight: 600, marginBottom: 6, color: COLORS.text }}>{j.court}{j.anno ? ` · Anno ${j.anno}` : ""}{j.gta ? ` · GTA ${j.gta}` : ""}</div>
+                {streamPlanTaches(j).map(([id, l]) => {
+                  const k = `${j.date}|${id}`;
+                  return (
+                    <label key={k} style={{ display: "flex", gap: 8, alignItems: "flex-start", padding: "3px 0", fontSize: 14, color: fait[k] ? COLORS.muted : COLORS.text, textDecoration: fait[k] ? "line-through" : "none", cursor: "pointer" }}>
+                      <input type="checkbox" checked={!!fait[k]} onChange={() => coche(k)} style={{ marginTop: 3, accentColor: STREAMING_ACCENT }} />
+                      <span>{l}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            ))}
+          {onglet === "textes" && (
+            <>
+              <p style={{ color: COLORS.muted, fontSize: 13, marginTop: 0 }}>Remplace [N] par le numéro d'épisode et [titre] avant de copier. Tags : 10 maximum, 25 caractères chacun.</p>
+              {lives.map((l, i) => {
+                const g = STREAM_JEUX[l.jeu];
+                const suiv = lives[i + 1];
+                const fin = `Merci d'être passés ! Le clip du jour : [lien du clip]. ${suiv ? `Prochain live : ${suiv.j.nom.toLowerCase()} ${suiv.h}, ${STREAM_JEUX[suiv.jeu].nom}.` : "Le programme de la semaine prochaine arrive bientôt."}`;
+                return (
+                  <div key={l.j.date + l.jeu} style={carte}>
+                    <div style={{ fontWeight: 600, marginBottom: 8, color: COLORS.text }}>{l.j.court} · {g.nom} à {l.h}</div>
+                    <CopyBloc label="Titre" texte={g.titre} />
+                    <CopyBloc label="Tags" texte={g.tags.join(", ")} />
+                    <CopyBloc label="Live dans 10 min" texte={g.dix} />
+                    <CopyBloc label="Post de fin" texte={fin} />
+                    <CopyBloc label="Légende du clip (Instagram / TikTok)" texte={g.legende} />
+                  </div>
+                );
+              })}
+            </>
+          )}
+          {onglet === "annonce" && (
+            <div style={carte}>
+              <CopyBloc label="Discord (La Baverne)" texte={annonce.discord} />
+              <CopyBloc label="Instagram (@pokelote_twitch)" texte={annonce.instagram} />
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
 function StreamingTab() {
   const frameRef = useRef(null);
   const [height, setHeight] = useState(900);
@@ -13197,6 +13391,7 @@ function StreamingTab() {
       <p style={{ color: COLORS.muted, fontSize: 14, marginBottom: 18 }}>
         Tout ce qu'il y a à faire pour un live, sur tous tes réseaux, au même endroit.
       </p>
+      <StreamPlanSemaine />
       <iframe
         ref={frameRef}
         src={ATELIER_SRC}
