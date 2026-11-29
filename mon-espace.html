@@ -270,7 +270,7 @@ const FONT_BODY = "'Work Sans', sans-serif";
 // Affiché en petit sur l'écran d'accueil pour diagnostiquer facilement si un appareil tourne
 // sur une vieille version mise en cache — à incrémenter à chaque déploiement, en même temps
 // que CACHE_NAME dans sw.js.
-const APP_VERSION = "109";
+const APP_VERSION = "110";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -12063,10 +12063,22 @@ const CHATCHATS_CALENDAR_DATA = {
 // propre si elle a été modifiée, sinon le modèle ; fin du soir plus tôt la veille d'un jour de travail.
 // Sans données d'atelier, on prend le planning convenu le 24/11/2026 (GTA RP tous les soirs à 21h).
 const ATELIER_FALLBACK = {
-  slots: { soir: { start: "21:00", endFree: "01:00" }, aprem: { start: "15:00", end: "18:00" } },
-  endWork: "23:30",
-  games: [{ id: "gta", name: "GTA RP", series: "Dominique Santoni | Reroll" }],
-  week: [0, 1, 1, 0, 0, 0, 0].map((work, i) => ({ work, aprem: "", soir: "gta", ...(i === 1 || i === 3 ? { sStart: "22:00" } : null) })),
+  // EDT du 29/11/2026 (même modèle que streaming/atelier.html, drapeau plan4).
+  slots: { soir: { start: "21:00", endFree: "00:00" }, aprem: { start: "15:30", end: "17:30" } },
+  endWork: "22:45",
+  games: [
+    { id: "gta", name: "GTA RP", series: "Dominique Santoni | Reroll" },
+    { id: "anno", name: "Anno 1800", series: "Anno 1800 | Campagne" },
+  ],
+  week: [
+    { work: 0, aprem: "", soir: "gta", sStart: "20:30" },
+    { work: 1, aprem: "anno", soir: "" },
+    { work: 1, aprem: "", soir: "gta", sStart: "21:30", sEnd: "00:30" },
+    { work: 0, aprem: "anno", soir: "gta", sStart: "22:00", sEnd: "00:30" },
+    { work: 0, aprem: "anno", soir: "gta" },
+    { work: 0, aprem: "anno", soir: "gta" },
+    { work: 0, aprem: "anno", soir: "gta" },
+  ],
   weeks: {},
 };
 
@@ -12087,7 +12099,7 @@ function atelierStreamEvents(S, fromDate, days) {
       const g = games.find((x) => x.id === day[slot]);
       if (!g || !slots[slot]) return;
       const start = (slot === "soir" ? day.sStart : day.aStart) || slots[slot].start;
-      const end = slot === "soir" ? (dayInfo(addDays(d, 1)).work ? S.endWork || "23:30" : slots.soir.endFree) : slots.aprem.end;
+      const end = slot === "soir" ? (dayInfo(addDays(d, 1)).work ? S.endWork || "22:45" : day.sEnd || slots.soir.endFree) : day.aEnd || slots.aprem.end;
       out.push({ date: dateKey(d), time: `${hh(start)} – ${hh(end)}`, title: `🔴 Live — ${g.series || g.name}` });
     });
   }
@@ -13154,7 +13166,7 @@ function AdministratifTab() {
 // Synchro (24/11/2026) : l'atelier envoie ses sauvegardes ici et l'appli les range dans window.storage sous
 // le même nom (« pokelote-atelier-v1 », + « -mascot »), donc synchronisées entre appareils comme le reste.
 const STREAMING_ACCENT = "#9146FF";
-const ATELIER_SRC = "./streaming/atelier.html?v=6";
+const ATELIER_SRC = "./streaming/atelier.html?v=7";
 const ATELIER_KEYS = ["pokelote-atelier-v1", "pokelote-atelier-v1-mascot"];
 
 // Plan de la semaine des lives (skill « planning-lives-pokelote », demande de Clément du 29/11/2026) :
@@ -13166,7 +13178,7 @@ const STREAM_PLAN = {
   cle: "2026-11-29",
   titre: "Plan de la semaine du 29/11",
   jours: [
-    { date: "2026-11-29", nom: "Dimanche", court: "Dim 29/11", anno: "15h30", annoFin: "17h30", gta: "20h30", gtaFin: "22h30", remarque: "Arrêt 22h30, coucher 23h : observation en classe lundi 8h30." },
+    { date: "2026-11-29", nom: "Dimanche", court: "Dim 29/11", anno: "15h30", annoFin: "17h30", gta: "20h30", gtaFin: "22h45", remarque: "Arrêt 22h45, coucher 23h : observation en classe lundi 8h30." },
     { date: "2026-11-30", nom: "Lundi", court: "Lun 30/11", gta: "20h30", gtaFin: "22h45", remarque: "Apesanteur mardi 8h : tout éteint à 23h." },
     { date: "2026-12-01", nom: "Mardi", court: "Mar 01/12", anno: "15h30", annoFin: "17h30", remarque: "Retour d'Apesanteur à 15h15. Soirée OFF (foot 19h30), coucher 23h." },
     { date: "2026-12-02", nom: "Mercredi", court: "Mer 02/12", gta: "21h30", gtaFin: "00h30", remarque: "Muscu 15h30, prépa 17h." },
