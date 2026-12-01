@@ -270,7 +270,7 @@ const FONT_BODY = "'Work Sans', sans-serif";
 // Affiché en petit sur l'écran d'accueil pour diagnostiquer facilement si un appareil tourne
 // sur une vieille version mise en cache — à incrémenter à chaque déploiement, en même temps
 // que CACHE_NAME dans sw.js.
-const APP_VERSION = "111";
+const APP_VERSION = "112";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -11992,6 +11992,17 @@ const MUSCU_EVENTS = [
 const CHATCHATS_CALENDAR_DATA = {
   updatedAt: "1er octobre 2026",
   events: [
+    // Saison Argonautes 2027 (ajoutée le 01/12/2026, aussi dans l'agenda Google « ChatChat's »).
+    { date: "2027-02-06", time: "Toute la journée", title: "🏈 Clément — Match @ Marseille Blue Stars (chez eux)" },
+    { date: "2027-02-20", time: "Toute la journée", title: "🏈 Clément — Match @ Toulouse Ours (chez eux)" },
+    { date: "2027-03-06", time: "Toute la journée", title: "🏈 Clément — Match VS La Courneuve Flash (chez nous)" },
+    { date: "2027-03-13", time: "Toute la journée", title: "🏈 Clément — Match VS Perpignan Grizzlys (chez nous)" },
+    { date: "2027-03-27", time: "Toute la journée", title: "🏈 Clément — Match @ Rouen Léopards (chez eux)" },
+    { date: "2027-04-10", time: "Toute la journée", title: "🏈 Clément — Match VS Marseille Blue Stars (chez nous)" },
+    { date: "2027-04-24", time: "Toute la journée", title: "🏈 Clément — Match VS Asnières-sur-Seine Molosses (chez nous)" },
+    { date: "2027-05-01", time: "Toute la journée", title: "🏈 Clément — Match @ Thonon-les-Bains Black Panthers (chez eux)" },
+    { date: "2027-05-15", time: "Toute la journée", title: "🏈 Clément — Match VS Toulouse Ours (chez nous)" },
+    { date: "2027-05-23", time: "Toute la journée", title: "🏈 Clément — Match @ Perpignan Grizzlys (chez eux)" },
     { date: "2026-10-03", time: "15h50 – 17h50", title: "🖼️ Expo permanente et temporaire — Musée d'Orsay" },
     { date: "2026-10-03", time: "20h00 – 23h55", title: "🎂 Anniversaire Martin (dodo chez Thomas et Clara)" },
     { date: "2026-10-17", time: "12h30 – 16h00", title: "🍽️ Déj rue Lecourbe avec Maïa et Gab + visite de l'appart" },
