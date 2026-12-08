@@ -1,15 +1,262 @@
 {
  "description": "Historique des séances Acadomia. Mis à jour par la page (synchro du site) puis recopié ici par Claude.",
  "themesFaibles": [
-  "fr-cod-coi",
   "ma-aire-triangle",
-  "ma-pythagore",
-  "ma-probas",
-  "hi-dates",
-  "an-since-for",
   "fr-figures"
  ],
  "pedagoFaible": true,
- "statsThemes": {},
- "seances": []
+ "statsThemes": {
+  "fr-pp-cod": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:28:25.253Z"
+  },
+  "fr-a": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "ma-aire-triangle": {
+   "vus": 2,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "ma-probas": {
+   "vus": 3,
+   "justes": 3,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "ma-pythagore": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "hi-dates": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "fr-cod-coi": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "fr-on": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:28:25.253Z"
+  },
+  "ma-identite": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:28:25.253Z"
+  },
+  "ma-pourcentages": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "an-since-for": {
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "ma-equations": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "fr-pc-imp": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "fr-figures": {
+   "vus": 2,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "fr-ses": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "an-preterit": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "fr-adverbe": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:32:10.665Z"
+  },
+  "an-third": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "fr-subjonctif": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  },
+  "an-comparatifs": {
+   "vus": 1,
+   "justes": 1,
+   "serieJuste": 1,
+   "dernier": "2026-12-08T17:37:26.204Z"
+  }
+ },
+ "seances": [
+  {
+   "date": "2026-12-08T17:28:25.253Z",
+   "score": 9,
+   "total": 10,
+   "questions": [
+    "fr-pp-cod-3",
+    "fr-a-1",
+    "ma-aire-triangle-1",
+    "ma-probas-1",
+    "ma-pythagore-3",
+    "hi-dates-2",
+    "fr-cod-coi-5",
+    "fr-on-2",
+    "ma-identite-1",
+    "ma-pourcentages-2"
+   ],
+   "ratees": [
+    {
+     "id": "ma-aire-triangle-1",
+     "theme": "ma-aire-triangle",
+     "reponse": "40 cm²"
+    }
+   ],
+   "themesRates": [
+    "ma-aire-triangle"
+   ],
+   "reexpliques": [],
+   "pedago": [
+    {
+     "id": "pe-cod-coi",
+     "theme": "fr-cod-coi",
+     "consigne": "Explique à un élève de 6e, en 3 phrases, comment reconnaître un COD et un COI.",
+     "reponse": "Pour reconnaître un COD on pose la question sujet + verbe + qui / quoi et pour un COI sujet + verbe + à qui / à quoi"
+    },
+    {
+     "id": "pe-aire",
+     "theme": "ma-aire-triangle",
+     "consigne": "Explique à un élève de 6e, en 3 phrases, pourquoi l'aire d'un triangle est base × hauteur ÷ 2.",
+     "reponse": "Je n'ai pas cette réponse"
+    }
+   ],
+   "retourClaude": {
+    "pe-cod-coi": "Règle juste mais une seule phrase, sans exemple ni le mot-clé « préposition ». Ajouter un exemple par cas (il mange quoi ? / il parle à qui ?).",
+    "pe-aire": "Pas de réponse : voir la version modèle (le triangle est la moitié d’un rectangle de même base et même hauteur)."
+   }
+  },
+  {
+   "date": "2026-12-08T17:32:10.665Z",
+   "score": 9,
+   "total": 10,
+   "questions": [
+    "an-since-for-1",
+    "ma-equations-1",
+    "ma-pythagore-5",
+    "fr-pc-imp-1",
+    "fr-cod-coi-2",
+    "hi-dates-5",
+    "fr-figures-4",
+    "fr-ses-3",
+    "an-preterit-3",
+    "fr-adverbe-1"
+   ],
+   "ratees": [
+    {
+     "id": "fr-figures-4",
+     "theme": "fr-figures",
+     "reponse": "une métaphore"
+    }
+   ],
+   "themesRates": [
+    "fr-figures"
+   ],
+   "reexpliques": [],
+   "pedago": [
+    {
+     "id": "pe-dates",
+     "theme": "hi-dates",
+     "consigne": "Explique à un élève de 4e, en 3 phrases, pourquoi le 14 juillet 1789 est une date importante.",
+     "reponse": "Le 14 Juillet 1789 est la prise de la bastille lors de la révolution Française, c'est un acte marquant et qui permet par la suite de venir à bout de la royauté et de rendre à la France sa liberté avec un nouveau fonctionnement plus démocratique."
+    },
+    {
+     "id": "pe-probas",
+     "theme": "ma-probas",
+     "consigne": "Explique à un élève de 3e, en 3 phrases, pourquoi on multiplie les probabilités pour deux lancers de pièce.",
+     "reponse": "Je ne sais pas."
+    }
+   ],
+   "retourClaude": {
+    "pe-dates": "Contenu juste, mais une seule longue phrase avec des mots abstraits (« rendre sa liberté »). Dire ce qu’est la Bastille (prison symbole du roi) et pourquoi c’est la fête nationale.",
+    "pe-probas": "Pas de réponse : voir la version modèle (« la moitié de la moitié » avec un arbre)."
+   }
+  },
+  {
+   "date": "2026-12-08T17:37:26.204Z",
+   "score": 10,
+   "total": 10,
+   "questions": [
+    "fr-figures-3",
+    "ma-probas-4",
+    "an-since-for-3",
+    "ma-aire-triangle-1",
+    "ma-probas-2",
+    "ma-pourcentages-3",
+    "an-third-1",
+    "fr-subjonctif-2",
+    "fr-a-2",
+    "an-comparatifs-3"
+   ],
+   "ratees": [],
+   "themesRates": [],
+   "reexpliques": [],
+   "pedago": [
+    {
+     "id": "pe-since-for",
+     "theme": "an-since-for",
+     "consigne": "Explique à un élève de 4e, en 3 phrases, quand utiliser « since » ou « for ».",
+     "reponse": "for c'est une durée alors que since c'est depuis une date précise."
+    },
+    {
+     "id": "pe-aire",
+     "theme": "ma-aire-triangle",
+     "consigne": "Explique à un élève de 6e, en 3 phrases, pourquoi l'aire d'un triangle est base × hauteur ÷ 2.",
+     "reponse": "Je ne connais pas l'explication pédagogique."
+    }
+   ],
+   "retourClaude": {
+    "pe-since-for": "Juste et court ; il manque un exemple pour chaque mot et le test « depuis quand ? / pendant combien de temps ? ».",
+    "pe-aire": "Pas de réponse : voir la version modèle (le triangle est la moitié d’un rectangle de même base et même hauteur)."
+   }
+  }
+ ]
 }
