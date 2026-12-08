@@ -270,7 +270,7 @@ const FONT_BODY = "'Work Sans', sans-serif";
 // Affiché en petit sur l'écran d'accueil pour diagnostiquer facilement si un appareil tourne
 // sur une vieille version mise en cache — à incrémenter à chaque déploiement, en même temps
 // que CACHE_NAME dans sw.js.
-const APP_VERSION = "114";
+const APP_VERSION = "115";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -6796,11 +6796,11 @@ function CrpeBoitesContent() {
       .then((c) => !cancelled && setCartes(c))
       .catch(() => !cancelled && setCartes([]));
     const toutes = CRPE_BOITES_MATIERES.map((m) => m.key);
-    Promise.all([crpeLoad("crpe-boites", {}), crpeLoad("crpe-boites-rans", [3, 4, 5]), crpeLoad("crpe-boites-matieres", toutes)]).then(([e, r, m]) => {
+    Promise.all([crpeLoad("crpe-boites", {}), crpeLoad("crpe-boites-rans", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), crpeLoad("crpe-boites-matieres", toutes)]).then(([e, r, m]) => {
       if (cancelled) return;
       setEtat(e || {});
-      setRans(r || [3, 4, 5]);
-      setMatieres(m || toutes);
+      setRans(r && r.length ? r : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+      setMatieres(m && m.length ? m : toutes);
     });
     return () => {
       cancelled = true;

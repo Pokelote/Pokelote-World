@@ -132,7 +132,8 @@ function themesFragiles() {
 function programmeDuJour() {
   const jour = new Date().getDay();
   const leger = jour === 2 || jour === 3;
-  const paquet = CARTES.filter((c) => MATS.includes(c.matiere) && (c.matiere !== "maths" || RANS.includes(c.ran)));
+  // Tout le programme (demande du 08/12/2026) : toutes les cartes de maths (RAN 1 à 12), français et histoire-géo.
+  const paquet = CARTES.filter((c) => ["maths", "francais", "hgemc"].includes(c.matiere));
   const dues = paquet.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ);
   const parMat = ["maths", "francais", "hgemc"].map((m) => paquet.filter((c) => c.matiere === m && !ETAT[c.id]));
   const nouvelles = [];
@@ -142,9 +143,19 @@ function programmeDuJour() {
   const dejaFaitAuj = new Set(LOG.log.filter((l) => l.d.slice(0, 10) === AUJ).map((l) => l.id));
   const qcm = [];
   const nbQcm = leger ? 3 : 6;
+  // QCM : la moitié sur les thèmes fragiles, le reste en rotation sur tout le programme.
   const pool = fragiles.length ? fragiles : shuffle(Object.keys(BANQUE.themes));
-  for (let tour = 0; qcm.length < nbQcm && tour < 4; tour++) {
+  const nbFragiles = fragiles.length ? Math.ceil(nbQcm / 2) : nbQcm;
+  for (let tour = 0; qcm.length < nbFragiles && tour < 4; tour++) {
     pool.forEach((t) => {
+      if (qcm.length >= nbFragiles) return;
+      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && !dejaFaitAuj.has(x.id) && !qcm.includes(x)))[0];
+      if (q) qcm.push(q);
+    });
+  }
+  const tous = shuffle(Object.keys(BANQUE.themes).filter((t) => !fragiles.includes(t)));
+  for (let tour = 0; qcm.length < nbQcm && tour < 4; tour++) {
+    tous.forEach((t) => {
       if (qcm.length >= nbQcm) return;
       const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && !dejaFaitAuj.has(x.id) && !qcm.includes(x)))[0];
       if (q) qcm.push(q);
@@ -460,7 +471,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
     // Matières décochées dans l'onglet Boîtes à questions : l'appli prend quand même les trois.
     if (!Array.isArray(MATS) || !MATS.length) MATS = ["maths", "francais", "hgemc"];
-    if (!Array.isArray(RANS) || !RANS.length) RANS = [3, 4, 5];
+    RANS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     const v = new URLSearchParams(location.search).get("vue");
     enAttenteHorsLigne(null, false).forEach(pousser);
     aller(["jour", "metro", "voiture", "progres"].includes(v) ? v : "jour");
