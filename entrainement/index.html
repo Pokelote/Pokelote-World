@@ -1,0 +1,471 @@
+<!doctype html>
+<!-- Entraînement CRPE (demande de Clément du 08/12/2026) : une appli pour suivre toutes ses progressions et
+     apprendre un peu chaque jour, à l'écrit (mode métro) ou à l'oral, mains libres (mode voiture), sur
+     Android ou sur PC. Contenus : les cartes des boîtes à questions (crpe/ran-maths/cartes-boites-a-questions.json,
+     même état « crpe-boites » que l'onglet Boîtes à questions : bonne réponse → +7 jours, à revoir → +1 jour)
+     et les QCM du diagnostic (crpe/diagnostic/banque.json, avec cours et explication pédagogique).
+     Historique des réponses de l'appli : app_state « crpe-entrainement ». Tout passe par Supabase, comme le
+     reste du site, donc c'est le même état sur le téléphone et le PC. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D1420">
+<link rel="manifest" href="./manifest.json">
+<title>Entraînement CRPE</title>
+<style>
+:root{--bg:#0D1420;--card:#141F33;--ink:#F4F5F7;--mute:#98A2B3;--line:#2B3C57;--acc:#7C99B8;--acc2:#2E86DE;--ok:#2E9E5B;--okbg:#12301f;--ko:#D64545;--kobg:#3a1717;--warn:#F0C14B;--or:#E8963A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 16px 70px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:14px;margin:12px 0 4px;color:var(--warn)}
+nav{display:flex;gap:6px;overflow-x:auto;margin:12px 0 16px;padding-bottom:2px}
+nav button{flex-shrink:0;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px}
+.choix{display:block;width:100%;text-align:left;background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}
+.choix.bon{background:var(--okbg);border-color:var(--ok)}
+.choix.faux{background:var(--kobg);border-color:var(--ko)}
+.choix:disabled{cursor:default}
+.expl{border-left:3px solid var(--acc2);padding:8px 12px;background:#0f1828;border-radius:6px;margin:10px 0}
+.btn{background:var(--acc2);color:#fff;border:none;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ok{background:var(--ok)}.btn.ko{background:var(--ko)}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn.big{font-size:20px;padding:18px 22px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1}
+.bar{height:6px;background:#0f1828;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc2)}
+.stat{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.jauge{height:8px;border-radius:4px;background:#0f1828;overflow:hidden;width:110px;flex-shrink:0}
+.jauge i{display:block;height:100%}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#0f1828;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.tile b{display:block;font-size:24px}
+.voix{font-size:20px;line-height:1.5;min-height:120px}
+select,input[type=range]{background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+.ok-t{color:var(--ok)}.ko-t{color:var(--ko)}.or-t{color:var(--or)}
+details summary{cursor:pointer;color:var(--acc2)}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎓 Entraînement CRPE</h1>
+  <nav id="nav">
+    <button data-v="jour" class="on">📅 Aujourd'hui</button>
+    <button data-v="metro">🚇 Métro (écrit)</button>
+    <button data-v="voiture">🚗 Voiture (oral)</button>
+    <button data-v="progres">📊 Progression</button>
+  </nav>
+  <div id="app"><p class="mute">Chargement…</p></div>
+</main>
+<script>
+const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
+const H = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+const MATIERES = { maths: "Maths", francais: "Français", hgemc: "Histoire-géo-EMC", didac: "Didactique" };
+const MAT_QCM = { Maths: "maths", "Français": "francais", "Histoire-géo-EMC": "hgemc", Didactique: "didac" };
+const DELAI_OK = 7, DELAI_KO = 1, NOUVELLES = 8;
+const $app = document.getElementById("app");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const dk = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
+const plusJours = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dk(d); };
+const AUJ = dk(new Date());
+
+// ---------- Données (Supabase app_state, mêmes clés que le site) ----------
+// Comme le site : chaque clé a une date locale ; la version la plus récente gagne. Hors connexion (métro),
+// les réponses restent sur le téléphone et sont renvoyées dès que le réseau revient.
+const tsLocal = (cle) => +(localStorage.getItem("portail:__ts__:" + cle) || 0);
+function pousser(cle) {
+  const value = localStorage.getItem("portail:" + cle); if (value === null) return;
+  fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=key`, { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: cle, value, updated_at: new Date(tsLocal(cle) || Date.now()).toISOString() }) })
+    .then((r) => { if (r.ok) enAttenteHorsLigne(cle, false); }).catch(() => {});
+}
+function enAttenteHorsLigne(cle, ajouter) {
+  let l = []; try { l = JSON.parse(localStorage.getItem("crpe-a-envoyer") || "[]"); } catch (e) {}
+  l = ajouter ? [...new Set([...l, cle])] : l.filter((x) => x !== cle);
+  try { localStorage.setItem("crpe-a-envoyer", JSON.stringify(l)); } catch (e) {}
+  return l;
+}
+window.addEventListener("online", () => enAttenteHorsLigne(null, false).forEach(pousser));
+async function lire(cle, defaut) {
+  let local = null; try { const l = localStorage.getItem("portail:" + cle); if (l) local = JSON.parse(l); } catch (e) {}
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?key=eq.${cle}&select=value,updated_at`, { headers: H }); const rows = await r.json();
+    if (rows.length) {
+      if (local !== null && tsLocal(cle) > new Date(rows[0].updated_at).getTime()) { pousser(cle); return local; }
+      try { localStorage.setItem("portail:" + cle, rows[0].value); localStorage.setItem("portail:__ts__:" + cle, String(new Date(rows[0].updated_at).getTime())); } catch (e) {}
+      return JSON.parse(rows[0].value);
+    }
+    if (local !== null) { pousser(cle); return local; }
+  } catch (e) { if (local !== null) return local; }
+  return defaut;
+}
+const enAttente = {};
+function ecrire(cle, obj) {
+  const value = JSON.stringify(obj);
+  try { localStorage.setItem("portail:" + cle, value); localStorage.setItem("portail:__ts__:" + cle, String(Date.now())); } catch (e) {}
+  enAttenteHorsLigne(cle, true);
+  clearTimeout(enAttente[cle]);
+  enAttente[cle] = setTimeout(() => pousser(cle), 400);
+}
+let CARTES, BANQUE, ETAT, RANS, MATS, DIAG, LOG;
+
+// ---------- Ce qu'il faut apprendre aujourd'hui ----------
+// Cartes à revoir (date arrivée) + quelques nouvelles cartes (matières alternées) + QCM sur les thèmes
+// fragiles (diagnostic < 80 % ou erreurs des 14 derniers jours). Jours Apesanteur (mardi, mercredi) : dose
+// réduite de moitié.
+function themesFragiles() {
+  const score = {};
+  const der = DIAG.passages[DIAG.passages.length - 1];
+  if (der) Object.entries(der.parTheme).forEach(([t, v]) => (score[t] = { vus: v.vus, justes: v.justes }));
+  const limite = plusJours(-14);
+  LOG.log.filter((l) => l.src === "qcm" && l.d >= limite && l.juste !== null).forEach((l) => { const s = (score[l.theme] = score[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
+  return Object.entries(score).filter(([, s]) => s.vus && s.justes / s.vus < 0.8).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(([t]) => t);
+}
+function programmeDuJour() {
+  const jour = new Date().getDay();
+  const leger = jour === 2 || jour === 3;
+  const paquet = CARTES.filter((c) => MATS.includes(c.matiere) && (c.matiere !== "maths" || RANS.includes(c.ran)));
+  const dues = paquet.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ);
+  const parMat = ["maths", "francais", "hgemc"].map((m) => paquet.filter((c) => c.matiere === m && !ETAT[c.id]));
+  const nouvelles = [];
+  for (let i = 0; parMat.some((l) => i < l.length); i++) parMat.forEach((l) => l[i] && nouvelles.push(l[i]));
+  const nbNouv = leger ? 4 : NOUVELLES;
+  const fragiles = themesFragiles();
+  const dejaFaitAuj = new Set(LOG.log.filter((l) => l.d.slice(0, 10) === AUJ).map((l) => l.id));
+  const qcm = [];
+  const nbQcm = leger ? 3 : 6;
+  const pool = fragiles.length ? fragiles : shuffle(Object.keys(BANQUE.themes));
+  for (let tour = 0; qcm.length < nbQcm && tour < 4; tour++) {
+    pool.forEach((t) => {
+      if (qcm.length >= nbQcm) return;
+      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && !dejaFaitAuj.has(x.id) && !qcm.includes(x)))[0];
+      if (q) qcm.push(q);
+    });
+  }
+  const cartes = [...dues.slice(0, leger ? 10 : 25), ...nouvelles.slice(0, nbNouv)].filter((c) => !dejaFaitAuj.has(c.id) || (ETAT[c.id] && ETAT[c.id].next <= AUJ));
+  const items = [];
+  const cs = shuffle(cartes).map((c) => ({ type: "carte", c })), qs = qcm.map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
+  while (cs.length || qs.length) { if (cs.length) items.push(cs.shift()); if (cs.length) items.push(cs.shift()); if (qs.length) items.push(qs.shift()); }
+  return { items, leger, dues: dues.length, nouvelles: Math.min(nbNouv, nouvelles.length), qcm: qcm.length, fragiles };
+}
+
+// ---------- Enregistrement d'une réponse ----------
+function noter(item, juste, mode) {
+  if (item.type === "carte") {
+    const c = item.c;
+    if (juste !== null) {
+      const prev = ETAT[c.id] || { ok: 0, ko: 0 };
+      ETAT[c.id] = { next: plusJours(juste ? DELAI_OK : DELAI_KO), ok: (prev.ok || 0) + (juste ? 1 : 0), ko: (prev.ko || 0) + (juste ? 0 : 1), last: AUJ };
+      ecrire("crpe-boites", ETAT);
+    }
+    LOG.log.push({ d: new Date().toISOString(), src: "carte", id: c.id, matiere: c.matiere, theme: c.groupe, juste, mode });
+  } else {
+    const q = item.q;
+    LOG.log.push({ d: new Date().toISOString(), src: "qcm", id: q.id, matiere: MAT_QCM[q.matiere], theme: q.theme, juste, mode });
+  }
+  if (LOG.log.length > 4000) LOG.log = LOG.log.slice(-4000);
+  ecrire("crpe-entrainement", LOG);
+}
+
+// ---------- Vue « Aujourd'hui » ----------
+let PROG = null;
+function vueJour() {
+  PROG = programmeDuJour();
+  const faitAuj = LOG.log.filter((l) => l.d.slice(0, 10) === AUJ);
+  const justes = faitAuj.filter((l) => l.juste === true).length;
+  const minutes = Math.max(5, Math.round(PROG.items.length * 0.7));
+  $app.innerHTML = `
+    <div class="card">
+      <h2>📅 ${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</h2>
+      ${PROG.leger ? `<p class="mute">Jour Apesanteur : dose légère.</p>` : ""}
+      <div class="tiles">
+        <div class="tile"><b>${PROG.dues}</b><span class="mute">cartes à revoir</span></div>
+        <div class="tile"><b>${PROG.nouvelles}</b><span class="mute">nouvelles cartes</span></div>
+        <div class="tile"><b>${PROG.qcm}</b><span class="mute">QCM ciblés</span></div>
+      </div>
+      <p style="margin:12px 0 0">Programme du jour : <b>${PROG.items.length} éléments</b>, environ ${minutes} min, à faire en une fois ou en petits morceaux.</p>
+      ${faitAuj.length ? `<p class="mute">Déjà fait aujourd'hui : ${faitAuj.length} (${justes} réussis).</p>` : ""}
+      ${PROG.fragiles.length ? `<p class="mute">Thèmes ciblés : ${PROG.fragiles.slice(0, 6).map((t) => esc((BANQUE.themes[t] || {}).label || t)).join(", ")}.</p>` : `<p class="mute">Pas encore de diagnostic : les QCM tournent sur tous les thèmes. Fais le diagnostic pour cibler.</p>`}
+      <div class="row">
+        <button class="btn" data-go="metro">🚇 Faire à l'écrit</button>
+        <button class="btn sec" data-go="voiture">🚗 Écouter en voiture</button>
+      </div>
+    </div>
+    <div class="card"><h2>Comment ça marche</h2>
+      <ul class="mute" style="padding-left:18px;margin:0">
+        <li><b>Cartes</b> : tu réponds dans ta tête ou à voix haute, tu regardes la réponse et tu dis honnêtement si tu savais. Juste → elle revient dans 7 jours ; à revoir → demain.</li>
+        <li><b>QCM</b> : sur tes thèmes fragiles. En cas d'erreur, tu as le cours et comment l'expliquer à un élève.</li>
+        <li>Tout est enregistré en ligne : même progression sur ton téléphone et ton PC.</li>
+        <li>Sur Android : menu ⋮ de Chrome → « Ajouter à l'écran d'accueil » pour l'avoir comme une appli.</li>
+      </ul></div>`;
+  $app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => aller(b.dataset.go)));
+}
+
+// ---------- Mode métro (écrit) ----------
+let M = null;
+function vueMetro() {
+  if (!PROG) PROG = programmeDuJour();
+  M = { items: PROG.items.slice(), i: 0, ok: 0, ko: 0 };
+  if (!M.items.length) { $app.innerHTML = `<div class="card"><h2>🎉 Rien à revoir pour l'instant</h2><p>Tout le programme du jour est fait. Reviens demain, ou lance une série libre.</p><div class="row"><button class="btn" id="libre">Série libre de 10</button></div></div>`; document.getElementById("libre").onclick = () => { PROG.items = libre(10); vueMetro(); }; return; }
+  metroItem();
+}
+function libre(n) {
+  const qs = shuffle(BANQUE.questions).slice(0, Math.ceil(n / 2)).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
+  const cs = shuffle(CARTES.filter((c) => MATS.includes(c.matiere))).slice(0, Math.floor(n / 2)).map((c) => ({ type: "carte", c }));
+  return shuffle([...qs, ...cs]);
+}
+function aideHtml(q) {
+  const th = BANQUE.themes[q.theme] || {};
+  return `${th.fiche ? `<h3>📘 Le cours</h3><p style="margin:0">${esc(th.fiche)}</p>` : ""}${th.pedagogie ? `<h3>🧑‍🏫 Comment l'expliquer à un élève</h3><p style="margin:0">${esc(th.pedagogie)}</p>` : ""}`;
+}
+function metroItem() {
+  if (M.i >= M.items.length) return metroFin();
+  const it = M.items[M.i];
+  const entete = `<div class="bar"><i style="width:${(M.i / M.items.length) * 100}%"></i></div><span class="tag">${M.i + 1} / ${M.items.length}</span>`;
+  if (it.type === "carte") {
+    const c = it.c;
+    $app.innerHTML = `<div class="card">${entete}<span class="tag">${esc(MATIERES[c.matiere])}</span><span class="tag">${esc(c.groupe)}</span>
+      <div class="q">${esc(c.q)}</div>
+      <p class="mute">Réponds dans ta tête (ou à voix haute), puis regarde.</p>
+      <div id="rep"></div>
+      <div class="row" id="act"><button class="btn" id="voir">Voir la réponse</button></div>
+      <div class="row"><button class="btn sec" id="stop">Arrêter</button></div></div>`;
+    document.getElementById("voir").onclick = () => {
+      document.getElementById("rep").innerHTML = `<div class="expl"><b>Réponse :</b> ${esc(c.r)}${c.ex ? `<br><b>Exemple :</b> ${esc(c.ex)}` : ""}</div>${c.svg ? `<div style="max-width:220px;margin:6px auto;color:var(--ink)">${c.svg}</div>` : ""}`;
+      document.getElementById("act").innerHTML = `<button class="btn ok" id="oui">✅ Je savais</button><button class="btn ko" id="non">❌ À revoir</button>`;
+      document.getElementById("oui").onclick = () => { noter(it, true, "metro"); M.ok++; M.i++; metroItem(); };
+      document.getElementById("non").onclick = () => { noter(it, false, "metro"); M.ko++; M.i++; metroItem(); };
+    };
+  } else {
+    const q = it.q;
+    $app.innerHTML = `<div class="card">${entete}<span class="tag">${esc(q.matiere)}</span><span class="tag">${esc(q.themeLabel)}</span>
+      <div class="q">${esc(q.question)}</div>
+      ${it.ordre.map((k, n) => `<button class="choix" data-k="${k}">${"ABCD"[n]}. ${esc(q.choix[k])}</button>`).join("")}
+      <button class="choix" data-k="-1" style="color:var(--mute)">🤷 Je ne sais pas</button>
+      <div id="rep"></div>
+      <div class="row"><button class="btn sec" id="stop">Arrêter</button></div></div>`;
+    $app.querySelectorAll(".choix").forEach((b) => (b.onclick = () => {
+      const k = +b.dataset.k, juste = k === q.bonne;
+      $app.querySelectorAll(".choix").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.bonne) x.classList.add("bon"); else if (+x.dataset.k === k) x.classList.add("faux"); });
+      noter(it, juste, "metro"); juste ? M.ok++ : M.ko++;
+      document.getElementById("rep").innerHTML = `<p class="${juste ? "ok-t" : "ko-t"}" style="font-weight:600;margin:10px 0 0">${juste ? "✅ Bonne réponse" : k === -1 ? "📌 Voici la notion :" : "❌ Pas tout à fait"}</p>
+        <div class="expl">${juste ? "" : `<b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>`}${esc(q.explication)}</div>
+        ${juste ? `<details><summary>Voir le cours et l'explication pédagogique</summary>${aideHtml(q)}</details>` : aideHtml(q)}
+        <div class="row"><button class="btn" id="next">Suivant</button></div>`;
+      document.getElementById("next").onclick = () => { M.i++; metroItem(); };
+    }));
+  }
+  document.getElementById("stop").onclick = metroFin;
+}
+function metroFin() {
+  PROG = null;
+  $app.innerHTML = `<div class="card"><h2>Série terminée</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
+    <p class="mute">C'est enregistré. Les cartes ratées reviennent demain, les autres dans 7 jours.</p>
+    <div class="row"><button class="btn" id="enc">Continuer</button><button class="btn sec" id="prog">Voir ma progression</button></div></div>`;
+  document.getElementById("enc").onclick = () => aller("metro");
+  document.getElementById("prog").onclick = () => aller("progres");
+}
+
+// ---------- Mode voiture (oral, mains libres) ----------
+// Lecture à voix haute (synthèse vocale fr-FR), pause pour répondre à voix haute, puis la réponse, le cours
+// et l'explication pour un élève. Option : reconnaissance vocale (Chrome Android / PC) pour noter « A, B, C,
+// D, je ne sais pas » ou « je savais / à revoir ». Sans elle, les cartes écoutées ne changent pas de date.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let V = null, wake = null;
+const voixFr = () => speechSynthesis.getVoices().find((v) => /^fr/i.test(v.lang));
+function dire(texte, vitesse) {
+  return new Promise((res) => {
+    if (!V || !V.actif) return res();
+    const u = new SpeechSynthesisUtterance(texte.replace(/→/g, ", donc ").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/²/g, " au carré ").replace(/³/g, " au cube ").replace(/≈/g, " environ ").replace(/π/g, " pi ").replace(/√/g, " racine de "));
+    u.lang = "fr-FR"; const v = voixFr(); if (v) u.voice = v; u.rate = vitesse || V.vitesse;
+    // Filet de sécurité : certaines voix ne signalent pas la fin de lecture.
+    const secours = setTimeout(res, 2500 + (u.text.length * 85) / u.rate);
+    u.onend = () => { clearTimeout(secours); res(); }; u.onerror = u.onend;
+    speechSynthesis.speak(u);
+  });
+}
+const attendre = (ms) => new Promise((r) => { const t = setTimeout(r, ms); if (V) V.timer = t; });
+function ecouter(ms) {
+  return new Promise((res) => {
+    if (!SR || !V || !V.micro || !V.actif) return attendre(ms).then(() => res(null));
+    const r = new SR(); r.lang = "fr-FR"; r.interimResults = false; r.maxAlternatives = 3;
+    let fini = false; const fin = (x) => { if (!fini) { fini = true; try { r.stop(); } catch (e) {} res(x); } };
+    r.onresult = (e) => fin([...e.results[0]].map((a) => a.transcript.toLowerCase().trim()));
+    r.onerror = () => fin(null); r.onend = () => fin(null);
+    try { r.start(); } catch (e) { fin(null); }
+    setTimeout(() => fin(null), ms);
+  });
+}
+function lettre(alts) {
+  if (!alts) return null;
+  for (const t of alts) {
+    if (/je ne sais pas|sais pas|aucune idée|passe/.test(t)) return -1;
+    const m = t.replace(/^(réponse|la réponse|c'est la|c'est)\s+/, "").trim();
+    if (/^(a|ah|à|un|1)\b/.test(m)) return 0;
+    if (/^(b|bé|be|bée|deux|2)\b/.test(m)) return 1;
+    if (/^(c|cé|ces|ses|sait|trois|3)\b/.test(m)) return 2;
+    if (/^(d|dé|des|dès|quatre|4)\b/.test(m)) return 3;
+  }
+  return null;
+}
+function ouiNon(alts) {
+  if (!alts) return null;
+  for (const t of alts) { if (/(je savais|oui|juste|bon|ok|validé)/.test(t)) return true; if (/(revoir|non|pas su|faux|raté)/.test(t)) return false; }
+  return null;
+}
+function vueVoiture() {
+  const conf = JSON.parse(localStorage.getItem("crpe-voiture") || '{"vitesse":1,"pause":7,"micro":true,"pedago":true}');
+  $app.innerHTML = `<div class="card"><h2>🚗 Mode voiture</h2>
+      <p>Tout se fait à l'oral, sans toucher l'écran : la question est lue, tu réponds à voix haute, puis tu entends la réponse, le cours et comment l'expliquer à un élève.</p>
+      <p class="mute">⚠️ Lance la série <b>avant de démarrer</b> et pose le téléphone sur son support : l'écran reste allumé tout seul.</p>
+      <div class="stat"><span>Vitesse de lecture</span><select id="vit">${[0.85, 1, 1.15, 1.3].map((v) => `<option value="${v}" ${v == conf.vitesse ? "selected" : ""}>${v === 1 ? "normale" : v < 1 ? "lente" : v < 1.2 ? "rapide" : "très rapide"}</option>`).join("")}</select></div>
+      <div class="stat"><span>Temps pour répondre</span><select id="pau">${[5, 7, 10, 15].map((v) => `<option value="${v}" ${v == conf.pause ? "selected" : ""}>${v} s</option>`).join("")}</select></div>
+      <div class="stat"><span>Lire « comment l'expliquer à un élève »</span><input type="checkbox" id="ped" ${conf.pedago ? "checked" : ""}></div>
+      <div class="stat"><span>Noter mes réponses à la voix ${SR ? "" : "<span class='mute'>(non disponible sur ce navigateur)</span>"}</span><input type="checkbox" id="mic" ${conf.micro && SR ? "checked" : ""} ${SR ? "" : "disabled"}></div>
+      <p class="mute" style="margin:8px 0 0">Pour les QCM, dis « A », « B », « C », « D » ou « je ne sais pas ». Pour les cartes, dis « je savais » ou « à revoir ».</p>
+      <div class="row"><button class="btn big" id="start">▶️ Démarrer (${(PROG || (PROG = programmeDuJour())).items.length || 10} éléments)</button></div>
+    </div>`;
+  document.getElementById("start").onclick = () => {
+    const c = { vitesse: +document.getElementById("vit").value, pause: +document.getElementById("pau").value, pedago: document.getElementById("ped").checked, micro: document.getElementById("mic").checked };
+    localStorage.setItem("crpe-voiture", JSON.stringify(c));
+    lancerVoiture(c);
+  };
+}
+async function lancerVoiture(c) {
+  V = { ...c, actif: true, items: (PROG && PROG.items.length ? PROG.items : libre(10)).slice(), i: 0, ok: 0, ko: 0, saut: false };
+  const s = V;
+  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+  $app.innerHTML = `<div class="card"><div class="bar"><i id="vb" style="width:0"></i></div><span class="tag" id="vn"></span>
+      <div class="voix" id="vt"></div>
+      <div class="row"><button class="btn sec big" id="vs" style="font-size:16px">⏭️ Passer</button><button class="btn ko big" id="vx" style="font-size:16px">⏹️ Arrêter</button></div></div>`;
+  document.getElementById("vx").onclick = stopVoiture;
+  document.getElementById("vs").onclick = () => { s.saut = true; speechSynthesis.cancel(); clearTimeout(s.timer); };
+  await dire(`C'est parti pour ${s.items.length} questions.`);
+  while (s.actif && s.i < s.items.length) {
+    s.saut = false;
+    const it = s.items[s.i];
+    document.getElementById("vb").style.width = (s.i / s.items.length) * 100 + "%";
+    document.getElementById("vn").textContent = `${s.i + 1} / ${s.items.length}`;
+    const aff = (t) => { const e = document.getElementById("vt"); if (e) e.innerHTML = t; };
+    if (it.type === "carte") {
+      const k = it.c;
+      aff(`<b>${esc(k.q)}</b>`);
+      await dire("Question. " + k.q);
+      if (!s.saut) { aff(`<b>${esc(k.q)}</b><p class="mute">🎙️ Réponds à voix haute…</p>`); await attendre(s.pause * 1000); }
+      if (!s.actif) break;
+      aff(`<b>${esc(k.q)}</b><div class="expl">${esc(k.r)}${k.ex ? `<br><b>Exemple :</b> ${esc(k.ex)}` : ""}</div>`);
+      if (!s.saut) { await dire("Réponse. " + k.r); if (k.ex && !s.saut) await dire("Exemple. " + k.ex); }
+      let juste = null;
+      if (s.micro && SR && !s.saut) { await dire("Tu savais ? Dis je savais, ou à revoir."); juste = ouiNon(await ecouter(5000)); if (juste !== null) await dire(juste ? "Noté, dans 7 jours." : "Noté, à revoir demain."); }
+      noter(it, juste, "voiture"); if (juste === true) s.ok++; if (juste === false) s.ko++;
+    } else {
+      const q = it.q;
+      aff(`<b>${esc(q.question)}</b><br>${it.ordre.map((k, n) => `${"ABCD"[n]}. ${esc(q.choix[k])}`).join("<br>")}`);
+      await dire(q.question);
+      for (let n = 0; n < 4 && !s.saut; n++) await dire(`${"ABCD"[n]} : ${q.choix[it.ordre[n]]}.`);
+      let choisi = null;
+      if (!s.saut) {
+        if (s.micro && SR) { await dire("Ta réponse ?"); choisi = lettre(await ecouter(s.pause * 1000 + 2000)); }
+        else await attendre(s.pause * 1000);
+      }
+      if (!s.actif) break;
+      const bonneLettre = "ABCD"[it.ordre.indexOf(q.bonne)];
+      const juste = choisi === null ? null : choisi >= 0 && it.ordre[choisi] === q.bonne;
+      aff(`<b>${esc(q.question)}</b><div class="expl"><b>${bonneLettre}. ${esc(q.choix[q.bonne])}</b><br>${esc(q.explication)}</div>`);
+      if (!s.saut) {
+        await dire((juste === true ? "Bravo ! " : juste === false ? "Pas tout à fait. " : "") + `La bonne réponse est ${bonneLettre} : ${q.choix[q.bonne]}. ${q.explication}`);
+        const th = BANQUE.themes[q.theme] || {};
+        if (juste !== true && th.fiche && !s.saut) await dire("Le cours. " + th.fiche);
+        if (s.pedago && th.pedagogie && juste !== true && !s.saut) await dire("Pour l'expliquer à un élève. " + th.pedagogie);
+      }
+      noter(it, juste, "voiture"); if (juste === true) s.ok++; if (juste === false) s.ko++;
+    }
+    if (!s.actif) break;
+    await attendre(800);
+    s.i++;
+  }
+  if (s.actif) { await dire(`Série terminée. ${s.ok} réussies${s.ko ? `, ${s.ko} à revoir` : ""}. Bonne route !`); finVoiture(); }
+}
+function stopVoiture() { if (V) V.actif = false; speechSynthesis.cancel(); finVoiture(); }
+function finVoiture() {
+  try { wake && wake.release(); } catch (e) {} wake = null;
+  const r = V || { ok: 0, ko: 0, i: 0 }; V = null; PROG = null;
+  $app.innerHTML = `<div class="card"><h2>🚗 Série terminée</h2><p>${r.i} écoutés · ✅ ${r.ok} · ❌ ${r.ko}</p><p class="mute">C'est enregistré.</p><div class="row"><button class="btn" id="again">Relancer</button><button class="btn sec" id="prog">Ma progression</button></div></div>`;
+  document.getElementById("again").onclick = () => aller("voiture");
+  document.getElementById("prog").onclick = () => aller("progres");
+}
+
+// ---------- Progression ----------
+function couleur(p) { return p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--or)" : "var(--ko)"; }
+function jauge(p) { return `<div class="jauge"><i style="width:${Math.round(p * 100)}%;background:${couleur(p)}"></i></div>`; }
+function vueProgres() {
+  const mat = {};
+  const add = (m, juste) => { const s = (mat[m] = mat[m] || { vus: 0, justes: 0 }); s.vus++; if (juste) s.justes++; };
+  LOG.log.filter((l) => l.juste !== null).forEach((l) => add(l.matiere, l.juste));
+  Object.entries(ETAT).forEach(([id, e]) => { const c = CARTES.find((x) => x.id === id); if (!c) return; for (let i = 0; i < (e.ok || 0); i++) add(c.matiere, true); for (let i = 0; i < (e.ko || 0); i++) add(c.matiere, false); });
+  // Courbe : taux de réussite par jour sur 30 jours (réponses de l'appli).
+  const jours = [...Array(30)].map((_, i) => plusJours(i - 29));
+  const parJour = jours.map((j) => { const l = LOG.log.filter((x) => x.d.slice(0, 10) === j && x.juste !== null); return l.length ? { n: l.length, p: l.filter((x) => x.juste).length / l.length } : null; });
+  const W = 320, Ht = 120, pts = parJour.map((v, i) => (v ? [10 + (i * (W - 20)) / 29, 10 + (1 - v.p) * (Ht - 20)] : null)).filter(Boolean);
+  const courbe = pts.length ? `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto">
+      ${[0, 0.5, 1].map((y) => `<line x1="10" x2="${W - 10}" y1="${10 + (1 - y) * (Ht - 20)}" y2="${10 + (1 - y) * (Ht - 20)}" stroke="#2B3C57" stroke-dasharray="3 3"/><text x="${W - 8}" y="${14 + (1 - y) * (Ht - 20)}" fill="#98A2B3" font-size="9" text-anchor="end">${y * 100}%</text>`).join("")}
+      <polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#2E86DE" stroke-width="2.5"/>
+      ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#2E86DE"/>`).join("")}</svg>
+      <p class="mute" style="margin:4px 0 0">Taux de réussite par jour (30 derniers jours) · ${parJour.filter(Boolean).reduce((s, v) => s + v.n, 0)} réponses</p>`
+    : `<p class="mute">La courbe apparaîtra après tes premières réponses dans l'appli.</p>`;
+  const der = DIAG.passages[DIAG.passages.length - 1];
+  const parTheme = {};
+  if (der) Object.entries(der.parTheme).forEach(([t, v]) => (parTheme[t] = { vus: v.vus, justes: v.justes }));
+  LOG.log.filter((l) => l.src === "qcm" && l.juste !== null).forEach((l) => { const s = (parTheme[l.theme] = parTheme[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
+  const cartesVues = Object.keys(ETAT).length, cartesAcquises = Object.values(ETAT).filter((e) => e.next > AUJ && (e.ok || 0) > 0).length;
+  const serie = (() => { let n = 0; for (let i = 0; ; i++) { const j = plusJours(-i); if (LOG.log.some((l) => l.d.slice(0, 10) === j)) n++; else if (i > 0) break; else continue; } return n; })();
+  $app.innerHTML = `
+    <div class="card"><h2>📊 Vue d'ensemble</h2>
+      <div class="tiles"><div class="tile"><b>${serie}</b><span class="mute">jour${serie > 1 ? "s" : ""} d'affilée</span></div>
+      <div class="tile"><b>${cartesAcquises}/${CARTES.length}</b><span class="mute">cartes de côté</span></div>
+      <div class="tile"><b>${DIAG.passages.length ? `${der.score}/${der.total}` : "—"}</b><span class="mute">dernier diagnostic</span></div></div>
+      <div style="margin-top:14px">${courbe}</div></div>
+    <div class="card"><h2>Par matière</h2>
+      ${Object.keys(MATIERES).map((m) => { const s = mat[m]; if (!s) return `<div class="stat"><span>${MATIERES[m]}</span><span class="mute">pas encore de réponses</span></div>`; const p = s.justes / s.vus; return `<div class="stat"><span>${MATIERES[m]}</span><span style="display:flex;gap:8px;align-items:center">${jauge(p)}<span>${Math.round(p * 100)} %</span></span></div>`; }).join("")}
+      <p class="mute" style="margin:8px 0 0">Cartes des boîtes à questions + QCM de l'appli.</p></div>
+    <div class="card"><h2>Par thème (diagnostic + QCM)</h2>
+      ${Object.keys(parTheme).length ? Object.entries(parTheme).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(([t, s]) => { const p = s.justes / s.vus; return `<div class="stat"><span>${esc((BANQUE.themes[t] || {}).label || t)}</span><span style="display:flex;gap:8px;align-items:center">${jauge(p)}<span style="min-width:44px;text-align:right">${s.justes}/${s.vus}</span></span></div>`; }).join("") : `<p class="mute">Fais le diagnostic (Révisions CRPE → Diagnostic) pour voir tes thèmes.</p>`}
+      <p class="mute" style="margin:8px 0 0">🔴 moins de 50 % · 🟠 50 à 79 % · 🟢 80 % et plus. Les thèmes rouges et orange sont prioritaires dans « Aujourd'hui ».</p></div>
+    ${DIAG.passages.length > 1 ? `<div class="card"><h2>Diagnostics</h2>${DIAG.passages.map((p) => `<div class="stat"><span>${new Date(p.date).toLocaleDateString("fr-FR")}</span><span>${p.score}/${p.total}</span></div>`).join("")}</div>` : ""}`;
+}
+
+// ---------- Navigation ----------
+function aller(v) {
+  if (V && v !== "voiture") stopVoiture();
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  ({ jour: vueJour, metro: vueMetro, voiture: vueVoiture, progres: vueProgres })[v]();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => aller(b.dataset.v)));
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+(async () => {
+  try {
+    const [c, b] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=1").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json())]);
+    CARTES = c; BANQUE = b;
+    [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
+    ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
+    // Matières décochées dans l'onglet Boîtes à questions : l'appli prend quand même les trois.
+    if (!Array.isArray(MATS) || !MATS.length) MATS = ["maths", "francais", "hgemc"];
+    if (!Array.isArray(RANS) || !RANS.length) RANS = [3, 4, 5];
+    const v = new URLSearchParams(location.search).get("vue");
+    enAttenteHorsLigne(null, false).forEach(pousser);
+    aller(["jour", "metro", "voiture", "progres"].includes(v) ? v : "jour");
+  } catch (e) { $app.innerHTML = `<p class="ko-t">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
