@@ -1,0 +1,13 @@
+{
+  "name": "Entraînement CRPE",
+  "short_name": "CRPE",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1420",
+  "theme_color": "#0D1420",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "../icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
