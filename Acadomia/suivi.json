@@ -1,0 +1,15 @@
+{
+ "description": "Historique des séances Acadomia. Mis à jour par la page (synchro du site) puis recopié ici par Claude.",
+ "themesFaibles": [
+  "fr-cod-coi",
+  "ma-aire-triangle",
+  "ma-pythagore",
+  "ma-probas",
+  "hi-dates",
+  "an-since-for",
+  "fr-figures"
+ ],
+ "pedagoFaible": true,
+ "statsThemes": {},
+ "seances": []
+}
