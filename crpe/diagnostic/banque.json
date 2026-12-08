@@ -4,102 +4,142 @@
   "m-geo": {
    "matiere": "Maths",
    "label": "Géométrie plane et symétries (RAN 1-2)",
-   "etape": "p-m-geo-plane"
+   "etape": "p-m-geo-plane",
+   "fiche": "Médiatrice : perpendiculaire au segment en son milieu (points équidistants des extrémités). Symétrie axiale : la figure se superpose par pliage ; le rectangle a 2 axes, le carré 4. Réciproque de Pythagore : si c² = a² + b² (c le plus grand côté), le triangle est rectangle.",
+   "pedagogie": "Fais manipuler : pliage pour les axes de symétrie, compas pour vérifier l'équidistance. Faire énoncer la propriété AVANT le calcul (« Je sais que… donc… »). Erreur fréquente : croire que les diagonales d'un rectangle sont des axes."
   },
   "m-operations": {
    "matiere": "Maths",
    "label": "Opérations et division euclidienne (RAN 3)",
-   "etape": "p-m-operations"
+   "etape": "p-m-operations",
+   "fiche": "Priorités : multiplications et divisions avant additions et soustractions. Division euclidienne : a = b × q + r avec 0 ≤ r < b. Exemple : 47 = 6 × 7 + 5.",
+   "pedagogie": "Fais écrire l'égalité a = b × q + r et vérifier que le reste est plus petit que le diviseur. Pour les priorités, souligner d'abord les produits. Erreur fréquente : calculer de gauche à droite sans respecter les priorités."
   },
   "m-arith": {
    "matiere": "Maths",
    "label": "Arithmétique (RAN 4)",
-   "etape": "p-m-arith"
+   "etape": "p-m-arith",
+   "fiche": "Nombre premier : exactement deux diviseurs, 1 et lui-même. PGCD : produit des facteurs premiers communs (ou algorithme d'Euclide). Divisible par 3 ou 9 : somme des chiffres divisible par 3 ou 9.",
+   "pedagogie": "Fais décomposer en arbre de facteurs premiers et entourer les facteurs communs. Pour « premier », tester les diviseurs jusqu'à √n. Erreur fréquente : croire qu'un nombre impair est forcément premier (51 = 3 × 17)."
   },
   "m-rationnels": {
    "matiere": "Maths",
    "label": "Fractions, décimaux, rationnels (RAN 5)",
-   "etape": "p-m-rationnels"
+   "etape": "p-m-rationnels",
+   "fiche": "Additionner des fractions : même dénominateur d'abord. Un décimal s'écrit avec une partie décimale finie (a/10ⁿ) ; 1/3 = 0,333… est rationnel mais pas décimal. Comparer : convertir en écriture décimale ou au même dénominateur.",
+   "pedagogie": "Utilise des bandes ou des disques partagés pour voir pourquoi on ne peut pas ajouter des tiers et des quarts sans les réécrire. Erreur fréquente : ajouter numérateurs ET dénominateurs (2/3 + 1/4 = 3/7)."
   },
   "m-aires": {
    "matiere": "Maths",
    "label": "Aires, périmètres, volumes (RAN 6, 9)",
-   "etape": "p-m-aires"
+   "etape": "p-m-aires",
+   "fiche": "Disque : A = π r², périmètre = 2π r. Cube : V = a³. Pavé : V = L × l × h ; 8 sommets, 6 faces, 12 arêtes. Ne pas confondre aire (cm²) et volume (cm³).",
+   "pedagogie": "Fais toujours écrire l'unité et la formule avant les nombres. Manipuler un patron de cube pour compter faces et arêtes. Erreur fréquente : confondre périmètre et aire du disque (2πr / πr²)."
   },
   "m-proportion": {
    "matiere": "Maths",
    "label": "Proportionnalité et pourcentages (RAN 7, 11)",
-   "etape": "p-m-proportion"
+   "etape": "p-m-proportion",
+   "fiche": "Situation de proportionnalité : on passe d'une grandeur à l'autre en multipliant par un même coefficient. Passage à l'unité : 7,50 € ÷ 3 = 2,50 € le kg. Évolutions successives : on multiplie les coefficients (1,2 × 0,8 = 0,96).",
+   "pedagogie": "Fais construire un tableau de proportionnalité et chercher le coefficient. Pour les pourcentages successifs, tester sur 100 € : +20 % → 120 €, −20 % → 96 €. Erreur fréquente : croire que +20 % puis −20 % s'annulent."
   },
   "m-litteral": {
    "matiere": "Maths",
    "label": "Calcul littéral, équations, fonctions (RAN 8, 10)",
-   "etape": "p-m-litteral"
+   "etape": "p-m-litteral",
+   "fiche": "Identités : (a + b)² = a² + 2ab + b² ; a² − b² = (a − b)(a + b). Image de x par f : remplacer x dans l'expression. Fonction linéaire f(x) = ax : droite passant par l'origine (proportionnalité).",
+   "pedagogie": "Pour factoriser, faire reconnaître la forme « carré moins carré » en écrivant 9 = 3². Pour les fonctions, relier tableau, formule et graphique. Erreur fréquente : écrire x² − 9 = (x − 3)²."
   },
   "m-algo": {
    "matiere": "Maths",
    "label": "Algorithmique (RAN 12)",
-   "etape": "p-m-algo"
+   "etape": "p-m-algo",
+   "fiche": "Un algorithme est une suite d'instructions ; une boucle « répéter n fois » répète un bloc. Tourner de 90° quatre fois fait un tour complet (360°) : carré.",
+   "pedagogie": "Faire « jouer le robot » en classe avant Scratch : l'élève exécute les instructions avec son corps. Erreur fréquente : confondre l'angle de rotation et l'angle intérieur de la figure (triangle équilatéral : tourner de 120°)."
   },
   "m-cours": {
    "matiere": "Maths",
    "label": "Triangle, statistiques, probabilités (cours)",
-   "etape": "p-m-triangle"
+   "etape": "p-m-triangle",
+   "fiche": "Médiane : valeur du milieu de la série rangée (partage en deux moitiés). Moyenne : somme ÷ effectif. Deux événements indépendants : p(A et B) = p(A) × p(B).",
+   "pedagogie": "Fais ranger la série avant tout calcul de médiane. Pour les probabilités, construire un arbre. Erreur fréquente : prendre la valeur du milieu sans avoir rangé la série."
   },
   "f-classes": {
    "matiere": "Français",
    "label": "Classes de mots",
-   "etape": "p-f-classes"
+   "etape": "p-f-classes",
+   "fiche": "Déterminant : devant le nom, il l'introduit (le, ce, mon, quelques…). Pronom : remplace un nom ou désigne un participant (je, leur, celui-ci). « leur » devant un verbe = pronom invariable ; devant un nom = déterminant possessif (leurs livres).",
+   "pedagogie": "Faire des manipulations : supprimer, remplacer, déplacer. « Ce » devant un nom → déterminant ; « celui-ci » seul → pronom. Erreur fréquente : écrire « je leurs parle »."
   },
   "f-fonctions": {
    "matiere": "Français",
    "label": "Fonctions dans la phrase",
-   "etape": "p-f-fonctions"
+   "etape": "p-f-fonctions",
+   "fiche": "Attribut du sujet : relié au sujet par un verbe attributif (être, sembler, devenir, paraître…). Complément de phrase : supprimable et déplaçable. COI : complément du verbe introduit par une préposition, non supprimable.",
+   "pedagogie": "Utiliser systématiquement les tests de suppression et de déplacement. Pour l'attribut : remplacer le verbe par « être ». Erreur fréquente : confondre attribut et COD (« il est médecin »)."
   },
   "f-phrase": {
    "matiere": "Français",
    "label": "Phrase simple et complexe",
-   "etape": "p-f-phrase"
+   "etape": "p-f-phrase",
+   "fiche": "Une proposition = un verbe conjugué. Subordonnée relative : introduite par un pronom relatif qui reprend un antécédent. Complétive : introduite par « que », complète un verbe, sans antécédent.",
+   "pedagogie": "Faire compter les verbes conjugués, puis chercher les mots qui relient. Pour « que », chercher s'il y a un nom juste avant qu'il reprend (relative) ou non (complétive). Erreur fréquente : compter un infinitif comme une proposition."
   },
   "f-conjugaison": {
    "matiere": "Français",
    "label": "Conjugaison et valeurs des temps",
-   "etape": "p-f-conjugaison"
+   "etape": "p-f-conjugaison",
+   "fiche": "Conditionnel présent : radical du futur + terminaisons de l'imparfait (-ais, -ions). Valeurs du présent : énonciation, habitude, vérité générale, narration. Récit : passé simple = premier plan, imparfait = arrière-plan.",
+   "pedagogie": "Faire comparer futur et conditionnel avec « nous » (chanterons / chanterions). Pour les valeurs, travailler sur un texte et justifier par le sens. Erreur fréquente : justifier un temps par « c'est du passé »."
   },
   "f-accords": {
    "matiere": "Français",
    "label": "Accords",
-   "etape": "p-f-accords"
+   "etape": "p-f-accords",
+   "fiche": "Participe passé avec avoir : accord avec le COD seulement s'il est placé avant. Verbes pronominaux : accord avec le sujet, sauf si un COD est placé après (« elles se sont lavé les mains »).",
+   "pedagogie": "Faire repérer l'auxiliaire, puis chercher le COD et sa place (flèche). Erreur fréquente : accorder avec avoir comme avec être."
   },
   "f-lexique": {
    "matiere": "Français",
    "label": "Lexique et figures de style",
-   "etape": "p-f-lexique"
+   "etape": "p-f-lexique",
+   "fiche": "Dérivation : préfixe et/ou suffixe ajoutés à un radical (in-croy-able). Hyperonyme : mot général (fleur) ; hyponyme : mot particulier (rose). Anaphore : répétition d'un mot en début de phrase ou de vers.",
+   "pedagogie": "Faire construire des familles de mots en découpant préfixe/radical/suffixe. Pour hyperonyme : « une rose est une sorte de fleur ». Erreur fréquente : confondre champ lexical et famille de mots."
   },
   "f-orthographe": {
    "matiere": "Français",
    "label": "Orthographe et homophones",
-   "etape": "p-f-orthographe"
+   "etape": "p-f-orthographe",
+   "fiche": "Homophones : quand (lorsque) / quant à (en ce qui concerne) / qu'en (que + en). Participe en -é / infinitif en -er : remplacer par « vendu » / « vendre ».",
+   "pedagogie": "Donner un test de remplacement pour chaque homophone et le faire écrire au crayon. Erreur fréquente : « il a manger » (test « vendu » non fait)."
   },
   "h-histoire": {
    "matiere": "Histoire-géo-EMC",
    "label": "Repères d'histoire",
-   "etape": "p-a-hg-temps"
+   "etape": "p-a-hg-temps",
+   "fiche": "Grandes périodes : Antiquité → 476 → Moyen Âge → 1492 → Temps modernes → 1789 → époque contemporaine. Siècle = centaines + 1. Repères : 800 Charlemagne, 1881-1882 lois Ferry, 1944 vote des femmes, 1958 Ve République.",
+   "pedagogie": "Toujours placer la date sur une frise et l'accrocher à un personnage ou une image. Erreur fréquente : 1789 → « XVIIe siècle » (oublier le + 1)."
   },
   "h-geo": {
    "matiere": "Histoire-géo-EMC",
    "label": "Géographie",
-   "etape": "p-a-hg-espace"
+   "etape": "p-a-hg-espace",
+   "fiche": "Échelle 1/25 000 : 1 cm sur la carte = 25 000 cm = 250 m en réalité. Espace urbain / périurbain (couronne sous influence de la ville, navettes) / rural.",
+   "pedagogie": "Faire convertir l'échelle pas à pas (cm → m) et mesurer sur une vraie carte. Partir du lieu de vie des élèves. Erreur fréquente : 1 cm = 25 000 m."
   },
   "h-emc": {
    "matiere": "Histoire-géo-EMC",
    "label": "EMC",
-   "etape": "p-a-hg-emc"
+   "etape": "p-a-hg-emc",
+   "fiche": "Devise : Liberté, Égalité, Fraternité. Laïcité : loi de 1905 (séparation des Églises et de l'État). Pouvoirs : législatif (Parlement), exécutif (Président, gouvernement), judiciaire (juges).",
+   "pedagogie": "Faire vivre les valeurs dans la classe (conseil d'élèves, débat réglé) plutôt que de les réciter. Erreur fréquente : croire que la laïcité interdit les religions."
   },
   "d-didac": {
    "matiere": "Didactique",
    "label": "Didactique et système éducatif",
-   "etape": "p-d-seance"
+   "etape": "p-d-seance",
+   "fiche": "Cycles : 2 = CP-CE1-CE2, 3 = CM1-CM2-6e. Vygotski : zone proximale de développement. Brousseau : théorie des situations didactiques. Évaluation formative (pendant, pour réguler) / sommative (bilan). Différenciation : même objectif, aides et supports adaptés.",
+   "pedagogie": "À l'oral, toujours relier l'auteur à une situation de classe concrète (étayage, groupe de besoin). Erreur fréquente : différencier en baissant l'objectif au lieu d'adapter les aides."
   }
  },
  "questions": [

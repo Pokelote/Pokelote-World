@@ -37,6 +37,9 @@ textarea{width:100%;min-height:120px;background:#0f1828;color:var(--ink);border:
 ul{padding-left:20px;margin:6px 0}
 .mute{color:var(--mute);font-size:14px}
 .ok{color:var(--ok)}.ko{color:var(--ko)}
+.aide{margin:10px 0}.aide h3{font-size:14px;margin:12px 0 4px;color:var(--warn)}.aide p{margin:0}
+details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc)}
+.choix.nsp{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -67,6 +70,20 @@ function nouveau() {
   return { debut: new Date().toISOString(), qs, i: 0, reponses: [] };
 }
 const Q = (id) => B.questions.find((q) => q.id === id);
+
+
+// Aide après chaque réponse (demande de Clément du 08/12/2026) : si c'est faux ou « Je ne sais pas », la
+// bonne réponse, la notion de cours (fiche du thème, avec exemple) et comment l'expliquer à un élève ;
+// si c'est juste, les mêmes contenus restent accessibles en un clic.
+function aide(q, juste) {
+  const th = B.themes[q.theme] || {};
+  const blocs = `<div class="aide">
+    ${th.fiche ? `<h3>📘 Le cours</h3><p>${esc(th.fiche)}</p>` : ""}
+    ${th.pedagogie ? `<h3>🧑‍🏫 Comment l'expliquer à un élève</h3><p>${esc(th.pedagogie)}</p>` : ""}</div>`;
+  return juste
+    ? `<div class="expl">${esc(q.explication)}</div><details class="plus"><summary>Voir le cours et l'explication pédagogique</summary>${blocs}</details>`
+    : `<div class="expl"><b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>${esc(q.explication)}</div>${blocs}`;
+}
 
 function accueil() {
   const n = D.passages.length, der = n ? D.passages[n - 1] : null;
@@ -109,8 +126,8 @@ function repondre(q, k) {
   P.reponses.push({ id: q.id, theme: q.theme, juste, nsp: k === -1 });
   document.querySelectorAll(".choix").forEach((b) => { b.disabled = true; if (+b.dataset.k === q.bonne) b.classList.add("bon"); else if (+b.dataset.k === k) b.classList.add("faux"); });
   document.getElementById("suite").innerHTML = `
-    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse" : k === -1 ? "📌 Noté : à revoir" : "❌ Pas tout à fait"}</p>
-    <div class="expl">${esc(q.explication)}</div>
+    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse" : k === -1 ? "📌 Noté : à revoir. Voici la notion :" : "❌ Pas tout à fait"}</p>
+    ${aide(q, juste)}
     <div class="row"><button class="btn" id="next">${P.i < P.qs.length - 1 ? "Question suivante" : "Voir mon diagnostic"}</button></div>`;
   P.i++;
   ecrire(CLE_EC, P);
