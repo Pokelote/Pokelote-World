@@ -119,6 +119,16 @@ function aide(q, juste) {
     : `<div class="expl"><b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>${esc(q.explication)}</div>${blocs}`;
 }
 
+// Explication modèle d'une question de pédagogie (demande de Clément du 08/12/2026 : « quand je ne sais
+// pas, j'aimerais avoir l'explication ») : la version modèle en 3 phrases et l'astuce pédagogique du thème.
+const NSP = /^\s*$|je ne (sais|connais)|pas cette r[ée]ponse|aucune id[ée]e/i;
+function modeleHtml(p) {
+  const th = B.themes[p.theme] || {};
+  return `<div class="aide"><h3>✍️ Version modèle (3 phrases)</h3><p>${esc(p.modele)}</p>
+    ${th.pedagogie ? `<h3>🧑‍🏫 L'astuce pour l'élève</h3><p>${esc(th.pedagogie)}</p>` : ""}
+    ${th.fiche ? `<h3>📘 La notion</h3><p>${esc(th.fiche)}</p>` : ""}</div>`;
+}
+
 function accueil() {
   const n = S.seances.length;
   const der = n ? S.seances[n - 1] : null;
@@ -200,9 +210,16 @@ function score() {
     ${ratees.length ? `<div class="card"><h2>À revoir</h2><ul>${ratees.map((r) => { const q = B.questions.find((x) => x.id === r.id); return `<li><b>${esc(q.question)}</b><br><span class="mute">Ta réponse : ${esc(r.reponse)} · Bonne réponse : ${esc(q.choix[q.bonne])}</span></li>`; }).join("")}</ul></div>` : ""}
     <div class="card"><h2>🗣️ À toi d'expliquer</h2>
       <p class="mute">Comme face à un élève : 3 phrases simples, un exemple, pas juste la règle.</p>
-      ${seance.pedago.map((p, n) => `<p style="margin:14px 0 6px"><b>${n + 1}. ${esc(p.consigne)}</b></p><textarea id="p${n}" placeholder="Ta réponse en 3 phrases…"></textarea>`).join("")}
+      ${seance.pedago.map((p, n) => `<p style="margin:14px 0 6px"><b>${n + 1}. ${esc(p.consigne)}</b></p><textarea id="p${n}" placeholder="Ta réponse en 3 phrases… (ou « je ne sais pas »)"></textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sec" data-modele="${n}">🤷 Je ne sais pas : voir comment l'expliquer</button></div><div id="m${n}"></div>`).join("")}
       <div class="row"><button class="btn" id="fin">Terminer et enregistrer</button></div>
     </div>`;
+  document.querySelectorAll("[data-modele]").forEach((b) => (b.onclick = () => {
+    const n = +b.dataset.modele, ta = document.getElementById("p" + n);
+    if (!ta.value.trim()) ta.value = "Je ne sais pas.";
+    document.getElementById("m" + n).innerHTML = modeleHtml(seance.pedago[n]);
+    b.disabled = true;
+  }));
   document.getElementById("fin").onclick = () => terminer(sc, ratees);
 }
 
@@ -232,7 +249,12 @@ async function terminer(sc, ratees) {
       <p><b>Conseil :</b> ${esc(conseil)}</p>
       <p class="mute">${ok ? "Séance enregistrée." : "⚠️ Enregistrement en ligne impossible (gardé sur cet appareil)."} Tes thèmes prioritaires pour la prochaine fois : ${S.themesFaibles.map((t) => esc(B.themes[t].label)).join(", ")}.</p>
     </div>
-    <div class="card"><h2>💬 Ton retour sur tes explications</h2>
+    <div class="card"><h2>🗣️ Tes explications</h2>
+      ${pedago.map((p, n) => { const bp = seance.pedago[n]; const vide = NSP.test(p.reponse); return `<p style="margin:12px 0 4px"><b>${n + 1}. ${esc(p.consigne)}</b></p>
+        ${vide ? "" : `<div class="expl"><span class="mute">Ta réponse :</span> ${esc(p.reponse)}</div>`}
+        ${vide ? modeleHtml(bp) : `<details class="plus"><summary>Comparer avec la version modèle</summary>${modeleHtml(bp)}</details>`}`; }).join("")}
+    </div>
+    <div class="card"><h2>💬 Ton retour personnalisé</h2>
       <p>Écris à Claude : <b>« séance finie »</b>. Il lira tes deux réponses et te dira ce qui marche, ce qui est trop long ou confus, avec une version modèle en 3 phrases.</p>
       <div class="row"><button class="btn sec" id="again">Revenir à l'accueil</button></div>
     </div>`;
