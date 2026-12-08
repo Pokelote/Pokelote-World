@@ -1,16 +1,15 @@
 {
  "description": "Historique des séances Acadomia. Mis à jour par la page (synchro du site) puis recopié ici par Claude.",
  "themesFaibles": [
-  "ma-aire-triangle",
-  "fr-figures"
+  "ma-identite"
  ],
  "pedagoFaible": true,
  "statsThemes": {
   "fr-pp-cod": {
-   "vus": 1,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:28:25.253Z"
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "fr-a": {
    "vus": 2,
@@ -19,10 +18,10 @@
    "dernier": "2026-12-08T17:37:26.204Z"
   },
   "ma-aire-triangle": {
-   "vus": 2,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:37:26.204Z"
+   "vus": 4,
+   "justes": 3,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "ma-probas": {
    "vus": 3,
@@ -49,16 +48,16 @@
    "dernier": "2026-12-08T17:32:10.665Z"
   },
   "fr-on": {
-   "vus": 1,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:28:25.253Z"
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "ma-identite": {
-   "vus": 1,
+   "vus": 2,
    "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:28:25.253Z"
+   "serieJuste": 0,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "ma-pourcentages": {
    "vus": 2,
@@ -79,16 +78,16 @@
    "dernier": "2026-12-08T17:32:10.665Z"
   },
   "fr-pc-imp": {
-   "vus": 1,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:32:10.665Z"
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "fr-figures": {
-   "vus": 2,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:37:26.204Z"
+   "vus": 5,
+   "justes": 4,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "fr-ses": {
    "vus": 1,
@@ -97,10 +96,10 @@
    "dernier": "2026-12-08T17:32:10.665Z"
   },
   "an-preterit": {
-   "vus": 1,
-   "justes": 1,
-   "serieJuste": 1,
-   "dernier": "2026-12-08T17:32:10.665Z"
+   "vus": 2,
+   "justes": 2,
+   "serieJuste": 2,
+   "dernier": "2026-12-08T17:41:42.137Z"
   },
   "fr-adverbe": {
    "vus": 1,
@@ -256,6 +255,52 @@
    "retourClaude": {
     "pe-since-for": "Juste et court ; il manque un exemple pour chaque mot et le test « depuis quand ? / pendant combien de temps ? ».",
     "pe-aire": "Pas de réponse : voir la version modèle (le triangle est la moitié d’un rectangle de même base et même hauteur)."
+   }
+  },
+  {
+   "date": "2026-12-08T17:41:42.137Z",
+   "score": 9,
+   "total": 10,
+   "questions": [
+    "an-preterit-2",
+    "ma-aire-triangle-3",
+    "ma-aire-triangle-2",
+    "fr-figures-1",
+    "fr-pp-cod-1",
+    "fr-figures-4",
+    "ma-identite-3",
+    "fr-on-1",
+    "fr-pc-imp-3",
+    "fr-figures-6"
+   ],
+   "ratees": [
+    {
+     "id": "ma-identite-3",
+     "theme": "ma-identite",
+     "reponse": "a² + 5a + 25"
+    }
+   ],
+   "themesRates": [
+    "ma-identite"
+   ],
+   "reexpliques": [],
+   "pedago": [
+    {
+     "id": "pe-oxymore",
+     "theme": "fr-figures",
+     "consigne": "Explique à un élève de 3e, en 3 phrases, la différence entre un oxymore et une hyperbole.",
+     "reponse": "un oxymore c'est lorsque l'on utilise deux mots de sens contraire pour définir la même chose. \nUne hyperbole est lorsque l'on cherche à exagérer, amplifier quelque chose."
+    },
+    {
+     "id": "pe-pp",
+     "theme": "fr-pp-cod",
+     "consigne": "Explique à un élève de 4e, en 3 phrases, l'accord du participe passé avec « avoir ».",
+     "reponse": "Le participe passé avec avoir ne s'accorde que lorsque le COD est avant le verbe."
+    }
+   ],
+   "retourClaude": {
+    "pe-oxymore": "Deux définitions justes, mais sans exemple ni astuce pour les distinguer ; « pour définir la même chose » est flou.",
+    "pe-pp": "Règle exacte en une phrase ; il manque « jamais avec le sujet » et un exemple avant/après (j’ai cueilli des fleurs / les fleurs que j’ai cueillies)."
    }
   }
  ]
