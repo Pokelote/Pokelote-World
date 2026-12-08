@@ -37,6 +37,9 @@ textarea{width:100%;min-height:120px;background:#0f1828;color:var(--ink);border:
 ul{padding-left:20px;margin:6px 0}
 .mute{color:var(--mute);font-size:14px}
 .ok{color:var(--ok)}.ko{color:var(--ko)}
+.aide{margin:10px 0}.aide h3{font-size:14px;margin:12px 0 4px;color:var(--warn)}.aide p{margin:0}
+details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc)}
+.choix.nsp{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -102,6 +105,20 @@ function tirer() {
   };
 }
 
+
+// Aide après chaque réponse (demande de Clément du 08/12/2026) : si c'est faux ou « Je ne sais pas », la
+// bonne réponse, la notion de cours (fiche du thème, avec exemple) et comment l'expliquer à un élève ;
+// si c'est juste, les mêmes contenus restent accessibles en un clic.
+function aide(q, juste) {
+  const th = B.themes[q.theme] || {};
+  const blocs = `<div class="aide">
+    ${th.fiche ? `<h3>📘 Le cours</h3><p>${esc(th.fiche)}</p>` : ""}
+    ${th.pedagogie ? `<h3>🧑‍🏫 Comment l'expliquer à un élève</h3><p>${esc(th.pedagogie)}</p>` : ""}</div>`;
+  return juste
+    ? `<div class="expl">${esc(q.explication)}</div><details class="plus"><summary>Voir le cours et l'explication pédagogique</summary>${blocs}</details>`
+    : `<div class="expl"><b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>${esc(q.explication)}</div>${blocs}`;
+}
+
 function accueil() {
   const n = S.seances.length;
   const der = n ? S.seances[n - 1] : null;
@@ -126,7 +143,7 @@ function question() {
     <div class="card">
       <span class="tag">${seance.i + 1} / 10</span><span class="tag">${esc(q.matiere)}</span><span class="tag ${S.themesFaibles.includes(q.theme) ? "faible" : ""}">${esc(q.themeLabel)}</span>
       <div class="q">${esc(q.question)}</div>
-      <div id="choix">${q.ordre.map((k, n) => `<button class="choix" data-k="${k}">${"ABCD"[n]}. ${esc(q.choix[k])}</button>`).join("")}</div>
+      <div id="choix">${q.ordre.map((k, n) => `<button class="choix" data-k="${k}">${"ABCD"[n]}. ${esc(q.choix[k])}</button>`).join("")}<button class="choix nsp" data-k="-1">🤷 Je ne sais pas</button></div>
       <div id="suite"></div>
     </div>`;
   document.querySelectorAll(".choix").forEach((b) => (b.onclick = () => repondre(q, +b.dataset.k)));
@@ -134,19 +151,19 @@ function question() {
 
 function repondre(q, k) {
   const juste = k === q.bonne;
-  seance.reponses.push({ id: q.id, theme: q.theme, juste, reponse: q.choix[k] });
+  seance.reponses.push({ id: q.id, theme: q.theme, juste, reponse: k === -1 ? "Je ne sais pas" : q.choix[k] });
   document.querySelectorAll(".choix").forEach((b) => {
     b.disabled = true;
     if (+b.dataset.k === q.bonne) b.classList.add("bon");
     else if (+b.dataset.k === k) b.classList.add("faux");
   });
   document.getElementById("suite").innerHTML = `
-    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse !" : "❌ Pas tout à fait."}</p>
-    <div class="expl">${esc(q.explication)}</div>
+    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse !" : k === -1 ? "📌 Pas de souci, voici la notion :" : "❌ Pas tout à fait."}</p>
+    ${aide(q, juste)}
     <div id="reexp"></div>
     <div class="row">
       <button class="btn" id="next">${seance.i < 9 ? "Question suivante" : "Voir mon score"}</button>
-      <button class="btn sec" id="re">Je ne sais plus / Réexplique</button>
+      <button class="btn sec" id="re">Réexplique + question similaire</button>
     </div>`;
   document.getElementById("next").onclick = () => { seance.i++; seance.i < 10 ? question() : score(); };
   document.getElementById("re").onclick = () => reexplique(q);

@@ -5,102 +5,122 @@
   "fr-pp-cod": {
    "matiere": "Français",
    "label": "Accord du participe passé (COD placé avant)",
-   "fiche": "Avec « avoir », le participe passé ne s'accorde JAMAIS avec le sujet. Il s'accorde avec le COD seulement si le COD est placé AVANT le verbe. Exemple : « J'ai mangé les pommes » (COD après → pas d'accord) / « Les pommes que j'ai mangées » (COD « que » = les pommes, avant → accord)."
+   "fiche": "Avec « avoir », le participe passé ne s'accorde JAMAIS avec le sujet. Il s'accorde avec le COD seulement si le COD est placé AVANT le verbe. Exemple : « J'ai mangé les pommes » (COD après → pas d'accord) / « Les pommes que j'ai mangées » (COD « que » = les pommes, avant → accord).",
+   "pedagogie": "Fais-lui d'abord trouver le COD avec « a … qui ? quoi ? », puis montrer du doigt s'il est AVANT ou APRÈS le verbe. S'il est avant, on sait déjà de quoi on parle quand on écrit le participe : on accorde. Erreur fréquente : accorder avec le sujet (« elles ont mangées »)."
   },
   "fr-pc-imp": {
    "matiere": "Français",
    "label": "Passé composé ou imparfait",
-   "fiche": "Imparfait = le décor, ce qui dure, les habitudes (« il pleuvait », « je jouais tous les jours »). Passé composé = une action précise, terminée, qui fait avancer l'histoire (« soudain, il est entré »). Exemple : « Je dormais (décor) quand le réveil a sonné (action). »"
+   "fiche": "Imparfait = le décor, ce qui dure, les habitudes (« il pleuvait », « je jouais tous les jours »). Passé composé = une action précise, terminée, qui fait avancer l'histoire (« soudain, il est entré »). Exemple : « Je dormais (décor) quand le réveil a sonné (action). »",
+   "pedagogie": "Prends l'image d'un film : l'imparfait, c'est le décor que la caméra filme (il pleuvait, la rue était vide) ; le passé composé, c'est l'action qui arrive (soudain, un chat a surgi). Fais-lui souligner en deux couleurs décor et actions dans un court texte. Erreur fréquente : croire que l'imparfait sert à dire que c'est « plus loin dans le passé »."
   },
   "fr-a": {
    "matiere": "Français",
    "label": "a / à",
-   "fiche": "Remplace par « avait » : si ça marche, c'est « a » (verbe avoir) ; sinon c'est « à » (préposition). Exemple : « Il a faim » → il avait faim ✓ ; « Il va à Paris » → il va avait Paris ✗ → à."
+   "fiche": "Remplace par « avait » : si ça marche, c'est « a » (verbe avoir) ; sinon c'est « à » (préposition). Exemple : « Il a faim » → il avait faim ✓ ; « Il va à Paris » → il va avait Paris ✗ → à.",
+   "pedagogie": "Donne un seul test, toujours le même : remplacer par « avait » en lisant la phrase à voix haute. Si la phrase garde du sens, c'est le verbe « a » ; sinon c'est « à ». Erreur fréquente : mettre l'accent au hasard sans faire le test."
   },
   "fr-on": {
    "matiere": "Français",
    "label": "on / ont",
-   "fiche": "Remplace par « il » : si ça marche → « on ». Remplace par « avaient » : si ça marche → « ont ». Exemple : « On mange » (il mange ✓) ; « Ils ont mangé » (ils avaient mangé ✓)."
+   "fiche": "Remplace par « il » : si ça marche → « on ». Remplace par « avaient » : si ça marche → « ont ». Exemple : « On mange » (il mange ✓) ; « Ils ont mangé » (ils avaient mangé ✓).",
+   "pedagogie": "Deux tests à faire à voix haute : remplacer par « il » (→ on) ou par « avaient » (→ ont). Fais-lui écrire le test au crayon au-dessus du mot. Erreur fréquente : « on » devant un participe passé alors qu'il faut « ont » (« ils on gagné »)."
   },
   "fr-ses": {
    "matiere": "Français",
    "label": "s'est / c'est / ses / ces",
-   "fiche": "s'est = verbe pronominal (il s'est levé → je me suis levé). c'est = cela est. ses = les siens (possessif). ces = ceux-là (démonstratif). Exemple : « C'est Paul : il s'est perdu avec ses amis dans ces rues. »"
+   "fiche": "s'est = verbe pronominal (il s'est levé → je me suis levé). c'est = cela est. ses = les siens (possessif). ces = ceux-là (démonstratif). Exemple : « C'est Paul : il s'est perdu avec ses amis dans ces rues. »",
+   "pedagogie": "Construis avec lui un tableau à quatre cases, un test par case : s'est (je me suis…), c'est (cela est), ses (les siens), ces (ceux-là). L'élève essaie les tests un par un jusqu'à ce qu'un marche. Erreur fréquente : écrire « ces » pour un possessif."
   },
   "fr-cod-coi": {
    "matiere": "Français",
    "label": "COD ou COI",
-   "fiche": "On cherche le complément en posant une question après le verbe. Sans préposition (verbe + qui ? quoi ?) → COD. Avec une préposition (à qui ? à quoi ? de quoi ?) → COI. Exemple : « Il mange une pomme » (mange quoi ? → COD) ; « Il parle à Léa » (parle à qui ? → COI)."
+   "fiche": "On cherche le complément en posant une question après le verbe. Sans préposition (verbe + qui ? quoi ?) → COD. Avec une préposition (à qui ? à quoi ? de quoi ?) → COI. Exemple : « Il mange une pomme » (mange quoi ? → COD) ; « Il parle à Léa » (parle à qui ? → COI).",
+   "pedagogie": "Fais poser la question juste après le verbe en lisant à voix haute : s'il faut ajouter « à » ou « de » dans la question, c'est un COI ; sinon c'est un COD. Travaille avec des verbes du quotidien (manger quoi ? / parler à qui ?). Erreur fréquente : prendre un lieu (« il va à Paris ») pour un COI."
   },
   "fr-adverbe": {
    "matiere": "Français",
    "label": "Nature d'un mot : l'adverbe",
-   "fiche": "L'adverbe est un mot invariable qui précise un verbe, un adjectif ou un autre adverbe (souvent en -ment). Exemple : « Il parle doucement », « très grand », « trop vite »."
+   "fiche": "L'adverbe est un mot invariable qui précise un verbe, un adjectif ou un autre adverbe (souvent en -ment). Exemple : « Il parle doucement », « très grand », « trop vite ».",
+   "pedagogie": "Fais-lui essayer de mettre le mot au féminin et au pluriel : s'il ne change jamais, c'est un indice d'adverbe. Puis demande-lui ce qu'il précise (un verbe ? un adjectif ?). Erreur fréquente : confondre l'adverbe avec l'adjectif (« il court rapide »)."
   },
   "fr-figures": {
    "matiere": "Français",
    "label": "Figures de style",
-   "fiche": "Oxymore = deux mots CONTRAIRES collés (« une obscure clarté »). Hyperbole = EXAGÉRATION (« je meurs de faim »). Litote = dire moins pour dire plus (« ce n'est pas mal »). Comparaison = rapprochement AVEC outil (comme, tel) ; métaphore = SANS outil. Astuce : l'oxymore se voit dans deux mots qui s'opposent, l'hyperbole dans une exagération."
+   "fiche": "Oxymore = deux mots CONTRAIRES collés (« une obscure clarté »). Hyperbole = EXAGÉRATION (« je meurs de faim »). Litote = dire moins pour dire plus (« ce n'est pas mal »). Comparaison = rapprochement AVEC outil (comme, tel) ; métaphore = SANS outil. Astuce : l'oxymore se voit dans deux mots qui s'opposent, l'hyperbole dans une exagération.",
+   "pedagogie": "Associe chaque figure à une image : l'oxymore, ce sont deux aimants qui se repoussent (deux mots contraires collés) ; l'hyperbole, c'est un ballon trop gonflé (une exagération). Pour comparaison/métaphore, fais chercher l'outil (« comme ») : présent → comparaison, absent → métaphore."
   },
   "fr-subjonctif": {
    "matiere": "Français",
    "label": "Subjonctif présent",
-   "fiche": "Après « il faut que », « je veux que », « bien que »… on met le subjonctif. Astuce : remplace par « que nous » / « que je fasse » pour l'entendre. Exemple : « Il faut que je fasse », « Je veux qu'il soit là »."
+   "fiche": "Après « il faut que », « je veux que », « bien que »… on met le subjonctif. Astuce : remplace par « que nous » / « que je fasse » pour l'entendre. Exemple : « Il faut que je fasse », « Je veux qu'il soit là ».",
+   "pedagogie": "Donne la liste des déclencheurs (il faut que, je veux que, bien que, pour que) et fais conjuguer à voix haute « que je…, que nous… » : l'oreille aide beaucoup. Erreur fréquente : « il faut que tu fais » au lieu de « fasses »."
   },
   "ma-identite": {
    "matiere": "Maths",
    "label": "Identité remarquable (a+b)²",
-   "fiche": "(a + b)² = a² + 2ab + b². On n'oublie pas le « double produit » 2ab. Exemple : (x + 4)² = x² + 2×x×4 + 16 = x² + 8x + 16."
+   "fiche": "(a + b)² = a² + 2ab + b². On n'oublie pas le « double produit » 2ab. Exemple : (x + 4)² = x² + 2×x×4 + 16 = x² + 8x + 16.",
+   "pedagogie": "Dessine un carré de côté a + b découpé en quatre morceaux : un carré a², un carré b² et DEUX rectangles a × b. L'élève voit ainsi d'où vient le « 2ab ». Erreur fréquente : écrire (a + b)² = a² + b²."
   },
   "ma-equations": {
    "matiere": "Maths",
    "label": "Équations du 1er degré",
-   "fiche": "On garde l'égalité équilibrée, comme une balance : on fait la MÊME opération des deux côtés pour isoler x. Exemple : 2x + 3 = 11 → on enlève 3 des deux côtés : 2x = 8 → on divise les deux côtés par 2 : x = 4."
+   "fiche": "On garde l'égalité équilibrée, comme une balance : on fait la MÊME opération des deux côtés pour isoler x. Exemple : 2x + 3 = 11 → on enlève 3 des deux côtés : 2x = 8 → on divise les deux côtés par 2 : x = 4.",
+   "pedagogie": "Utilise l'image de la balance : ce que l'on fait d'un côté, on le fait de l'autre pour garder l'équilibre. Fais écrire l'opération sur les deux membres (− 5 ; − 5) puis vérifier en remplaçant x. À éviter : « on passe de l'autre côté en changeant le signe », qui ne fait pas comprendre."
   },
   "ma-probas": {
    "matiere": "Maths",
    "label": "Probabilités",
-   "fiche": "Probabilité = nombre d'issues favorables ÷ nombre d'issues possibles. Pour deux événements indépendants qui se suivent (deux lancers), on MULTIPLIE les probabilités. Exemple : deux Pile de suite = 1/2 × 1/2 = 1/4."
+   "fiche": "Probabilité = nombre d'issues favorables ÷ nombre d'issues possibles. Pour deux événements indépendants qui se suivent (deux lancers), on MULTIPLIE les probabilités. Exemple : deux Pile de suite = 1/2 × 1/2 = 1/4.",
+   "pedagogie": "Fais d'abord lister toutes les issues possibles (avec un arbre ou un tableau) avant de calculer. Pour deux lancers, l'arbre montre « la moitié de la moitié » : on multiplie. Erreur fréquente : additionner (1/6 + 1/6) au lieu de multiplier."
   },
   "ma-pourcentages": {
    "matiere": "Maths",
    "label": "Pourcentages et remises",
-   "fiche": "x % de N = N × x ÷ 100. Une remise de x % : on enlève ce montant (ou on multiplie par 1 − x/100). Exemple : −20 % sur 50 € → 50 × 0,8 = 40 €."
+   "fiche": "x % de N = N × x ÷ 100. Une remise de x % : on enlève ce montant (ou on multiplie par 1 − x/100). Exemple : −20 % sur 50 € → 50 × 0,8 = 40 €.",
+   "pedagogie": "Ramène à 100 : « 25 %, c'est 25 € de réduction pour 100 € ». Puis montre la méthode rapide du coefficient : − 25 %, c'est garder 75 %, donc × 0,75. Erreur fréquente : enlever 25 € au lieu de 25 %."
   },
   "ma-pythagore": {
    "matiere": "Maths",
    "label": "Théorème de Pythagore",
-   "fiche": "Dans un triangle rectangle, hypoténuse² = côté1² + côté2². Pour l'hypoténuse : on ADDITIONNE les carrés. Pour un côté de l'angle droit : on SOUSTRAIT (hyp² − autre côté²), puis on prend la racine. Exemple : hyp 5, côté 3 → 25 − 9 = 16 → 4."
+   "fiche": "Dans un triangle rectangle, hypoténuse² = côté1² + côté2². Pour l'hypoténuse : on ADDITIONNE les carrés. Pour un côté de l'angle droit : on SOUSTRAIT (hyp² − autre côté²), puis on prend la racine. Exemple : hyp 5, côté 3 → 25 − 9 = 16 → 4.",
+   "pedagogie": "Fais d'abord repérer l'hypoténuse : en face de l'angle droit, le plus long côté. Règle simple : on cherche le grand côté → on additionne les carrés ; on cherche un petit côté → on soustrait. Fais vérifier à la fin que l'hypoténuse reste bien la plus longue."
   },
   "ma-aire-triangle": {
    "matiere": "Maths",
    "label": "Aire du triangle",
-   "fiche": "Aire du triangle = base × hauteur ÷ 2 (la hauteur est perpendiculaire à la base). Pourquoi ÷ 2 ? Le triangle est la moitié d'un rectangle. Exemple : base 6, hauteur 4 → 6 × 4 ÷ 2 = 12."
+   "fiche": "Aire du triangle = base × hauteur ÷ 2 (la hauteur est perpendiculaire à la base). Pourquoi ÷ 2 ? Le triangle est la moitié d'un rectangle. Exemple : base 6, hauteur 4 → 6 × 4 ÷ 2 = 12.",
+   "pedagogie": "Découpe un rectangle de papier selon sa diagonale : on obtient deux triangles identiques, chacun est la moitié du rectangle. Fais tracer la hauteur (perpendiculaire à la base) avant de calculer. Erreur fréquente : oublier le ÷ 2 ou prendre un côté penché comme hauteur."
   },
   "an-since-for": {
    "matiere": "Anglais",
    "label": "since / for",
-   "fiche": "since + POINT DE DÉPART (une date, un jour, un moment) ; for + DURÉE (une quantité de temps). Exemple : « since 2020 », « since Monday » / « for three years », « for two hours »."
+   "fiche": "since + POINT DE DÉPART (une date, un jour, un moment) ; for + DURÉE (une quantité de temps). Exemple : « since 2020 », « since Monday » / « for three years », « for two hours ».",
+   "pedagogie": "Dessine une frise : since, c'est un point sur la frise (une date de départ) ; for, c'est une flèche qui mesure une durée. Fais poser la question : « depuis quand ? » → since, « pendant combien de temps ? » → for. Erreur fréquente : « since three years », calqué sur « depuis trois ans »."
   },
   "an-preterit": {
    "matiere": "Anglais",
    "label": "Prétérit irrégulier",
-   "fiche": "Les verbes irréguliers s'apprennent par cœur en 3 formes : base – prétérit – participe passé. Exemple : go – went – gone ; see – saw – seen ; buy – bought – bought."
+   "fiche": "Les verbes irréguliers s'apprennent par cœur en 3 formes : base – prétérit – participe passé. Exemple : go – went – gone ; see – saw – seen ; buy – bought – bought.",
+   "pedagogie": "Fais apprendre par séries de 5 verbes, à l'oral et en rythme (go – went – gone), puis réutiliser chaque verbe dans une phrase sur hier (« Yesterday I went… »). Erreur fréquente : ajouter -ed à un verbe irrégulier (« goed »)."
   },
   "an-comparatifs": {
    "matiere": "Anglais",
    "label": "Comparatifs",
-   "fiche": "Adjectif court : adjectif + -er + than (tall → taller than). Adjectif long : more + adjectif + than (more expensive than). Irréguliers : good → better, bad → worse."
+   "fiche": "Adjectif court : adjectif + -er + than (tall → taller than). Adjectif long : more + adjectif + than (more expensive than). Irréguliers : good → better, bad → worse.",
+   "pedagogie": "Fais compter les syllabes : adjectif court → -er + than ; long → more … than. Présente good/better et bad/worse comme des exceptions à connaître par cœur. Erreur fréquente : « more taller »."
   },
   "an-third": {
    "matiere": "Anglais",
    "label": "Third conditional",
-   "fiche": "Third conditional = imaginer un passé différent : If + past perfect (had + participe), would have + participe. Exemple : « If I had woken up earlier, I would have caught the bus. »"
+   "fiche": "Third conditional = imaginer un passé différent : If + past perfect (had + participe), would have + participe. Exemple : « If I had woken up earlier, I would have caught the bus. »",
+   "pedagogie": "Pars d'un regret réel de l'élève en français (« Si j'avais révisé, j'aurais eu une bonne note »), puis calque la structure : If + had + participe passé, would have + participe passé. Erreur fréquente : mettre « would » dans la partie « if »."
   },
   "hi-dates": {
    "matiere": "Histoire",
    "label": "Dates repères",
-   "fiche": "Associe chaque date à une image : 1492 Colomb (Amérique), 1598 Henri IV (édit de Nantes, paix religieuse), 1789 Bastille et Déclaration des droits, 1804 Napoléon empereur, 1905 laïcité, 1914-1918 Grande Guerre, 1939-1945 Seconde Guerre mondiale."
+   "fiche": "Associe chaque date à une image : 1492 Colomb (Amérique), 1598 Henri IV (édit de Nantes, paix religieuse), 1789 Bastille et Déclaration des droits, 1804 Napoléon empereur, 1905 laïcité, 1914-1918 Grande Guerre, 1939-1945 Seconde Guerre mondiale.",
+   "pedagogie": "Ne donne jamais une date seule : accroche-la à une image ou un personnage (Henri IV, la Bastille) et place-la sur une frise. Fais trouver le siècle et ce qui change avant / après. Erreur fréquente : confondre deux dates proches (édit de Nantes 1598 / révocation 1685)."
   }
  },
  "questions": [
