@@ -270,7 +270,7 @@ const FONT_BODY = "'Work Sans', sans-serif";
 // Affiché en petit sur l'écran d'accueil pour diagnostiquer facilement si un appareil tourne
 // sur une vieille version mise en cache — à incrémenter à chaque déploiement, en même temps
 // que CACHE_NAME dans sw.js.
-const APP_VERSION = "112";
+const APP_VERSION = "113";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -1542,7 +1542,24 @@ function CarriereTab({ offerStatus, setOfferStatus }) {
 // révisions CRPE — on y reviendra peut-être plus tard. Le code et les données (ActivityWithPlanTab,
 // FL_STUDIO_PLAN_STAGES, DRAWING_PLAN_STAGES, CHESS_PLAN_STAGES et leurs ressources) restent plus bas
 // dans le fichier, juste retirés de la navigation, pour pouvoir les réactiver facilement.
-const APPRENTISSAGE_SECTIONS = [{ key: "crpe", label: "Révisions CRPE", accent: "#7C99B8" }];
+// Entretien Acadomia (08/12/2026) : le quiz d'entraînement Acadomia/index.html, affiché ici dans un cadre.
+const APPRENTISSAGE_SECTIONS = [
+  { key: "crpe", label: "Révisions CRPE", accent: "#7C99B8" },
+  { key: "acadomia", label: "Entretien Acadomia", accent: "#2E86DE" },
+];
+
+// Quiz du site (Acadomia, diagnostic CRPE) affichés dans un cadre, avec un lien pour l'ouvrir en grand.
+function QuizFrame({ src, title, intro }) {
+  return (
+    <div>
+      <p style={{ color: COLORS.muted, fontSize: 14, margin: "0 0 10px" }}>
+        {intro}{" "}
+        <a href={src} target="_blank" rel="noreferrer" style={{ color: COLORS.text }}>Ouvrir en plein écran ↗</a>
+      </p>
+      <iframe src={src} title={title} style={{ width: "100%", height: "80vh", minHeight: 620, border: `1px solid ${COLORS.border}`, borderRadius: 12, background: "#0D1420", colorScheme: "dark" }} />
+    </div>
+  );
+}
 
 function ApprentissageTab() {
   const [section, setSection] = useState("crpe");
@@ -1550,6 +1567,13 @@ function ApprentissageTab() {
     <div>
       <PillTabs options={APPRENTISSAGE_SECTIONS} activeKey={section} onSelect={setSection} accentOf={(s) => s.accent} />
       {section === "crpe" && <EnseignementTab />}
+      {section === "acadomia" && (
+        <QuizFrame
+          src="./Acadomia/index.html"
+          title="Entraînement Acadomia"
+          intro="Quiz d'entraînement à l'entretien Acadomia (soutien scolaire collège) : 10 QCM + 2 explications par séance, adaptés à tes erreurs."
+        />
+      )}
     </div>
   );
 }
@@ -1862,6 +1886,7 @@ const ENSEIGNEMENT_SECTIONS = [
   { key: "pratique", label: "Inscription & Révision concours" },
   { key: "lecons", label: "Fichiers de révision" },
   { key: "boites", label: "Boîtes à questions" },
+  { key: "diagnostic", label: "Diagnostic" },
 ];
 
 const CRPE_SESSIONS = [
@@ -5672,6 +5697,13 @@ function EnseignementTab() {
       {section === "pratique" && <InscriptionPratiquesContent />}
       {section === "lecons" && <CrpeFichiersContent />}
       {section === "boites" && <CrpeBoitesContent />}
+      {section === "diagnostic" && (
+        <QuizFrame
+          src="./crpe/diagnostic/index.html"
+          title="Diagnostic CRPE"
+          intro="Quiz diagnostic sur toutes les matières (57 QCM) : où tu en es, thème par thème."
+        />
+      )}
     </div>
   );
 }
