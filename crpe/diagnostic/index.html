@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Quiz diagnostic CRPE (demande de Clément du 08/12/2026, « pour voir où j'en suis » avant de reprendre les
+     révisions) : 57 QCM sur toutes les matières (maths, français, histoire-géo-EMC, didactique), ordre des réponses
+     mélangé, bouton « Je ne sais pas » (compté faux, pour un diagnostic honnête), reprise possible en cours de
+     route. Résultat par thème (acquis / à consolider / à reprendre) enregistré dans app_state « crpe-diagnostic »
+     (Supabase), lu par Claude pour replanifier les sessions CRPE. Banque : banque.json. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic CRPE</title>
+<style>
+:root{--bg:#0D1420;--card:#141F33;--ink:#F4F5F7;--mute:#98A2B3;--line:#2B3C57;--acc:#2E86DE;--ok:#2E9E5B;--okbg:#12301f;--ko:#D64545;--kobg:#3a1717;--warn:#F0C14B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.faible{color:var(--warn);border-color:var(--warn)}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px}
+.choix{display:block;width:100%;text-align:left;background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}
+.choix:hover:not(:disabled){border-color:var(--acc)}
+.choix.bon{background:var(--okbg);border-color:var(--ok)}
+.choix.faux{background:var(--kobg);border-color:var(--ko)}
+.choix:disabled{cursor:default}
+.expl{border-left:3px solid var(--acc);padding:8px 12px;background:#0f1828;border-radius:6px;margin:10px 0}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar{height:6px;background:#0f1828;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc)}
+textarea{width:100%;min-height:120px;background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.big{font-size:42px;font-weight:700;margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+</style>
+</head>
+<body>
+<main id="app"><p class="mute">Chargement…</p></main>
+<script>
+const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
+const CLE = "crpe-diagnostic", CLE_EC = "crpe-diagnostic-en-cours";
+const ORDRE = ["Maths", "Français", "Histoire-géo-EMC", "Didactique"];
+const $app = document.getElementById("app");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const H = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+let B, D, P;
+async function lire(cle, defaut) {
+  try { const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?key=eq.${cle}&select=value`, { headers: H }); const rows = await r.json(); if (rows.length) return JSON.parse(rows[0].value); } catch (e) {}
+  try { const l = localStorage.getItem("portail:" + cle); if (l) return JSON.parse(l); } catch (e) {}
+  return defaut;
+}
+async function ecrire(cle, obj) {
+  const value = JSON.stringify(obj);
+  try { localStorage.setItem("portail:" + cle, value); } catch (e) {}
+  try { const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=key`, { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: cle, value, updated_at: new Date().toISOString() }) }); return r.ok; } catch (e) { return false; }
+}
+function nouveau() {
+  const qs = [];
+  ORDRE.forEach((m) => shuffle(B.questions.filter((q) => q.matiere === m)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) })));
+  return { debut: new Date().toISOString(), qs, i: 0, reponses: [] };
+}
+const Q = (id) => B.questions.find((q) => q.id === id);
+
+function accueil() {
+  const n = D.passages.length, der = n ? D.passages[n - 1] : null;
+  $app.innerHTML = `
+    <h1>🩺 Diagnostic CRPE</h1>
+    <p class="sub">${B.questions.length} QCM sur toutes les matières : maths, français, histoire-géo-EMC, didactique · environ 40 minutes</p>
+    <div class="card">
+      <p style="margin:0 0 8px">Le but n'est pas d'avoir une bonne note, mais de savoir <b>où reprendre</b>. Si tu ne sais pas, touche <b>« Je ne sais pas »</b> plutôt que de deviner : le diagnostic sera plus juste.</p>
+      <p class="mute">Tu peux t'arrêter en route : ta progression est gardée et tu reprends où tu en étais.</p>
+      ${der ? `<p class="mute">Dernier diagnostic : ${new Date(der.date).toLocaleDateString("fr-FR")} · ${der.score}/${der.total}</p>` : ""}
+      <div class="row">
+        ${P ? `<button class="btn" id="reprendre">Reprendre (question ${P.i + 1}/${P.qs.length})</button><button class="btn sec" id="go">Recommencer à zéro</button>` : `<button class="btn" id="go">Commencer le diagnostic</button>`}
+        ${der ? `<button class="btn sec" id="voir">Voir le dernier résultat</button>` : ""}
+      </div>
+    </div>`;
+  const go = document.getElementById("go"); if (go) go.onclick = () => { P = nouveau(); ecrire(CLE_EC, P); question(); };
+  const re = document.getElementById("reprendre"); if (re) re.onclick = question;
+  const v = document.getElementById("voir"); if (v) v.onclick = () => resultat(der, false);
+}
+
+function question() {
+  const e = P.qs[P.i], q = Q(e.id);
+  const parM = P.qs.filter((x) => Q(x.id).matiere === q.matiere), k = parM.findIndex((x) => x.id === e.id);
+  $app.innerHTML = `
+    <div class="bar"><i style="width:${(P.i / P.qs.length) * 100}%"></i></div>
+    <div class="card">
+      <span class="tag">${P.i + 1} / ${P.qs.length}</span><span class="tag">${esc(q.matiere)} ${k + 1}/${parM.length}</span><span class="tag">${esc(q.themeLabel)}</span>
+      <div class="q">${esc(q.question)}</div>
+      ${e.ordre.map((c, n) => `<button class="choix" data-k="${c}">${"ABCD"[n]}. ${esc(q.choix[c])}</button>`).join("")}
+      <button class="choix" data-k="-1" style="color:var(--mute)">🤷 Je ne sais pas</button>
+      <div id="suite"></div>
+    </div>
+    <p class="mute" style="text-align:center"><a href="#" id="pause" style="color:var(--mute)">Faire une pause (progression gardée)</a></p>`;
+  document.querySelectorAll(".choix").forEach((b) => (b.onclick = () => repondre(q, +b.dataset.k)));
+  document.getElementById("pause").onclick = (ev) => { ev.preventDefault(); accueil(); };
+}
+
+function repondre(q, k) {
+  const juste = k === q.bonne;
+  P.reponses.push({ id: q.id, theme: q.theme, juste, nsp: k === -1 });
+  document.querySelectorAll(".choix").forEach((b) => { b.disabled = true; if (+b.dataset.k === q.bonne) b.classList.add("bon"); else if (+b.dataset.k === k) b.classList.add("faux"); });
+  document.getElementById("suite").innerHTML = `
+    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse" : k === -1 ? "📌 Noté : à revoir" : "❌ Pas tout à fait"}</p>
+    <div class="expl">${esc(q.explication)}</div>
+    <div class="row"><button class="btn" id="next">${P.i < P.qs.length - 1 ? "Question suivante" : "Voir mon diagnostic"}</button></div>`;
+  P.i++;
+  ecrire(CLE_EC, P);
+  document.getElementById("next").onclick = () => (P.i < P.qs.length ? question() : terminer());
+}
+
+async function terminer() {
+  const parTheme = {};
+  P.reponses.forEach((r) => { const t = (parTheme[r.theme] = parTheme[r.theme] || { vus: 0, justes: 0, nsp: 0 }); t.vus++; if (r.juste) t.justes++; if (r.nsp) t.nsp++; });
+  const passage = { date: new Date().toISOString(), score: P.reponses.filter((r) => r.juste).length, total: P.reponses.length, parTheme, ratees: P.reponses.filter((r) => !r.juste).map((r) => ({ id: r.id, theme: r.theme, nsp: r.nsp })) };
+  D.passages.push(passage);
+  const ok = await ecrire(CLE, D);
+  P = null; ecrire(CLE_EC, null);
+  resultat(passage, ok);
+}
+
+function niveau(t) { const p = t.justes / t.vus; return p >= 0.8 ? ["✅ Acquis", "ok"] : p >= 0.5 ? ["🟠 À consolider", ""] : ["🔴 À reprendre", "ko"]; }
+function resultat(passage, ok) {
+  const parM = {};
+  Object.entries(passage.parTheme).forEach(([t, v]) => { const m = B.themes[t].matiere; (parM[m] = parM[m] || { vus: 0, justes: 0, themes: [] }); parM[m].vus += v.vus; parM[m].justes += v.justes; parM[m].themes.push([t, v]); });
+  $app.innerHTML = `
+    <div class="card" style="text-align:center"><p class="mute" style="margin:0">Diagnostic du ${new Date(passage.date).toLocaleDateString("fr-FR")}</p><div class="big">${passage.score} / ${passage.total}</div></div>
+    ${ORDRE.filter((m) => parM[m]).map((m) => `<div class="card"><h2>${esc(m)} · ${parM[m].justes}/${parM[m].vus}</h2>
+      ${parM[m].themes.map(([t, v]) => { const [l, c] = niveau(v); return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(B.themes[t].label)}</span><span class="${c}" style="white-space:nowrap">${v.justes}/${v.vus} ${l}</span></div>`; }).join("")}</div>`).join("")}
+    <div class="card"><h2>Et maintenant ?</h2>
+      <p>Écris à Claude : <b>« diagnostic fini »</b>. Il lira tes résultats et remplira tes sessions CRPE de la semaine en commençant par les thèmes 🔴, puis 🟠.</p>
+      ${ok === false ? `<p class="ko">⚠️ Enregistrement en ligne impossible : le résultat est gardé sur cet appareil.</p>` : ""}
+      <div class="row"><button class="btn sec" id="acc">Retour</button></div></div>`;
+  document.getElementById("acc").onclick = accueil;
+}
+
+(async () => {
+  try {
+    B = await (await fetch("./banque.json?v=" + Date.now())).json();
+    D = (await lire(CLE, null)) || { passages: [] };
+    P = await lire(CLE_EC, null);
+    if (P && (!P.qs || P.i >= P.qs.length)) P = null;
+    accueil();
+  } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger le diagnostic : ${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>

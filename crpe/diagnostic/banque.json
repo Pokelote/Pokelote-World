@@ -1,0 +1,1019 @@
+{
+ "version": 1,
+ "themes": {
+  "m-geo": {
+   "matiere": "Maths",
+   "label": "Géométrie plane et symétries (RAN 1-2)",
+   "etape": "p-m-geo-plane"
+  },
+  "m-operations": {
+   "matiere": "Maths",
+   "label": "Opérations et division euclidienne (RAN 3)",
+   "etape": "p-m-operations"
+  },
+  "m-arith": {
+   "matiere": "Maths",
+   "label": "Arithmétique (RAN 4)",
+   "etape": "p-m-arith"
+  },
+  "m-rationnels": {
+   "matiere": "Maths",
+   "label": "Fractions, décimaux, rationnels (RAN 5)",
+   "etape": "p-m-rationnels"
+  },
+  "m-aires": {
+   "matiere": "Maths",
+   "label": "Aires, périmètres, volumes (RAN 6, 9)",
+   "etape": "p-m-aires"
+  },
+  "m-proportion": {
+   "matiere": "Maths",
+   "label": "Proportionnalité et pourcentages (RAN 7, 11)",
+   "etape": "p-m-proportion"
+  },
+  "m-litteral": {
+   "matiere": "Maths",
+   "label": "Calcul littéral, équations, fonctions (RAN 8, 10)",
+   "etape": "p-m-litteral"
+  },
+  "m-algo": {
+   "matiere": "Maths",
+   "label": "Algorithmique (RAN 12)",
+   "etape": "p-m-algo"
+  },
+  "m-cours": {
+   "matiere": "Maths",
+   "label": "Triangle, statistiques, probabilités (cours)",
+   "etape": "p-m-triangle"
+  },
+  "f-classes": {
+   "matiere": "Français",
+   "label": "Classes de mots",
+   "etape": "p-f-classes"
+  },
+  "f-fonctions": {
+   "matiere": "Français",
+   "label": "Fonctions dans la phrase",
+   "etape": "p-f-fonctions"
+  },
+  "f-phrase": {
+   "matiere": "Français",
+   "label": "Phrase simple et complexe",
+   "etape": "p-f-phrase"
+  },
+  "f-conjugaison": {
+   "matiere": "Français",
+   "label": "Conjugaison et valeurs des temps",
+   "etape": "p-f-conjugaison"
+  },
+  "f-accords": {
+   "matiere": "Français",
+   "label": "Accords",
+   "etape": "p-f-accords"
+  },
+  "f-lexique": {
+   "matiere": "Français",
+   "label": "Lexique et figures de style",
+   "etape": "p-f-lexique"
+  },
+  "f-orthographe": {
+   "matiere": "Français",
+   "label": "Orthographe et homophones",
+   "etape": "p-f-orthographe"
+  },
+  "h-histoire": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Repères d'histoire",
+   "etape": "p-a-hg-temps"
+  },
+  "h-geo": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Géographie",
+   "etape": "p-a-hg-espace"
+  },
+  "h-emc": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "EMC",
+   "etape": "p-a-hg-emc"
+  },
+  "d-didac": {
+   "matiere": "Didactique",
+   "label": "Didactique et système éducatif",
+   "etape": "p-d-seance"
+  }
+ },
+ "questions": [
+  {
+   "id": "m-geo-1",
+   "matiere": "Maths",
+   "theme": "m-geo",
+   "themeLabel": "Géométrie plane et symétries (RAN 1-2)",
+   "etape": "p-m-geo-plane",
+   "question": "La médiatrice d'un segment [AB] est :",
+   "choix": [
+    "la droite perpendiculaire à [AB] passant par son milieu",
+    "la droite qui passe par A et le milieu de [AB]",
+    "la demi-droite qui partage l'angle en deux",
+    "le cercle de diamètre [AB]"
+   ],
+   "bonne": 0,
+   "explication": "Médiatrice = perpendiculaire au segment en son milieu ; tout point de la médiatrice est à égale distance de A et de B."
+  },
+  {
+   "id": "m-geo-2",
+   "matiere": "Maths",
+   "theme": "m-geo",
+   "themeLabel": "Géométrie plane et symétries (RAN 1-2)",
+   "etape": "p-m-geo-plane",
+   "question": "Combien d'axes de symétrie possède un rectangle qui n'est pas un carré ?",
+   "choix": [
+    "2",
+    "4",
+    "1",
+    "0"
+   ],
+   "bonne": 0,
+   "explication": "Les deux médiatrices des côtés. Les diagonales ne sont PAS des axes (sauf pour le carré, qui en a 4)."
+  },
+  {
+   "id": "m-geo-3",
+   "matiere": "Maths",
+   "theme": "m-geo",
+   "themeLabel": "Géométrie plane et symétries (RAN 1-2)",
+   "etape": "p-m-geo-plane",
+   "question": "Un triangle dont les côtés mesurent 5 cm, 12 cm et 13 cm est :",
+   "choix": [
+    "rectangle",
+    "équilatéral",
+    "isocèle",
+    "quelconque, non rectangle"
+   ],
+   "bonne": 0,
+   "explication": "Réciproque de Pythagore : 5² + 12² = 25 + 144 = 169 = 13² → rectangle."
+  },
+  {
+   "id": "m-operations-1",
+   "matiere": "Maths",
+   "theme": "m-operations",
+   "themeLabel": "Opérations et division euclidienne (RAN 3)",
+   "etape": "p-m-operations",
+   "question": "Calcule 7 × 8 − 4 × 5",
+   "choix": [
+    "36",
+    "260",
+    "140",
+    "20"
+   ],
+   "bonne": 0,
+   "explication": "Priorité à la multiplication : 56 − 20 = 36."
+  },
+  {
+   "id": "m-operations-2",
+   "matiere": "Maths",
+   "theme": "m-operations",
+   "themeLabel": "Opérations et division euclidienne (RAN 3)",
+   "etape": "p-m-operations",
+   "question": "Division euclidienne de 47 par 6 :",
+   "choix": [
+    "quotient 7, reste 5",
+    "quotient 7, reste 6",
+    "quotient 8, reste −1",
+    "quotient 6, reste 11"
+   ],
+   "bonne": 0,
+   "explication": "47 = 6 × 7 + 5 avec 0 ≤ 5 < 6. Le reste doit toujours être inférieur au diviseur."
+  },
+  {
+   "id": "m-arith-1",
+   "matiere": "Maths",
+   "theme": "m-arith",
+   "themeLabel": "Arithmétique (RAN 4)",
+   "etape": "p-m-arith",
+   "question": "PGCD(84 ; 36) =",
+   "choix": [
+    "12",
+    "6",
+    "4",
+    "252"
+   ],
+   "bonne": 0,
+   "explication": "84 = 2² × 3 × 7 et 36 = 2² × 3² → PGCD = 2² × 3 = 12. (252 est le PPCM.)"
+  },
+  {
+   "id": "m-arith-2",
+   "matiere": "Maths",
+   "theme": "m-arith",
+   "themeLabel": "Arithmétique (RAN 4)",
+   "etape": "p-m-arith",
+   "question": "Lequel de ces nombres est premier ?",
+   "choix": [
+    "59",
+    "51",
+    "57",
+    "91"
+   ],
+   "bonne": 0,
+   "explication": "51 = 3 × 17, 57 = 3 × 19, 91 = 7 × 13 ; 59 n'a que deux diviseurs, 1 et 59."
+  },
+  {
+   "id": "m-arith-3",
+   "matiere": "Maths",
+   "theme": "m-arith",
+   "themeLabel": "Arithmétique (RAN 4)",
+   "etape": "p-m-arith",
+   "question": "Lequel de ces nombres est divisible par 9 ?",
+   "choix": [
+    "4 518",
+    "4 517",
+    "4 520",
+    "4 522"
+   ],
+   "bonne": 0,
+   "explication": "Critère : la somme des chiffres est divisible par 9. 4 + 5 + 1 + 8 = 18."
+  },
+  {
+   "id": "m-rationnels-1",
+   "matiere": "Maths",
+   "theme": "m-rationnels",
+   "themeLabel": "Fractions, décimaux, rationnels (RAN 5)",
+   "etape": "p-m-rationnels",
+   "question": "2/3 + 1/4 =",
+   "choix": [
+    "11/12",
+    "3/7",
+    "3/12",
+    "2/12"
+   ],
+   "bonne": 0,
+   "explication": "Même dénominateur : 8/12 + 3/12 = 11/12. On n'additionne jamais les dénominateurs."
+  },
+  {
+   "id": "m-rationnels-2",
+   "matiere": "Maths",
+   "theme": "m-rationnels",
+   "themeLabel": "Fractions, décimaux, rationnels (RAN 5)",
+   "etape": "p-m-rationnels",
+   "question": "Le nombre 1/3 est :",
+   "choix": [
+    "un rationnel non décimal",
+    "un nombre décimal",
+    "un entier",
+    "un nombre irrationnel"
+   ],
+   "bonne": 0,
+   "explication": "1/3 = 0,333… : écriture décimale illimitée, donc pas décimal ; c'est un quotient d'entiers, donc rationnel."
+  },
+  {
+   "id": "m-rationnels-3",
+   "matiere": "Maths",
+   "theme": "m-rationnels",
+   "themeLabel": "Fractions, décimaux, rationnels (RAN 5)",
+   "etape": "p-m-rationnels",
+   "question": "Quel est le plus grand nombre ?",
+   "choix": [
+    "0,7",
+    "2/3",
+    "0,67",
+    "5/8"
+   ],
+   "bonne": 0,
+   "explication": "2/3 ≈ 0,667 ; 5/8 = 0,625 ; 0,67 < 0,7. Le plus grand est 0,7."
+  },
+  {
+   "id": "m-aires-1",
+   "matiere": "Maths",
+   "theme": "m-aires",
+   "themeLabel": "Aires, périmètres, volumes (RAN 6, 9)",
+   "etape": "p-m-aires",
+   "question": "Aire d'un disque de rayon 3 cm :",
+   "choix": [
+    "9π cm²",
+    "6π cm²",
+    "3π cm²",
+    "9 cm²"
+   ],
+   "bonne": 0,
+   "explication": "A = π × r² = π × 3² = 9π cm². (6π est le périmètre.)"
+  },
+  {
+   "id": "m-aires-2",
+   "matiere": "Maths",
+   "theme": "m-aires",
+   "themeLabel": "Aires, périmètres, volumes (RAN 6, 9)",
+   "etape": "p-m-aires",
+   "question": "Volume d'un cube d'arête 4 cm :",
+   "choix": [
+    "64 cm³",
+    "16 cm³",
+    "48 cm³",
+    "96 cm³"
+   ],
+   "bonne": 0,
+   "explication": "V = a³ = 4 × 4 × 4 = 64 cm³. (96 cm² est son aire totale.)"
+  },
+  {
+   "id": "m-aires-3",
+   "matiere": "Maths",
+   "theme": "m-aires",
+   "themeLabel": "Aires, périmètres, volumes (RAN 6, 9)",
+   "etape": "p-m-aires",
+   "question": "Combien d'arêtes possède un pavé droit ?",
+   "choix": [
+    "12",
+    "8",
+    "6",
+    "24"
+   ],
+   "bonne": 0,
+   "explication": "8 sommets, 6 faces, 12 arêtes."
+  },
+  {
+   "id": "m-proportion-1",
+   "matiere": "Maths",
+   "theme": "m-proportion",
+   "themeLabel": "Proportionnalité et pourcentages (RAN 7, 11)",
+   "etape": "p-m-proportion",
+   "question": "3 kg de pommes coûtent 7,50 €. Combien coûtent 5 kg (prix proportionnel) ?",
+   "choix": [
+    "12,50 €",
+    "10,50 €",
+    "12 €",
+    "15 €"
+   ],
+   "bonne": 0,
+   "explication": "Passage à l'unité : 7,50 ÷ 3 = 2,50 € le kg ; 5 × 2,50 = 12,50 €."
+  },
+  {
+   "id": "m-proportion-2",
+   "matiere": "Maths",
+   "theme": "m-proportion",
+   "themeLabel": "Proportionnalité et pourcentages (RAN 7, 11)",
+   "etape": "p-m-proportion",
+   "question": "Un prix augmente de 20 %, puis baisse de 20 %. Au final :",
+   "choix": [
+    "il a baissé de 4 %",
+    "il n'a pas changé",
+    "il a augmenté de 4 %",
+    "il a baissé de 40 %"
+   ],
+   "bonne": 0,
+   "explication": "Coefficients multiplicateurs : 1,2 × 0,8 = 0,96, soit une baisse de 4 %."
+  },
+  {
+   "id": "m-litteral-1",
+   "matiere": "Maths",
+   "theme": "m-litteral",
+   "themeLabel": "Calcul littéral, équations, fonctions (RAN 8, 10)",
+   "etape": "p-m-litteral",
+   "question": "Factorise x² − 9",
+   "choix": [
+    "(x − 3)(x + 3)",
+    "(x − 3)²",
+    "(x − 9)(x + 1)",
+    "x(x − 9)"
+   ],
+   "bonne": 0,
+   "explication": "Identité remarquable a² − b² = (a − b)(a + b) avec b = 3."
+  },
+  {
+   "id": "m-litteral-2",
+   "matiere": "Maths",
+   "theme": "m-litteral",
+   "themeLabel": "Calcul littéral, équations, fonctions (RAN 8, 10)",
+   "etape": "p-m-litteral",
+   "question": "f(x) = 2x − 3. Quelle est l'image de 4 ?",
+   "choix": [
+    "5",
+    "11",
+    "−5",
+    "3,5"
+   ],
+   "bonne": 0,
+   "explication": "f(4) = 2 × 4 − 3 = 5."
+  },
+  {
+   "id": "m-litteral-3",
+   "matiere": "Maths",
+   "theme": "m-litteral",
+   "themeLabel": "Calcul littéral, équations, fonctions (RAN 8, 10)",
+   "etape": "p-m-litteral",
+   "question": "Une fonction linéaire est représentée par :",
+   "choix": [
+    "une droite passant par l'origine",
+    "une droite qui ne passe jamais par l'origine",
+    "une parabole",
+    "une droite horizontale"
+   ],
+   "bonne": 0,
+   "explication": "f(x) = ax : f(0) = 0, donc la droite passe par l'origine (situation de proportionnalité)."
+  },
+  {
+   "id": "m-algo-1",
+   "matiere": "Maths",
+   "theme": "m-algo",
+   "themeLabel": "Algorithmique (RAN 12)",
+   "etape": "p-m-algo",
+   "question": "Scratch : « répéter 4 fois : avancer de 50 ; tourner de 90° ». Le lutin trace :",
+   "choix": [
+    "un carré",
+    "un triangle",
+    "un rectangle non carré",
+    "une ligne droite"
+   ],
+   "bonne": 0,
+   "explication": "4 côtés égaux et 4 angles droits → un carré de côté 50."
+  },
+  {
+   "id": "m-cours-1",
+   "matiere": "Maths",
+   "theme": "m-cours",
+   "themeLabel": "Triangle, statistiques, probabilités (cours)",
+   "etape": "p-m-triangle",
+   "question": "Médiane de la série 3 ; 7 ; 9 ; 12 ; 15 :",
+   "choix": [
+    "9",
+    "9,2",
+    "7",
+    "12"
+   ],
+   "bonne": 0,
+   "explication": "Série rangée de 5 valeurs : la médiane est la 3e, 9. (9,2 est la moyenne.)"
+  },
+  {
+   "id": "m-cours-2",
+   "matiere": "Maths",
+   "theme": "m-cours",
+   "themeLabel": "Triangle, statistiques, probabilités (cours)",
+   "etape": "p-m-triangle",
+   "question": "On lance deux fois un dé équilibré. Probabilité d'obtenir deux fois 6 :",
+   "choix": [
+    "1/36",
+    "1/12",
+    "1/6",
+    "2/6"
+   ],
+   "bonne": 0,
+   "explication": "Événements indépendants : 1/6 × 1/6 = 1/36."
+  },
+  {
+   "id": "f-classes-1",
+   "matiere": "Français",
+   "theme": "f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Ces enfants jouent. » « ces » est :",
+   "choix": [
+    "un déterminant démonstratif",
+    "un pronom démonstratif",
+    "un déterminant possessif",
+    "un adjectif"
+   ],
+   "bonne": 0,
+   "explication": "Placé devant le nom, il le détermine et le montre → déterminant démonstratif."
+  },
+  {
+   "id": "f-classes-2",
+   "matiere": "Français",
+   "theme": "f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Je leur parle. » « leur » est :",
+   "choix": [
+    "un pronom personnel",
+    "un déterminant possessif",
+    "un adverbe",
+    "un nom"
+   ],
+   "bonne": 0,
+   "explication": "Devant un verbe, il remplace « à eux / à elles » → pronom personnel, invariable."
+  },
+  {
+   "id": "f-fonctions-1",
+   "matiere": "Français",
+   "theme": "f-fonctions",
+   "themeLabel": "Fonctions dans la phrase",
+   "etape": "p-f-fonctions",
+   "question": "« Ils semblent fatigués. » « fatigués » est :",
+   "choix": [
+    "attribut du sujet",
+    "COD",
+    "épithète",
+    "complément de phrase"
+   ],
+   "bonne": 0,
+   "explication": "Relié au sujet par un verbe attributif (sembler) → attribut du sujet."
+  },
+  {
+   "id": "f-fonctions-2",
+   "matiere": "Français",
+   "theme": "f-fonctions",
+   "themeLabel": "Fonctions dans la phrase",
+   "etape": "p-f-fonctions",
+   "question": "« Le matin, je cours dans le parc. » « Le matin » est :",
+   "choix": [
+    "un complément de phrase",
+    "un COD",
+    "un COI",
+    "un attribut"
+   ],
+   "bonne": 0,
+   "explication": "Supprimable et déplaçable → complément de phrase (terminologie 2020 ; ancien « complément circonstanciel »)."
+  },
+  {
+   "id": "f-fonctions-3",
+   "matiere": "Français",
+   "theme": "f-fonctions",
+   "themeLabel": "Fonctions dans la phrase",
+   "etape": "p-f-fonctions",
+   "question": "« Je pense à toi. » « à toi » est :",
+   "choix": [
+    "un COI",
+    "un COD",
+    "un complément de phrase",
+    "un attribut"
+   ],
+   "bonne": 0,
+   "explication": "Complément du verbe introduit par « à », non supprimable → COI."
+  },
+  {
+   "id": "f-phrase-1",
+   "matiere": "Français",
+   "theme": "f-phrase",
+   "themeLabel": "Phrase simple et complexe",
+   "etape": "p-f-phrase",
+   "question": "« Je sais qu'il viendra. » « qu'il viendra » est une proposition subordonnée :",
+   "choix": [
+    "conjonctive complétive",
+    "relative",
+    "circonstancielle de cause",
+    "interrogative directe"
+   ],
+   "bonne": 0,
+   "explication": "Introduite par la conjonction « que », complément du verbe « savoir » (sans antécédent) → complétive."
+  },
+  {
+   "id": "f-phrase-2",
+   "matiere": "Français",
+   "theme": "f-phrase",
+   "themeLabel": "Phrase simple et complexe",
+   "etape": "p-f-phrase",
+   "question": "« Le livre que tu lis est passionnant. » « que tu lis » est une subordonnée :",
+   "choix": [
+    "relative",
+    "complétive",
+    "circonstancielle",
+    "indépendante"
+   ],
+   "bonne": 0,
+   "explication": "« que » reprend l'antécédent « le livre » → pronom relatif, subordonnée relative."
+  },
+  {
+   "id": "f-phrase-3",
+   "matiere": "Français",
+   "theme": "f-phrase",
+   "themeLabel": "Phrase simple et complexe",
+   "etape": "p-f-phrase",
+   "question": "Combien de propositions : « Il pleut, je reste à la maison car je suis malade. » ?",
+   "choix": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "bonne": 0,
+   "explication": "Trois verbes conjugués (pleut, reste, suis) → trois propositions."
+  },
+  {
+   "id": "f-conjugaison-1",
+   "matiere": "Français",
+   "theme": "f-conjugaison",
+   "themeLabel": "Conjugaison et valeurs des temps",
+   "etape": "p-f-conjugaison",
+   "question": "« Nous chanterions » est au :",
+   "choix": [
+    "conditionnel présent",
+    "futur simple",
+    "imparfait",
+    "subjonctif présent"
+   ],
+   "bonne": 0,
+   "explication": "Radical du futur (chanter-) + terminaisons de l'imparfait (-ions) → conditionnel présent."
+  },
+  {
+   "id": "f-conjugaison-2",
+   "matiere": "Français",
+   "theme": "f-conjugaison",
+   "themeLabel": "Conjugaison et valeurs des temps",
+   "etape": "p-f-conjugaison",
+   "question": "Passé simple de « venir » à la 3e personne du singulier :",
+   "choix": [
+    "il vint",
+    "il vena",
+    "il venit",
+    "il venut"
+   ],
+   "bonne": 0,
+   "explication": "venir → il vint, ils vinrent."
+  },
+  {
+   "id": "f-conjugaison-3",
+   "matiere": "Français",
+   "theme": "f-conjugaison",
+   "themeLabel": "Conjugaison et valeurs des temps",
+   "etape": "p-f-conjugaison",
+   "question": "« La Terre tourne autour du Soleil. » Valeur du présent :",
+   "choix": [
+    "vérité générale",
+    "présent d'énonciation",
+    "présent de narration",
+    "futur proche"
+   ],
+   "bonne": 0,
+   "explication": "Fait vrai en tout temps → présent de vérité générale."
+  },
+  {
+   "id": "f-conjugaison-4",
+   "matiere": "Français",
+   "theme": "f-conjugaison",
+   "themeLabel": "Conjugaison et valeurs des temps",
+   "etape": "p-f-conjugaison",
+   "question": "Dans un récit au passé, le passé simple sert surtout à :",
+   "choix": [
+    "raconter les actions de premier plan",
+    "décrire le décor",
+    "exprimer une habitude",
+    "exprimer une hypothèse"
+   ],
+   "bonne": 0,
+   "explication": "Passé simple = premier plan (actions qui font avancer le récit) ; imparfait = arrière-plan."
+  },
+  {
+   "id": "f-accords-1",
+   "matiere": "Français",
+   "theme": "f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "Quelle phrase est correctement accordée ?",
+   "choix": [
+    "Les lettres que j'ai écrites sont parties.",
+    "Les lettres que j'ai écrit sont parties.",
+    "J'ai écrites les lettres.",
+    "Les lettres que j'ai écrits sont parties."
+   ],
+   "bonne": 0,
+   "explication": "Avec avoir, accord avec le COD placé avant : « que » = les lettres (fém. plur.) → écrites."
+  },
+  {
+   "id": "f-accords-2",
+   "matiere": "Français",
+   "theme": "f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Elles se sont ___ les mains. »",
+   "choix": [
+    "lavé",
+    "lavées",
+    "lavés",
+    "laver"
+   ],
+   "bonne": 0,
+   "explication": "Le COD « les mains » est placé après : pas d'accord → lavé."
+  },
+  {
+   "id": "f-lexique-1",
+   "matiere": "Français",
+   "theme": "f-lexique",
+   "themeLabel": "Lexique et figures de style",
+   "etape": "p-f-lexique",
+   "question": "Le mot « incroyable » est formé par :",
+   "choix": [
+    "dérivation (préfixe et suffixe)",
+    "composition",
+    "emprunt",
+    "troncation"
+   ],
+   "bonne": 0,
+   "explication": "in- (préfixe) + croy- (radical) + -able (suffixe) → dérivation."
+  },
+  {
+   "id": "f-lexique-2",
+   "matiere": "Français",
+   "theme": "f-lexique",
+   "themeLabel": "Lexique et figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Fleur » par rapport à « rose » et « tulipe » est :",
+   "choix": [
+    "un hyperonyme",
+    "un hyponyme",
+    "un synonyme",
+    "un antonyme"
+   ],
+   "bonne": 0,
+   "explication": "Terme générique qui englobe les autres → hyperonyme (rose = hyponyme de fleur)."
+  },
+  {
+   "id": "f-lexique-3",
+   "matiere": "Français",
+   "theme": "f-lexique",
+   "themeLabel": "Lexique et figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Paris outragé, Paris brisé, Paris martyrisé… » est :",
+   "choix": [
+    "une anaphore",
+    "une litote",
+    "un oxymore",
+    "une métonymie"
+   ],
+   "bonne": 0,
+   "explication": "Répétition d'un mot en début de groupes → anaphore."
+  },
+  {
+   "id": "f-orthographe-1",
+   "matiere": "Français",
+   "theme": "f-orthographe",
+   "themeLabel": "Orthographe et homophones",
+   "etape": "p-f-orthographe",
+   "question": "« ___ à moi, je reste ici. »",
+   "choix": [
+    "Quant",
+    "Quand",
+    "Qu'en",
+    "Kant"
+   ],
+   "bonne": 0,
+   "explication": "« quant à » = en ce qui concerne. « quand » = lorsque."
+  },
+  {
+   "id": "f-orthographe-2",
+   "matiere": "Français",
+   "theme": "f-orthographe",
+   "themeLabel": "Orthographe et homophones",
+   "etape": "p-f-orthographe",
+   "question": "« Il a ___ son travail. »",
+   "choix": [
+    "fini",
+    "finit",
+    "finis",
+    "finir"
+   ],
+   "bonne": 0,
+   "explication": "Participe passé après avoir ; test : remplacer par « vendu » (il a vendu) → fini."
+  },
+  {
+   "id": "h-histoire-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "Date conventionnelle du début du Moyen Âge :",
+   "choix": [
+    "476",
+    "1492",
+    "800",
+    "1789"
+   ],
+   "bonne": 0,
+   "explication": "476 : chute de l'Empire romain d'Occident. 1492 ouvre les Temps modernes."
+  },
+  {
+   "id": "h-histoire-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "1789 appartient au :",
+   "choix": [
+    "XVIIIe siècle",
+    "XVIIe siècle",
+    "XIXe siècle",
+    "XVIe siècle"
+   ],
+   "bonne": 0,
+   "explication": "17 centaines + 1 = XVIIIe siècle (1701-1800)."
+  },
+  {
+   "id": "h-histoire-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "Charlemagne est couronné empereur en :",
+   "choix": [
+    "800",
+    "987",
+    "476",
+    "1515"
+   ],
+   "bonne": 0,
+   "explication": "Noël 800, à Rome. (987 = Hugues Capet.)"
+  },
+  {
+   "id": "h-histoire-4",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "Les lois Ferry (1881-1882) rendent l'école :",
+   "choix": [
+    "gratuite, laïque et obligatoire",
+    "payante et religieuse",
+    "obligatoire jusqu'à 16 ans",
+    "mixte et facultative"
+   ],
+   "bonne": 0,
+   "explication": "Gratuité (1881), obligation et laïcité de l'enseignement (1882) de 6 à 13 ans."
+  },
+  {
+   "id": "h-histoire-5",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "Les femmes obtiennent le droit de vote en France en :",
+   "choix": [
+    "1944",
+    "1918",
+    "1958",
+    "1968"
+   ],
+   "bonne": 0,
+   "explication": "Ordonnance du 21 avril 1944 ; premier vote en 1945."
+  },
+  {
+   "id": "h-histoire-6",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-histoire",
+   "themeLabel": "Repères d'histoire",
+   "etape": "p-a-hg-temps",
+   "question": "La Ve République est fondée en :",
+   "choix": [
+    "1958",
+    "1945",
+    "1946",
+    "1962"
+   ],
+   "bonne": 0,
+   "explication": "Constitution du 4 octobre 1958."
+  },
+  {
+   "id": "h-geo-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Sur une carte au 1/25 000, 1 cm représente :",
+   "choix": [
+    "250 m",
+    "25 m",
+    "2,5 km",
+    "25 km"
+   ],
+   "bonne": 0,
+   "explication": "1 cm = 25 000 cm = 250 m."
+  },
+  {
+   "id": "h-geo-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "L'espace périurbain désigne :",
+   "choix": [
+    "les espaces autour de la ville, sous son influence (lotissements, navettes quotidiennes)",
+    "le centre historique de la ville",
+    "les espaces agricoles isolés",
+    "les espaces de montagne"
+   ],
+   "bonne": 0,
+   "explication": "Couronne de communes autour d'une ville dont les habitants vont travailler en ville."
+  },
+  {
+   "id": "h-emc-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La devise de la République est :",
+   "choix": [
+    "Liberté, Égalité, Fraternité",
+    "Travail, Famille, Patrie",
+    "Liberté, Laïcité, Égalité",
+    "Unité, Liberté, Justice"
+   ],
+   "bonne": 0,
+   "explication": "Inscrite dans la Constitution (article 2). « Travail, Famille, Patrie » est la devise du régime de Vichy."
+  },
+  {
+   "id": "h-emc-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La loi de séparation des Églises et de l'État date de :",
+   "choix": [
+    "1905",
+    "1882",
+    "1789",
+    "2004"
+   ],
+   "bonne": 0,
+   "explication": "1905 : fondement de la laïcité. (2004 = loi sur les signes religieux à l'école.)"
+  },
+  {
+   "id": "h-emc-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le pouvoir législatif (voter les lois) appartient :",
+   "choix": [
+    "au Parlement (Assemblée nationale et Sénat)",
+    "au Président de la République",
+    "au gouvernement seul",
+    "au Conseil constitutionnel"
+   ],
+   "bonne": 0,
+   "explication": "Le Parlement vote la loi ; le gouvernement l'exécute."
+  },
+  {
+   "id": "d-didac-1",
+   "matiere": "Didactique",
+   "theme": "d-didac",
+   "themeLabel": "Didactique et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Le cycle 3 regroupe :",
+   "choix": [
+    "CM1, CM2, 6e",
+    "CE2, CM1, CM2",
+    "CP, CE1, CE2",
+    "6e, 5e, 4e"
+   ],
+   "bonne": 0,
+   "explication": "Cycle 2 = CP-CE1-CE2 ; cycle 3 = CM1-CM2-6e (consolidation)."
+  },
+  {
+   "id": "d-didac-2",
+   "matiere": "Didactique",
+   "theme": "d-didac",
+   "themeLabel": "Didactique et système éducatif",
+   "etape": "p-d-seance",
+   "question": "La « zone proximale de développement » est une notion de :",
+   "choix": [
+    "Vygotski",
+    "Piaget",
+    "Montessori",
+    "Freinet"
+   ],
+   "bonne": 0,
+   "explication": "Vygotski : ce que l'élève réussit avec l'aide d'un adulte ou d'un pair plus avancé."
+  },
+  {
+   "id": "d-didac-3",
+   "matiere": "Didactique",
+   "theme": "d-didac",
+   "themeLabel": "Didactique et système éducatif",
+   "etape": "p-d-seance",
+   "question": "L'évaluation formative sert principalement à :",
+   "choix": [
+    "réguler l'apprentissage pendant qu'il se fait",
+    "classer les élèves en fin d'année",
+    "sanctionner une erreur",
+    "délivrer un diplôme"
+   ],
+   "bonne": 0,
+   "explication": "Formative = pendant l'apprentissage, pour ajuster ; sommative = bilan à la fin."
+  },
+  {
+   "id": "d-didac-4",
+   "matiere": "Didactique",
+   "theme": "d-didac",
+   "themeLabel": "Didactique et système éducatif",
+   "etape": "p-d-seance",
+   "question": "La théorie des situations didactiques est associée à :",
+   "choix": [
+    "Guy Brousseau",
+    "Jean Piaget",
+    "Célestin Freinet",
+    "Philippe Meirieu"
+   ],
+   "bonne": 0,
+   "explication": "Brousseau : situation d'action, de formulation, de validation, d'institutionnalisation."
+  },
+  {
+   "id": "d-didac-5",
+   "matiere": "Didactique",
+   "theme": "d-didac",
+   "themeLabel": "Didactique et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Différencier sa pédagogie, c'est :",
+   "choix": [
+    "adapter les supports, les aides ou les démarches aux besoins des élèves pour un même objectif",
+    "donner un objectif différent à chaque élève",
+    "faire travailler seulement les élèves en difficulté",
+    "noter plus sévèrement les bons élèves"
+   ],
+   "bonne": 0,
+   "explication": "Même objectif d'apprentissage, chemins différents (étayage, supports, groupes de besoin)."
+  }
+ ]
+}
