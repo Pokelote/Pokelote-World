@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- Entraînement à l'entretien Acadomia (demande de Clément du 08/12/2026) : 10 QCM collège par séance
+     (5 sur les thèmes faibles, 5 en rotation, pas les questions exactes de la séance précédente, ordre des
+     réponses mélangé), correction immédiate, bouton « Je ne sais plus / Réexplique » (fiche + question
+     similaire), puis 2 questions de pédagogie à rédiger. Banque : banque_questions.json. Suivi : clé
+     « acadomia-suivi » de app_state (Supabase, comme le reste du site), recopiée par Claude dans suivi.json. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement Acadomia</title>
+<style>
+:root{--bg:#0D1420;--card:#141F33;--ink:#F4F5F7;--mute:#98A2B3;--line:#2B3C57;--acc:#2E86DE;--ok:#2E9E5B;--okbg:#12301f;--ko:#D64545;--kobg:#3a1717;--warn:#F0C14B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.tag{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.faible{color:var(--warn);border-color:var(--warn)}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px}
+.choix{display:block;width:100%;text-align:left;background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}
+.choix:hover:not(:disabled){border-color:var(--acc)}
+.choix.bon{background:var(--okbg);border-color:var(--ok)}
+.choix.faux{background:var(--kobg);border-color:var(--ko)}
+.choix:disabled{cursor:default}
+.expl{border-left:3px solid var(--acc);padding:8px 12px;background:#0f1828;border-radius:6px;margin:10px 0}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar{height:6px;background:#0f1828;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc)}
+textarea{width:100%;min-height:120px;background:#0f1828;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.big{font-size:42px;font-weight:700;margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+</style>
+</head>
+<body>
+<main id="app"><p class="mute">Chargement…</p></main>
+<script>
+const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
+const CLE = "acadomia-suivi";
+const $app = document.getElementById("app");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let B, S, seance;
+
+async function chargerSuivi() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?key=eq.${CLE}&select=value`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
+    const rows = await r.json();
+    if (rows.length) return JSON.parse(rows[0].value);
+  } catch (e) {}
+  try { const l = localStorage.getItem("portail:" + CLE); if (l) return JSON.parse(l); } catch (e) {}
+  return await (await fetch("./suivi.json?v=" + Date.now())).json();
+}
+async function sauverSuivi() {
+  const value = JSON.stringify(S);
+  try { localStorage.setItem("portail:" + CLE, value); } catch (e) {}
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=key`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({ key: CLE, value, updated_at: new Date().toISOString() }),
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+// Tirage : 5 questions sur les thèmes faibles (une par thème, à tour de rôle), 5 en rotation sur les thèmes
+// les moins récemment vus ; jamais une question de la séance précédente ; on préfère les questions jamais
+// vues ou déjà ratées.
+function tirer() {
+  const derniere = S.seances.length ? new Set(S.seances[S.seances.length - 1].questions) : new Set();
+  const vues = {}, ratees = new Set();
+  S.seances.forEach((s) => { s.questions.forEach((id) => (vues[id] = (vues[id] || 0) + 1)); s.ratees.forEach((r) => ratees.add(r.id)); });
+  const prio = (q) => (ratees.has(q.id) ? 0 : vues[q.id] ? 2 : 1) + Math.random();
+  const dispo = (th, pris) => B.questions.filter((q) => q.theme === th && !derniere.has(q.id) && !pris.has(q.id)).sort((a, b) => prio(a) - prio(b));
+  const pris = new Set(), choix = [];
+  const faibles = shuffle(S.themesFaibles.filter((t) => B.themes[t]));
+  let tour = 0;
+  while (choix.length < 5 && faibles.length && tour < 20) {
+    const q = dispo(faibles[tour % faibles.length], pris)[0];
+    if (q) { pris.add(q.id); choix.push(q); }
+    tour++;
+  }
+  const autres = Object.keys(B.themes).filter((t) => !S.themesFaibles.includes(t))
+    .sort((a, b) => ((S.statsThemes[a] || {}).dernier || "") .localeCompare((S.statsThemes[b] || {}).dernier || "") || Math.random() - 0.5);
+  for (const t of autres) { if (choix.length >= 10) break; const q = dispo(t, pris)[0]; if (q) { pris.add(q.id); choix.push(q); } }
+  while (choix.length < 10) { const q = shuffle(B.questions.filter((q) => !pris.has(q.id) && !derniere.has(q.id)))[0]; if (!q) break; pris.add(q.id); choix.push(q); }
+  const derPedago = S.seances.length ? new Set((S.seances[S.seances.length - 1].pedago || []).map((p) => p.id)) : new Set();
+  const peds = shuffle(B.pedagogie.filter((p) => !derPedago.has(p.id))).sort((a, b) => (S.themesFaibles.includes(a.theme) ? 0 : 1) - (S.themesFaibles.includes(b.theme) ? 0 : 1));
+  return {
+    questions: shuffle(choix).map((q) => { const ordre = shuffle([0, 1, 2, 3]); return { ...q, ordre }; }),
+    pedago: peds.slice(0, 2),
+    i: 0, reponses: [],
+  };
+}
+
+function accueil() {
+  const n = S.seances.length;
+  const der = n ? S.seances[n - 1] : null;
+  $app.innerHTML = `
+    <h1>🎓 Entraînement Acadomia</h1>
+    <p class="sub">Soutien scolaire collège · français, maths, anglais, histoire · 10 QCM + 2 explications à rédiger</p>
+    <div class="card">
+      <h2>${n ? `Séance n°${n + 1}` : "Première séance"}</h2>
+      ${der ? `<p class="mute">Dernière séance : ${new Date(der.date).toLocaleDateString("fr-FR")} · ${der.score}/10</p>` : ""}
+      <p style="margin:6px 0">Thèmes prioritaires (tes points faibles) :</p>
+      <div>${S.themesFaibles.map((t) => `<span class="tag faible">${esc(B.themes[t].label)}</span>`).join("")}</div>
+      <p class="mute">La moitié des questions porte sur ces thèmes, le reste tourne sur les autres. Si tu bloques sur une notion, touche « Je ne sais plus / Réexplique ».</p>
+      <div class="row"><button class="btn" id="go">Commencer la séance</button></div>
+    </div>`;
+  document.getElementById("go").onclick = () => { seance = tirer(); question(); };
+}
+
+function question() {
+  const q = seance.questions[seance.i];
+  $app.innerHTML = `
+    <div class="bar"><i style="width:${(seance.i / 10) * 100}%"></i></div>
+    <div class="card">
+      <span class="tag">${seance.i + 1} / 10</span><span class="tag">${esc(q.matiere)}</span><span class="tag ${S.themesFaibles.includes(q.theme) ? "faible" : ""}">${esc(q.themeLabel)}</span>
+      <div class="q">${esc(q.question)}</div>
+      <div id="choix">${q.ordre.map((k, n) => `<button class="choix" data-k="${k}">${"ABCD"[n]}. ${esc(q.choix[k])}</button>`).join("")}</div>
+      <div id="suite"></div>
+    </div>`;
+  document.querySelectorAll(".choix").forEach((b) => (b.onclick = () => repondre(q, +b.dataset.k)));
+}
+
+function repondre(q, k) {
+  const juste = k === q.bonne;
+  seance.reponses.push({ id: q.id, theme: q.theme, juste, reponse: q.choix[k] });
+  document.querySelectorAll(".choix").forEach((b) => {
+    b.disabled = true;
+    if (+b.dataset.k === q.bonne) b.classList.add("bon");
+    else if (+b.dataset.k === k) b.classList.add("faux");
+  });
+  document.getElementById("suite").innerHTML = `
+    <p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse !" : "❌ Pas tout à fait."}</p>
+    <div class="expl">${esc(q.explication)}</div>
+    <div id="reexp"></div>
+    <div class="row">
+      <button class="btn" id="next">${seance.i < 9 ? "Question suivante" : "Voir mon score"}</button>
+      <button class="btn sec" id="re">Je ne sais plus / Réexplique</button>
+    </div>`;
+  document.getElementById("next").onclick = () => { seance.i++; seance.i < 10 ? question() : score(); };
+  document.getElementById("re").onclick = () => reexplique(q);
+}
+
+// « Je ne sais plus » : la fiche du thème avec un exemple, puis une question similaire (même thème, hors
+// séance), qui ne compte pas dans le score.
+function reexplique(q) {
+  const dans = new Set(seance.questions.map((x) => x.id));
+  const sim = shuffle(B.questions.filter((x) => x.theme === q.theme && !dans.has(x.id)))[0] || shuffle(B.questions.filter((x) => x.theme === q.theme && x.id !== q.id))[0];
+  const box = document.getElementById("reexp");
+  box.innerHTML = `<div class="card" style="margin-top:10px;background:#0f1828">
+    <b>📘 ${esc(B.themes[q.theme].label)}</b><p style="margin:6px 0">${esc(B.themes[q.theme].fiche)}</p>
+    ${sim ? `<p style="margin:10px 0 6px"><b>À toi, question similaire :</b> ${esc(sim.question)}</p>
+    <div>${shuffle([0, 1, 2, 3]).map((k) => `<button class="choix sim" data-k="${k}">${esc(sim.choix[k])}</button>`).join("")}</div><div id="simres"></div>` : ""}
+  </div>`;
+  document.getElementById("re").disabled = true;
+  document.querySelectorAll(".sim").forEach((b) => (b.onclick = () => {
+    const k = +b.dataset.k;
+    document.querySelectorAll(".sim").forEach((x) => { x.disabled = true; if (+x.dataset.k === sim.bonne) x.classList.add("bon"); else if (+x.dataset.k === k) x.classList.add("faux"); });
+    document.getElementById("simres").innerHTML = `<div class="expl">${k === sim.bonne ? "✅ " : "❌ "}${esc(sim.explication)}</div>`;
+    seance.reexpliques = (seance.reexpliques || []).concat(q.theme);
+  }));
+}
+
+function score() {
+  const sc = seance.reponses.filter((r) => r.juste).length;
+  const ratees = seance.reponses.filter((r) => !r.juste);
+  $app.innerHTML = `
+    <div class="card" style="text-align:center">
+      <p class="mute" style="margin:0">Score QCM</p><div class="big">${sc} / 10</div>
+      <p style="margin:0">${sc >= 9 ? "Excellent !" : sc >= 7 ? "Bien joué, encore un peu de précision." : sc >= 5 ? "Correct, on consolide les points faibles." : "On reprend les bases ensemble, c'est fait pour ça."}</p>
+    </div>
+    ${ratees.length ? `<div class="card"><h2>À revoir</h2><ul>${ratees.map((r) => { const q = B.questions.find((x) => x.id === r.id); return `<li><b>${esc(q.question)}</b><br><span class="mute">Ta réponse : ${esc(r.reponse)} · Bonne réponse : ${esc(q.choix[q.bonne])}</span></li>`; }).join("")}</ul></div>` : ""}
+    <div class="card"><h2>🗣️ À toi d'expliquer</h2>
+      <p class="mute">Comme face à un élève : 3 phrases simples, un exemple, pas juste la règle.</p>
+      ${seance.pedago.map((p, n) => `<p style="margin:14px 0 6px"><b>${n + 1}. ${esc(p.consigne)}</b></p><textarea id="p${n}" placeholder="Ta réponse en 3 phrases…"></textarea>`).join("")}
+      <div class="row"><button class="btn" id="fin">Terminer et enregistrer</button></div>
+    </div>`;
+  document.getElementById("fin").onclick = () => terminer(sc, ratees);
+}
+
+async function terminer(sc, ratees) {
+  const pedago = seance.pedago.map((p, n) => ({ id: p.id, theme: p.theme, consigne: p.consigne, reponse: document.getElementById("p" + n).value.trim() }));
+  const date = new Date().toISOString();
+  const parTheme = {};
+  seance.reponses.forEach((r) => { (parTheme[r.theme] = parTheme[r.theme] || { vus: 0, justes: 0 }); parTheme[r.theme].vus++; if (r.juste) parTheme[r.theme].justes++; });
+  Object.entries(parTheme).forEach(([t, v]) => {
+    const st = (S.statsThemes[t] = S.statsThemes[t] || { vus: 0, justes: 0, serieJuste: 0, dernier: "" });
+    st.vus += v.vus; st.justes += v.justes; st.dernier = date;
+    st.serieJuste = v.justes === v.vus ? st.serieJuste + 1 : 0;
+    if (v.justes < v.vus && !S.themesFaibles.includes(t)) S.themesFaibles.push(t);
+    if (st.serieJuste >= 2 && S.themesFaibles.includes(t)) S.themesFaibles = S.themesFaibles.filter((x) => x !== t);
+  });
+  (seance.reexpliques || []).forEach((t) => { if (!S.themesFaibles.includes(t)) S.themesFaibles.push(t); });
+  S.seances.push({ date, score: sc, total: 10, questions: seance.questions.map((q) => q.id), ratees: ratees.map((r) => ({ id: r.id, theme: r.theme, reponse: r.reponse })), themesRates: [...new Set(ratees.map((r) => r.theme))], reexpliques: seance.reexpliques || [], pedago, retourClaude: null });
+  const ok = await sauverSuivi();
+  const forts = Object.entries(parTheme).filter(([, v]) => v.justes === v.vus).map(([t]) => B.themes[t].label);
+  const faibles = Object.entries(parTheme).filter(([, v]) => v.justes < v.vus).map(([t]) => B.themes[t].label);
+  const conseil = faibles.length ? `Relis la fiche « ${faibles[0]} » (bouton Réexplique) et refais une séance demain : ces thèmes reviendront en priorité.` : "Tout est juste : demain, concentre-toi sur la qualité de tes explications en 3 phrases.";
+  $app.innerHTML = `
+    <div class="card"><h2>📋 Récap de la séance</h2>
+      <p class="big" style="font-size:30px">${sc} / 10</p>
+      <p><b class="ok">Points forts :</b> ${forts.length ? forts.map(esc).join(", ") : "—"}</p>
+      <p><b class="ko">Points faibles :</b> ${faibles.length ? faibles.map(esc).join(", ") : "aucun aujourd'hui"}</p>
+      <p><b>Conseil :</b> ${esc(conseil)}</p>
+      <p class="mute">${ok ? "Séance enregistrée." : "⚠️ Enregistrement en ligne impossible (gardé sur cet appareil)."} Tes thèmes prioritaires pour la prochaine fois : ${S.themesFaibles.map((t) => esc(B.themes[t].label)).join(", ")}.</p>
+    </div>
+    <div class="card"><h2>💬 Ton retour sur tes explications</h2>
+      <p>Écris à Claude : <b>« séance finie »</b>. Il lira tes deux réponses et te dira ce qui marche, ce qui est trop long ou confus, avec une version modèle en 3 phrases.</p>
+      <div class="row"><button class="btn sec" id="again">Revenir à l'accueil</button></div>
+    </div>`;
+  document.getElementById("again").onclick = accueil;
+}
+
+(async () => {
+  try {
+    B = await (await fetch("./banque_questions.json?v=" + Date.now())).json();
+    S = await chargerSuivi();
+    S.statsThemes = S.statsThemes || {}; S.seances = S.seances || []; S.themesFaibles = S.themesFaibles || [];
+    accueil();
+  } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
