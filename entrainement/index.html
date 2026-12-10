@@ -123,7 +123,7 @@ let CARTES, BANQUE, ETAT, RANS, MATS, DIAG, LOG;
 // réduite de moitié.
 function themesFragiles() {
   const score = {};
-  const der = DIAG.passages.filter((p) => !p.ignore).slice(-1)[0];
+  const der = DIAG.passages.filter((p) => !p.ignore && !(p.test || "").startsWith("survol")).slice(-1)[0];
   if (der) Object.entries(der.parTheme).forEach(([t, v]) => (score[t] = { vus: v.vus, justes: v.justes }));
   const limite = plusJours(-14);
   LOG.log.filter((l) => l.src === "qcm" && l.d >= limite && l.juste !== null).forEach((l) => { const s = (score[l.theme] = score[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
@@ -249,6 +249,13 @@ function vueJour() {
 // ---------- Mode métro (écrit) ----------
 let M = null;
 function vueMetro() {
+  // À l'écrit, les survols se font au format diagnostic (demande du 10/12/2026).
+  const src = source();
+  if (src !== "jour") {
+    $app.innerHTML = choixSource() + `<div class="card"><h2>${SOURCES[src]}</h2><p>À l'écrit, les séries se font au format des diagnostics : une question à la fois, « Je ne sais pas », la correction avec le cours et l'explication pour un élève, puis ton bilan par thème.</p>
+      <div class="row"><a class="btn big" style="text-align:center;text-decoration:none" href="../crpe/diagnostic/?survol=${src}">▶️ Lancer une série de 15</a></div></div>`;
+    brancherSource(vueMetro); return;
+  }
   if (!PROG || PROG.source !== source()) PROG = programme();
   M = { items: PROG.items.slice(), i: 0, ok: 0, ko: 0 };
   if (!M.items.length) { $app.innerHTML = choixSource() + `<div class="card"><h2>🎉 Rien à revoir pour l'instant</h2><p>Tout le programme du jour est fait. Reviens demain, ou lance une série libre.</p><div class="row"><button class="btn" id="libre">Série libre de 10</button></div></div>`; document.getElementById("libre").onclick = () => { PROG.items = libre(10); vueMetro(); }; brancherSource(vueMetro); return; }
@@ -461,7 +468,7 @@ function vueProgres() {
       ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#2E86DE"/>`).join("")}</svg>
       <p class="mute" style="margin:4px 0 0">Taux de réussite par jour (30 derniers jours) · ${parJour.filter(Boolean).reduce((s, v) => s + v.n, 0)} réponses</p>`
     : `<p class="mute">La courbe apparaîtra après tes premières réponses dans l'appli.</p>`;
-  const der = DIAG.passages.filter((p) => !p.ignore).slice(-1)[0];
+  const der = DIAG.passages.filter((p) => !p.ignore && !(p.test || "").startsWith("survol")).slice(-1)[0];
   const parTheme = {};
   if (der) Object.entries(der.parTheme).forEach(([t, v]) => (parTheme[t] = { vus: v.vus, justes: v.justes }));
   LOG.log.filter((l) => l.src === "qcm" && l.juste !== null).forEach((l) => { const s = (parTheme[l.theme] = parTheme[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
