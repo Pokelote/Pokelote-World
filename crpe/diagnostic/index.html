@@ -74,10 +74,30 @@ const TESTS = {
   hg: { nom: "Diagnostic histoire-géo-EMC", duree: "20 min", ico: "🌍", info: "didactique, repères, géographie, EMC" },
   complet: { nom: "Diagnostic complet", duree: "1 h 30, en plusieurs fois si tu veux", ico: "🔬", info: "tout le programme, thème par thème (34 thèmes)" },
   express: { nom: "Diagnostic express", duree: "40 min", ico: "⚡", info: "" },
+  // Séries de survol (10/12/2026) : 15 QCM tirés sur tous les thèmes d'une matière, jamais vus d'abord.
+  "survol-maths": { nom: "Série maths", duree: "10 min", ico: "📐", info: "15 questions nouvelles, tous les thèmes", mats: ["Maths"] },
+  "survol-francais": { nom: "Série français", duree: "10 min", ico: "📖", info: "15 questions nouvelles, tous les thèmes", mats: ["Français"] },
+  "survol-hg": { nom: "Série histoire-géo-EMC", duree: "10 min", ico: "🌍", info: "15 questions nouvelles, tous les thèmes", mats: ["Histoire-géo-EMC"] },
+  "survol-tout": { nom: "Série toutes matières", duree: "10 min", ico: "🎲", info: "15 questions nouvelles, tout le programme", mats: ["Maths", "Français", "Histoire-géo-EMC", "Didactique"] },
 };
-const testDe = (id) => (id.startsWith("m2-") ? "maths" : id.startsWith("f2-") ? "francais" : id.startsWith("h2-") ? "hg" : id.startsWith("c-") ? "complet" : "express");
+let VUS = new Set();
+function tirageSurvol(test, n) {
+  const pool = B.questions.filter((q) => TESTS[test].mats.includes(q.matiere));
+  const parTheme = {};
+  pool.forEach((q) => (parTheme[q.theme] = parTheme[q.theme] || []).push(q));
+  const rang = (q) => (VUS.has(q.id) ? 2 : q.id.startsWith("s") ? 0 : 1);
+  Object.values(parTheme).forEach((l) => { const m = shuffle(l); m.sort((a, b) => rang(a) - rang(b)); l.splice(0, l.length, ...m); });
+  const themes = shuffle(Object.keys(parTheme)), qs = [];
+  for (let i = 0; qs.length < n && themes.some((t) => parTheme[t][i]); i++) themes.forEach((t) => { if (qs.length < n && parTheme[t][i]) qs.push(parTheme[t][i]); });
+  return qs;
+}
+const testDe = (id) => (/^s[mfh]-/.test(id) ? "series" : id.startsWith("m2-") ? "maths" : id.startsWith("f2-") ? "francais" : id.startsWith("h2-") ? "hg" : id.startsWith("c-") ? "complet" : "express");
 function nouveau(test) {
   const qs = [];
+  if (test.startsWith("survol-")) {
+    tirageSurvol(test, 15).sort((a, b) => ORDRE.indexOf(a.matiere) - ORDRE.indexOf(b.matiere)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) }));
+    return { test, debut: new Date().toISOString(), qs, i: 0, reponses: [] };
+  }
   ORDRE.forEach((m) => shuffle(B.questions.filter((q) => q.matiere === m && testDe(q.id) === test)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) })));
   return { test, debut: new Date().toISOString(), qs, i: 0, reponses: [] };
 }
@@ -99,7 +119,7 @@ function aide(q, juste) {
 
 function accueil() {
   const derDe = (t) => [...D.passages].reverse().find((p) => (p.test || "express") === t && !p.ignore);
-  const nb = (t) => B.questions.filter((q) => testDe(q.id) === t).length;
+  const nb = (t) => (TESTS[t].mats ? 15 : B.questions.filter((q) => testDe(q.id) === t).length);
   const bloc = (t) => { const der = derDe(t); return `<div class="card">
       <h2>${TESTS[t].ico} ${TESTS[t].nom}</h2>
       <p class="mute" style="margin:0 0 8px">${nb(t)} QCM · ${TESTS[t].duree}${TESTS[t].info ? " · " + TESTS[t].info : ""}</p>
@@ -115,7 +135,10 @@ function accueil() {
     <div class="card" style="padding:12px 16px">
       <p style="margin:0">Le but n'est pas la note mais de savoir <b>où reprendre</b>. Si tu ne sais pas, touche <b>« Je ne sais pas »</b> plutôt que de deviner. Tu peux faire une pause à tout moment : ta progression est gardée.</p>
     </div>
-    <h2 style="margin:18px 0 8px">Par matière</h2>
+    <h2 style="margin:18px 0 8px">Séries de survol</h2>
+    <p class="mute" style="margin:0 0 8px">À enchaîner autant que tu veux : chaque série reprend des questions que tu n'as pas encore vues, sur tous les thèmes. À l'oral : appli Entraînement, mode Voiture.</p>
+    ${bloc("survol-maths")}${bloc("survol-francais")}${bloc("survol-hg")}${bloc("survol-tout")}
+    <h2 style="margin:18px 0 8px">Diagnostics par matière</h2>
     ${bloc("maths")}${bloc("francais")}${bloc("hg")}
     <h2 style="margin:18px 0 8px">Tout le programme</h2>
     ${bloc("complet")}${bloc("express")}`;
@@ -157,7 +180,8 @@ function repondre(q, k) {
 async function terminer() {
   const parTheme = {};
   P.reponses.forEach((r) => { const t = (parTheme[r.theme] = parTheme[r.theme] || { vus: 0, justes: 0, nsp: 0 }); t.vus++; if (r.juste) t.justes++; if (r.nsp) t.nsp++; });
-  const passage = { test: P.test || "express", date: new Date().toISOString(), score: P.reponses.filter((r) => r.juste).length, total: P.reponses.length, parTheme, ratees: P.reponses.filter((r) => !r.juste).map((r) => ({ id: r.id, theme: r.theme, nsp: r.nsp })) };
+  const passage = { test: P.test || "express", date: new Date().toISOString(), score: P.reponses.filter((r) => r.juste).length, total: P.reponses.length, parTheme, ratees: P.reponses.filter((r) => !r.juste).map((r) => ({ id: r.id, theme: r.theme, nsp: r.nsp })), ids: P.reponses.map((r) => r.id) };
+  passage.ids.forEach((i) => VUS.add(i));
   D.passages.push(passage);
   const ok = await ecrire(CLE, D);
   P = null; ecrire(CLE_EC, null);
@@ -173,22 +197,29 @@ function resultat(passage, ok) {
     ${ORDRE.filter((m) => parM[m]).map((m) => `<div class="card"><h2>${esc(m)} · ${parM[m].justes}/${parM[m].vus}</h2>
       ${parM[m].themes.map(([t, v]) => { const [l, c] = niveau(v); return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(B.themes[t].label)}</span><span class="${c}" style="white-space:nowrap">${v.justes}/${v.vus} ${l}</span></div>`; }).join("")}</div>`).join("")}
     <div class="card"><h2>Et maintenant ?</h2>
-      <p>Écris à Claude : <b>« diagnostic fini »</b>. Il lira tes résultats et remplira tes sessions CRPE de la semaine en commençant par les thèmes 🔴, puis 🟠.</p>
+      ${TESTS[passage.test] && TESTS[passage.test].mats ? `<p>Enchaîne une autre série : elle prendra des questions que tu n'as pas encore vues. Ce soir, écris à Claude <b>« bilan »</b>.</p><div class="row"><button class="btn" id="encore">▶️ Nouvelle série</button></div>` : `<p>Écris à Claude : <b>« diagnostic fini »</b>. Il lira tes résultats et remplira tes sessions CRPE de la semaine en commençant par les thèmes 🔴, puis 🟠.</p>`}
       ${ok === false ? `<p class="ko">⚠️ Enregistrement en ligne impossible : le résultat est gardé sur cet appareil.</p>` : ""}
       <div class="row"><button class="btn sec" id="acc">Retour</button></div></div>`;
   document.getElementById("acc").onclick = accueil;
+  const enc = document.getElementById("encore");
+  if (enc) enc.onclick = () => { P = nouveau(passage.test); ecrire(CLE_EC, P); question(); };
 }
 
 (async () => {
   try {
     const v = "?v=" + Date.now(), get = (f) => fetch("./" + f + v).then((r) => r.json());
-    const [b1, b2, bm, bf, bh] = await Promise.all(["banque.json", "banque-complet.json", "banque-maths.json", "banque-francais.json", "banque-hg.json"].map(get));
-    B = { themes: { ...b1.themes, ...b2.themes }, questions: [...bm.questions, ...bf.questions, ...bh.questions, ...b2.questions, ...b1.questions] };
+    const [b1, b2, bm, bf, bh, bs] = await Promise.all(["banque.json", "banque-complet.json", "banque-maths.json", "banque-francais.json", "banque-hg.json", "banque-series.json"].map(get));
+    B = { themes: { ...b1.themes, ...b2.themes }, questions: [...bm.questions, ...bf.questions, ...bh.questions, ...b2.questions, ...b1.questions, ...bs.questions] };
     D = (await lire(CLE, null)) || { passages: [] };
+    // Questions déjà vues : diagnostics (ids, ratées) + appli Entraînement
+    const LOGE = (await lire("crpe-entrainement", null)) || { log: [] };
+    D.passages.forEach((p) => [...(p.ids || []), ...(p.ratees || []).map((r) => r.id)].forEach((i) => VUS.add(i)));
+    (LOGE.log || []).forEach((l) => VUS.add(l.id));
     P = await lire(CLE_EC, null);
     if (P && (!P.qs || P.i >= P.qs.length)) P = null;
     if (P && !P.test) P.test = "express";
-    accueil();
+    const sv = new URLSearchParams(location.search).get("survol");
+    if (sv && TESTS["survol-" + sv]) { if (!P || P.test !== "survol-" + sv) { P = nouveau("survol-" + sv); ecrire(CLE_EC, P); } question(); } else accueil();
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger le diagnostic : ${esc(e.message)}</p>`; }
 })();
 </script>
