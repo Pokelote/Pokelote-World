@@ -123,7 +123,7 @@ let CARTES, BANQUE, ETAT, RANS, MATS, DIAG, LOG;
 // réduite de moitié.
 function themesFragiles() {
   const score = {};
-  const der = DIAG.passages[DIAG.passages.length - 1];
+  const der = DIAG.passages.filter((p) => !p.ignore).slice(-1)[0];
   if (der) Object.entries(der.parTheme).forEach(([t, v]) => (score[t] = { vus: v.vus, justes: v.justes }));
   const limite = plusJours(-14);
   LOG.log.filter((l) => l.src === "qcm" && l.d >= limite && l.juste !== null).forEach((l) => { const s = (score[l.theme] = score[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
@@ -432,7 +432,7 @@ function vueProgres() {
       ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#2E86DE"/>`).join("")}</svg>
       <p class="mute" style="margin:4px 0 0">Taux de réussite par jour (30 derniers jours) · ${parJour.filter(Boolean).reduce((s, v) => s + v.n, 0)} réponses</p>`
     : `<p class="mute">La courbe apparaîtra après tes premières réponses dans l'appli.</p>`;
-  const der = DIAG.passages[DIAG.passages.length - 1];
+  const der = DIAG.passages.filter((p) => !p.ignore).slice(-1)[0];
   const parTheme = {};
   if (der) Object.entries(der.parTheme).forEach(([t, v]) => (parTheme[t] = { vus: v.vus, justes: v.justes }));
   LOG.log.filter((l) => l.src === "qcm" && l.juste !== null).forEach((l) => { const s = (parTheme[l.theme] = parTheme[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
@@ -442,7 +442,7 @@ function vueProgres() {
     <div class="card"><h2>📊 Vue d'ensemble</h2>
       <div class="tiles"><div class="tile"><b>${serie}</b><span class="mute">jour${serie > 1 ? "s" : ""} d'affilée</span></div>
       <div class="tile"><b>${cartesAcquises}/${CARTES.length}</b><span class="mute">cartes de côté</span></div>
-      <div class="tile"><b>${DIAG.passages.length ? `${der.score}/${der.total}` : "—"}</b><span class="mute">dernier diagnostic</span></div></div>
+      <div class="tile"><b>${der ? `${der.score}/${der.total}` : "—"}</b><span class="mute">dernier diagnostic</span></div></div>
       <div style="margin-top:14px">${courbe}</div></div>
     <div class="card"><h2>Par matière</h2>
       ${Object.keys(MATIERES).map((m) => { const s = mat[m]; if (!s) return `<div class="stat"><span>${MATIERES[m]}</span><span class="mute">pas encore de réponses</span></div>`; const p = s.justes / s.vus; return `<div class="stat"><span>${MATIERES[m]}</span><span style="display:flex;gap:8px;align-items:center">${jauge(p)}<span>${Math.round(p * 100)} %</span></span></div>`; }).join("")}
@@ -465,8 +465,8 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
 (async () => {
   try {
-    const [c, b] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=1").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json())]);
-    CARTES = c; BANQUE = b;
+    const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=1").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=1").then((r) => r.json())]);
+    CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions] };
     [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
     // Matières décochées dans l'onglet Boîtes à questions : l'appli prend quand même les trois.

@@ -64,10 +64,14 @@ async function ecrire(cle, obj) {
   try { localStorage.setItem("portail:" + cle, value); } catch (e) {}
   try { const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?on_conflict=key`, { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: cle, value, updated_at: new Date().toISOString() }) }); return r.ok; } catch (e) { return false; }
 }
-function nouveau() {
+// Deux tests (10/12/2026) : « complet » (banque-complet.json, 116 QCM, ids « c-… », plus représentatif du
+// programme) et « express » (banque.json, 57 QCM). Les deux banques sont réunies dans B.
+const TESTS = { complet: { nom: "Diagnostic complet", duree: "1 h 30, en plusieurs fois si tu veux" }, express: { nom: "Diagnostic express", duree: "40 min" } };
+const testDe = (id) => (id.startsWith("c-") ? "complet" : "express");
+function nouveau(test) {
   const qs = [];
-  ORDRE.forEach((m) => shuffle(B.questions.filter((q) => q.matiere === m)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) })));
-  return { debut: new Date().toISOString(), qs, i: 0, reponses: [] };
+  ORDRE.forEach((m) => shuffle(B.questions.filter((q) => q.matiere === m && testDe(q.id) === test)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) })));
+  return { test, debut: new Date().toISOString(), qs, i: 0, reponses: [] };
 }
 const Q = (id) => B.questions.find((q) => q.id === id);
 
@@ -86,22 +90,27 @@ function aide(q, juste) {
 }
 
 function accueil() {
-  const n = D.passages.length, der = n ? D.passages[n - 1] : null;
+  const derDe = (t) => [...D.passages].reverse().find((p) => (p.test || "express") === t && !p.ignore);
+  const nb = (t) => B.questions.filter((q) => testDe(q.id) === t).length;
+  const bloc = (t) => { const der = derDe(t); return `<div class="card">
+      <h2>${t === "complet" ? "🔬" : "⚡"} ${TESTS[t].nom}</h2>
+      <p class="mute" style="margin:0 0 8px">${nb(t)} QCM · ${TESTS[t].duree}${t === "complet" ? " · tout le programme, thème par thème (34 thèmes)" : ""}</p>
+      ${der ? `<p class="mute">Dernier passage : ${new Date(der.date).toLocaleDateString("fr-FR")} · ${der.score}/${der.total}</p>` : ""}
+      <div class="row">
+        ${P && P.test === t ? `<button class="btn" data-rep="1">Reprendre (question ${P.i + 1}/${P.qs.length})</button>` : ""}
+        <button class="btn ${P && P.test === t ? "sec" : ""}" data-go="${t}">${P && P.test === t ? "Recommencer à zéro" : "Commencer"}</button>
+        ${der ? `<button class="btn sec" data-voir="${t}">Voir le résultat</button>` : ""}
+      </div></div>`; };
   $app.innerHTML = `
     <h1>🩺 Diagnostic CRPE</h1>
-    <p class="sub">${B.questions.length} QCM sur toutes les matières : maths, français, histoire-géo-EMC, didactique · environ 40 minutes</p>
-    <div class="card">
-      <p style="margin:0 0 8px">Le but n'est pas d'avoir une bonne note, mais de savoir <b>où reprendre</b>. Si tu ne sais pas, touche <b>« Je ne sais pas »</b> plutôt que de deviner : le diagnostic sera plus juste.</p>
-      <p class="mute">Tu peux t'arrêter en route : ta progression est gardée et tu reprends où tu en étais.</p>
-      ${der ? `<p class="mute">Dernier diagnostic : ${new Date(der.date).toLocaleDateString("fr-FR")} · ${der.score}/${der.total}</p>` : ""}
-      <div class="row">
-        ${P ? `<button class="btn" id="reprendre">Reprendre (question ${P.i + 1}/${P.qs.length})</button><button class="btn sec" id="go">Recommencer à zéro</button>` : `<button class="btn" id="go">Commencer le diagnostic</button>`}
-        ${der ? `<button class="btn sec" id="voir">Voir le dernier résultat</button>` : ""}
-      </div>
-    </div>`;
-  const go = document.getElementById("go"); if (go) go.onclick = () => { P = nouveau(); ecrire(CLE_EC, P); question(); };
-  const re = document.getElementById("reprendre"); if (re) re.onclick = question;
-  const v = document.getElementById("voir"); if (v) v.onclick = () => resultat(der, false);
+    <p class="sub">Maths, français, histoire-géo-EMC, didactique</p>
+    <div class="card" style="padding:12px 16px">
+      <p style="margin:0">Le but n'est pas la note mais de savoir <b>où reprendre</b>. Si tu ne sais pas, touche <b>« Je ne sais pas »</b> plutôt que de deviner. Tu peux faire une pause à tout moment : ta progression est gardée.</p>
+    </div>
+    ${bloc("complet")}${bloc("express")}`;
+  $app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { P = nouveau(b.dataset.go); ecrire(CLE_EC, P); question(); }));
+  $app.querySelectorAll("[data-rep]").forEach((b) => (b.onclick = question));
+  $app.querySelectorAll("[data-voir]").forEach((b) => (b.onclick = () => resultat(derDe(b.dataset.voir), null)));
 }
 
 function question() {
@@ -137,7 +146,7 @@ function repondre(q, k) {
 async function terminer() {
   const parTheme = {};
   P.reponses.forEach((r) => { const t = (parTheme[r.theme] = parTheme[r.theme] || { vus: 0, justes: 0, nsp: 0 }); t.vus++; if (r.juste) t.justes++; if (r.nsp) t.nsp++; });
-  const passage = { date: new Date().toISOString(), score: P.reponses.filter((r) => r.juste).length, total: P.reponses.length, parTheme, ratees: P.reponses.filter((r) => !r.juste).map((r) => ({ id: r.id, theme: r.theme, nsp: r.nsp })) };
+  const passage = { test: P.test || "express", date: new Date().toISOString(), score: P.reponses.filter((r) => r.juste).length, total: P.reponses.length, parTheme, ratees: P.reponses.filter((r) => !r.juste).map((r) => ({ id: r.id, theme: r.theme, nsp: r.nsp })) };
   D.passages.push(passage);
   const ok = await ecrire(CLE, D);
   P = null; ecrire(CLE_EC, null);
@@ -149,7 +158,7 @@ function resultat(passage, ok) {
   const parM = {};
   Object.entries(passage.parTheme).forEach(([t, v]) => { const m = B.themes[t].matiere; (parM[m] = parM[m] || { vus: 0, justes: 0, themes: [] }); parM[m].vus += v.vus; parM[m].justes += v.justes; parM[m].themes.push([t, v]); });
   $app.innerHTML = `
-    <div class="card" style="text-align:center"><p class="mute" style="margin:0">Diagnostic du ${new Date(passage.date).toLocaleDateString("fr-FR")}</p><div class="big">${passage.score} / ${passage.total}</div></div>
+    <div class="card" style="text-align:center"><p class="mute" style="margin:0">${TESTS[passage.test || "express"].nom} du ${new Date(passage.date).toLocaleDateString("fr-FR")}</p><div class="big">${passage.score} / ${passage.total}</div></div>
     ${ORDRE.filter((m) => parM[m]).map((m) => `<div class="card"><h2>${esc(m)} · ${parM[m].justes}/${parM[m].vus}</h2>
       ${parM[m].themes.map(([t, v]) => { const [l, c] = niveau(v); return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(B.themes[t].label)}</span><span class="${c}" style="white-space:nowrap">${v.justes}/${v.vus} ${l}</span></div>`; }).join("")}</div>`).join("")}
     <div class="card"><h2>Et maintenant ?</h2>
@@ -161,10 +170,12 @@ function resultat(passage, ok) {
 
 (async () => {
   try {
-    B = await (await fetch("./banque.json?v=" + Date.now())).json();
+    const [b1, b2] = await Promise.all([fetch("./banque.json?v=" + Date.now()).then((r) => r.json()), fetch("./banque-complet.json?v=" + Date.now()).then((r) => r.json())]);
+    B = { themes: { ...b1.themes, ...b2.themes }, questions: [...b2.questions, ...b1.questions] };
     D = (await lire(CLE, null)) || { passages: [] };
     P = await lire(CLE_EC, null);
     if (P && (!P.qs || P.i >= P.qs.length)) P = null;
+    if (P && !P.test) P.test = "express";
     accueil();
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger le diagnostic : ${esc(e.message)}</p>`; }
 })();
