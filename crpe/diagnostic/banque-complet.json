@@ -1,0 +1,2102 @@
+{
+ "version": 1,
+ "nom": "Diagnostic complet",
+ "themes": {
+  "c-m-numeration": {
+   "matiere": "Maths",
+   "label": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "fiche": "Chiffre ≠ nombre : dans 43 572, le chiffre des centaines est 5, le nombre de centaines est 435. Un décimal s'écrit comme une fraction décimale : 3,07 = 307/100.",
+   "pedagogie": "Utilise un tableau de numération et du matériel (plaques, barres, cubes) : l'élève voit que 435 centaines sont « contenues » dans le nombre. Erreur fréquente : confondre chiffre et nombre de centaines."
+  },
+  "c-m-operations": {
+   "matiere": "Maths",
+   "label": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "fiche": "Commutativité (a × b = b × a), associativité ((a × b) × c = a × (b × c)), distributivité (a × (b − c) = ab − ac). Division euclidienne : a = b × q + r avec 0 ≤ r < b.",
+   "pedagogie": "Montre le calcul astucieux (25 × 4 = 100) puis nomme la propriété utilisée. Pour la division, fais toujours écrire l'égalité de contrôle. Erreur fréquente : un reste plus grand que le diviseur."
+  },
+  "c-m-arith": {
+   "matiere": "Maths",
+   "label": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "fiche": "Un nombre premier a exactement deux diviseurs (1 n'est pas premier). PPCM : plus petit multiple commun ; PGCD : plus grand diviseur commun. Un nombre impair s'écrit 2n + 1.",
+   "pedagogie": "Fais lister les diviseurs par paires (1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6) pour n'en oublier aucun. Erreur fréquente : croire que 1 est premier ou que tout impair est premier."
+  },
+  "c-m-fractions": {
+   "matiere": "Maths",
+   "label": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "fiche": "a/b de N = N ÷ b × a. Diviser par une fraction = multiplier par son inverse. Comparer : même dénominateur ou écriture décimale. 7/3 = 2 + 1/3 (non décimal).",
+   "pedagogie": "Partage concret (bandes, tablettes de chocolat) avant les règles. Pour « ÷ 1/4 », demande « combien de quarts dans un demi ? ». Erreur fréquente : ajouter numérateurs et dénominateurs."
+  },
+  "c-m-decimaux": {
+   "matiere": "Maths",
+   "label": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "fiche": "Entre deux décimaux on en trouve toujours un autre (2,4 < 2,45 < 2,5). 0,1 × 0,2 = 0,02 (deux chiffres après la virgule). 10⁻² = 0,01.",
+   "pedagogie": "Fais compléter avec des zéros (2,40 et 2,50) pour comparer. Pour le produit, passer par les fractions décimales (1/10 × 2/10 = 2/100). Erreur fréquente : 0,1 × 0,2 = 0,2."
+  },
+  "c-m-proportion": {
+   "matiere": "Maths",
+   "label": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "fiche": "Deux grandeurs sont proportionnelles si on passe de l'une à l'autre en multipliant par un même nombre. Vitesse : d = v × t (20 min = 1/3 h). Échelle 1/200 : 1 cm sur le plan = 200 cm réels.",
+   "pedagogie": "Procédures à faire verbaliser : linéarité (si 2 → 3 €, alors 6 → 9 €), passage à l'unité, coefficient. Erreur fréquente : raisonner en ajoutant (modèle additif) au lieu de multiplier."
+  },
+  "c-m-pourcentages": {
+   "matiere": "Maths",
+   "label": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "fiche": "Taux d'évolution = (valeur finale − valeur initiale) ÷ valeur initiale. Une baisse de 20 % = × 0,8 ; pour retrouver le prix initial on divise par 0,8.",
+   "pedagogie": "Raisonne sur 100 € d'abord. Pour un prix initial, fais vérifier : 60 − 20 % = 48 ✓. Erreur fréquente : ajouter 20 % à 48 pour retrouver le prix initial."
+  },
+  "c-m-litteral": {
+   "matiere": "Maths",
+   "label": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "fiche": "Développer : k(a + b) = ka + kb. Factoriser : chercher le facteur commun. Équation : même opération des deux côtés. Inéquation : idem, mais on change le sens si on multiplie ou divise par un négatif.",
+   "pedagogie": "Image de la balance pour les équations ; vérifier en remplaçant x. Pour factoriser, souligner le facteur commun en couleur. Erreur fréquente : 3(x − 4) = 3x − 4."
+  },
+  "c-m-fonctions": {
+   "matiere": "Maths",
+   "label": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "fiche": "f(x) = ax + b : affine (droite) ; si b = 0, linéaire (passe par l'origine). Coefficient directeur a = (yB − yA) ÷ (xB − xA). Image : f(x) ; antécédent : x tel que f(x) = valeur.",
+   "pedagogie": "Relier tableau, formule et graphique. « Image » = on part de x ; « antécédent » = on part de y. Erreur fréquente : confondre image et antécédent."
+  },
+  "c-m-geo-plane": {
+   "matiere": "Maths",
+   "label": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "fiche": "Somme des angles d'un triangle = 180°. Diagonales qui se coupent en leur milieu ⇔ parallélogramme. Losange : 4 côtés égaux. Triangle isocèle : angles à la base égaux.",
+   "pedagogie": "Construire et mesurer avant d'énoncer la propriété ; faire rédiger « je sais que… or… donc… ». Erreur fréquente : déduire une propriété d'un dessin sans justification."
+  },
+  "c-m-transfo": {
+   "matiere": "Maths",
+   "label": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "fiche": "Symétries, translations, rotations conservent longueurs, angles et aires. Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³. Symétrique de (x ; y) par rapport à O : (−x ; −y).",
+   "pedagogie": "Calque et papier quadrillé pour les transformations. Pour k² : paver un carré agrandi avec le petit carré. Erreur fréquente : aires multipliées par k."
+  },
+  "c-m-triangle": {
+   "matiere": "Maths",
+   "label": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "fiche": "Pythagore : dans un triangle rectangle, hyp² = a² + b² (et réciproque). Thalès : rapports égaux AM/AB = AN/AC = MN/BC. Triangle rectangle : cos = adjacent/hypoténuse, sin = opposé/hyp, tan = opposé/adjacent.",
+   "pedagogie": "Toujours faire coder la figure (angle droit, parallèles) et écrire l'égalité des rapports avant de calculer. Moyen mnémotechnique : SOH-CAH-TOA. Erreur fréquente : mal placer les longueurs dans les rapports."
+  },
+  "c-m-grandeurs": {
+   "matiere": "Maths",
+   "label": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "fiche": "1 m² = 10 000 cm² ; 1 L = 1 dm³. Cylindre : V = π r² h. Cercle : P = π d. Durées : 45 min = 0,75 h.",
+   "pedagogie": "Tableau de conversion avec 2 colonnes par unité pour les aires (3 pour les volumes). Pour les durées, rappeler la base 60. Erreur fréquente : 2 h 45 = 2,45 h."
+  },
+  "c-m-stats-probas": {
+   "matiere": "Maths",
+   "label": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "fiche": "Moyenne = somme ÷ effectif ; médiane = valeur du milieu (série rangée) ; étendue = max − min. P(contraire) = 1 − P. Expériences indépendantes : on multiplie (pièce 3 fois : (1/2)³ = 1/8).",
+   "pedagogie": "Faire ranger la série et construire des arbres. Simuler (lancers réels) pour donner du sens. Erreur fréquente : étendue = valeur maximale."
+  },
+  "c-m-algo": {
+   "matiere": "Maths",
+   "label": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "fiche": "Tableur : la formule utilise le contenu des cellules (=B2*2+1). Boucle : on répète les instructions et la variable évolue (x : 1 → 2 → 4 → 8).",
+   "pedagogie": "Faire « exécuter à la main » en suivant la variable dans un tableau. Erreur fréquente : oublier que la variable est modifiée à chaque tour."
+  },
+  "c-m-didac": {
+   "matiere": "Maths",
+   "label": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "fiche": "Analyser une erreur : identifier la règle fausse que l'élève applique (ex. comparer 0,12 et 0,9 comme des entiers ; additionner sans retenue). Procédures en proportionnalité : linéarité, passage à l'unité, coefficient.",
+   "pedagogie": "Au CRPE, décrire l'erreur, en faire l'hypothèse d'origine, puis proposer une remédiation (matériel, contre-exemple). Erreur fréquente : se contenter de « l'élève s'est trompé »."
+  },
+  "c-f-classes": {
+   "matiere": "Français",
+   "label": "Classes de mots",
+   "etape": "p-f-classes",
+   "fiche": "Déterminant (devant le nom : plusieurs, ce, mon), pronom (remplace : dont, leur), adverbe (invariable : bien). « Dont » est un pronom relatif.",
+   "pedagogie": "Utiliser les manipulations : remplacer, supprimer, déplacer. Erreur fréquente : confondre déterminant indéfini (plusieurs élèves) et pronom indéfini (plusieurs sont venus)."
+  },
+  "c-f-fonctions": {
+   "matiere": "Français",
+   "label": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "fiche": "Complément du nom (le jardin de mon grand-père), apposition (Paul, mon voisin, …), attribut du COD (On a élu Léa déléguée).",
+   "pedagogie": "Faire poser des questions et tester la suppression. Pour l'attribut du COD : « Léa est déléguée » est vrai après l'élection. Erreur fréquente : prendre l'attribut du COD pour un COD."
+  },
+  "c-f-phrase": {
+   "matiere": "Français",
+   "label": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "fiche": "Types : déclaratif, interrogatif, impératif (+ exclamation). Formes : active/passive, affirmative/négative, emphatique. Subordonnées : relative, complétive, circonstancielle (quand → temps).",
+   "pedagogie": "Transformer une phrase (active → passive) pour faire voir les formes. Erreur fréquente : confondre type exclamatif et impératif."
+  },
+  "c-f-conjugaison": {
+   "matiere": "Français",
+   "label": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "fiche": "Subjonctif : que nous allions. Passé antérieur : passé simple de l'auxiliaire + participe (ils eurent fini). Futur antérieur : futur de l'auxiliaire + participe (je serai parti).",
+   "pedagogie": "Temps composé = auxiliaire au temps simple correspondant + participe : faire trouver le temps de l'auxiliaire. Erreur fréquente : confondre futur antérieur et conditionnel passé."
+  },
+  "c-f-valeurs": {
+   "matiere": "Français",
+   "label": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "fiche": "Conditionnel : hypothèse (si + imparfait → conditionnel), futur dans le passé (il a dit qu'il viendrait), politesse.",
+   "pedagogie": "Faire justifier chaque temps par le sens dans un texte. Erreur fréquente : « si j'aurais »."
+  },
+  "c-f-accords": {
+   "matiere": "Français",
+   "label": "Accords",
+   "etape": "p-f-accords",
+   "fiche": "Couleurs : un nom de fruit/fleur employé comme adjectif reste invariable (des robes orange ; sauf rose, mauve). Pronominal avec COD après : pas d'accord (ils se sont écrit des lettres). « C'est nous qui avons » : accord avec l'antécédent.",
+   "pedagogie": "Faire chercher le COD et sa place, et l'antécédent de « qui ». Erreur fréquente : accorder « orange »."
+  },
+  "c-f-lexique": {
+   "matiere": "Français",
+   "label": "Lexique",
+   "etape": "p-f-lexique",
+   "fiche": "Composition (porte-monnaie) / dérivation (in-croy-able). Champ lexical : mots d'un même thème dans un texte. Polysémie : un mot, plusieurs sens.",
+   "pedagogie": "Construire des familles de mots et des réseaux de sens en classe. Erreur fréquente : confondre champ lexical et famille de mots."
+  },
+  "c-f-orthographe": {
+   "matiere": "Français",
+   "label": "Orthographe",
+   "etape": "p-f-orthographe",
+   "fiche": "Quand (lorsque) / quant à. Pluriels en -oux : bijou, caillou, chou, genou, hibou, joujou, pou.",
+   "pedagogie": "Tests de remplacement et listes d'exceptions mémorisées en chanson. Erreur fréquente : « bijous »."
+  },
+  "c-f-texte": {
+   "matiere": "Français",
+   "label": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "fiche": "Narrateur personnage (je) ou extérieur. Focalisation interne (vu par un personnage), externe, zéro (omniscient). Discours direct / indirect (il demanda s'il viendrait) / indirect libre. Texte argumentatif : convaincre.",
+   "pedagogie": "Faire repérer les pronoms et les verbes de parole ; transformer un discours direct en indirect. Erreur fréquente : confondre auteur et narrateur."
+  },
+  "c-f-figures": {
+   "matiere": "Français",
+   "label": "Figures de style",
+   "etape": "p-f-lexique",
+   "fiche": "Métaphore (rapprochement sans outil : la Nature est un temple), métonymie (le contenant pour le contenu : boire un verre), comparaison, litote, hyperbole, oxymore.",
+   "pedagogie": "Pour la métonymie, demander « que boit-on vraiment ? ». Erreur fréquente : confondre métaphore et métonymie."
+  },
+  "c-f-didac": {
+   "matiere": "Français",
+   "label": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "fiche": "Conscience phonologique : percevoir et manipuler syllabes et phonèmes. Phonème = son distinctif ; graphème = lettre(s) qui codent un son (« oi » → [wa]). Au CP : code (décodage) + compréhension, en parallèle.",
+   "pedagogie": "Jeux oraux sur les sons avant l'écrit ; correspondances graphème-phonème explicites. Erreur fréquente : confondre phonème et lettre."
+  },
+  "c-h-antiquite": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "fiche": "Alésia (52 av. J.-C.) : César bat Vercingétorix. Pax romana : stabilité de l'Empire (Ier-IIe siècles). Clovis baptisé à Reims (vers 496-508). 476 : fin de l'Empire romain d'Occident.",
+   "pedagogie": "Accrocher chaque date à un personnage et une image ; frise collective en classe. Erreur fréquente : placer les Gaulois après les Romains."
+  },
+  "c-h-moderne": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "fiche": "1492 Colomb ; 1515 Marignan (François Ier) ; 1598 édit de Nantes (Henri IV) ; Louis XIV (1643-1715) et Versailles, symbole de la monarchie absolue ; Magellan (1519-1522).",
+   "pedagogie": "Partir de documents (portrait de Louis XIV, plan de Versailles) pour faire comprendre la mise en scène du pouvoir. Erreur fréquente : confondre les rois."
+  },
+  "c-h-contemp": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "fiche": "1804 Code civil ; 1848 abolition définitive de l'esclavage et suffrage universel masculin ; révolution industrielle (charbon, vapeur, chemin de fer) ; 18 juin 1940 appel de de Gaulle ; 1957 traités de Rome (CEE).",
+   "pedagogie": "Toujours relier la date à un changement concret pour les gens. Erreur fréquente : 1794 comme date définitive de l'abolition (rétablie en 1802)."
+  },
+  "c-h-geo": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Géographie",
+   "etape": "p-a-hg-espace",
+   "fiche": "Métropole : grande ville qui concentre population et commandement. Espaces de faible densité. Développement durable : économique + social + environnemental. Légende = explication des figurés. France ≈ 68 millions d'habitants.",
+   "pedagogie": "Partir du lieu de vie des élèves et changer d'échelle. Erreur fréquente : confondre légende et échelle."
+  },
+  "c-h-emc": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "EMC",
+   "etape": "p-a-hg-emc",
+   "fiche": "Vote à 18 ans. Symboles : Marianne, drapeau, Marseillaise, devise, 14 Juillet. Débat réglé : règles de parole, rôles, argumentation.",
+   "pedagogie": "Faire vivre l'EMC (débats, conseils d'élèves) plutôt que de réciter. Erreur fréquente : réduire l'EMC à l'instruction civique."
+  },
+  "c-h-didac": {
+   "matiere": "Histoire-géo-EMC",
+   "label": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "fiche": "Source primaire : produite à l'époque étudiée. Cycle 2 : « Questionner le monde » (se situer dans l'espace et le temps) ; l'histoire et la géographie commencent au cycle 3.",
+   "pedagogie": "Une séance part d'une question et de documents, se termine par une trace écrite. Erreur fréquente : un cours raconté sans activité des élèves."
+  },
+  "c-d-general": {
+   "matiere": "Didactique",
+   "label": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "fiche": "Piaget (assimilation/accommodation, stades), Vygotski (ZPD), Bruner (étayage), Brousseau (situations didactiques), Freinet (texte libre, correspondance), Montessori (matériel). Cycles 1 (maternelle), 2, 3. Socle commun : 5 domaines. PAP (troubles des apprentissages), PAI (santé), PPS (handicap, MDPH). RASED. Évaluation diagnostique / formative / sommative.",
+   "pedagogie": "À l'oral, relier chaque notion à une situation concrète de classe. Erreur fréquente : confondre PAP, PAI et PPS."
+  }
+ },
+ "questions": [
+  {
+   "id": "c-m-numeration-1",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Dans 43 572, quel est le chiffre des centaines ?",
+   "choix": [
+    "5",
+    "3",
+    "435",
+    "7"
+   ],
+   "bonne": 0,
+   "explication": "4 dizaines de mille, 3 unités de mille, 5 centaines, 7 dizaines, 2 unités."
+  },
+  {
+   "id": "c-m-numeration-2",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Dans 43 572, quel est le nombre de centaines ?",
+   "choix": [
+    "435",
+    "5",
+    "4 357",
+    "43"
+   ],
+   "bonne": 0,
+   "explication": "On compte toutes les centaines contenues : 43 572 = 435 centaines et 72 unités."
+  },
+  {
+   "id": "c-m-numeration-3",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "3,07 s'écrit aussi :",
+   "choix": [
+    "307/100",
+    "37/100",
+    "3/7",
+    "307/10"
+   ],
+   "bonne": 0,
+   "explication": "3,07 = 3 + 7/100 = 307/100."
+  },
+  {
+   "id": "c-m-operations-1",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "Quelle propriété justifie 25 × 37 × 4 = 37 × 100 ?",
+   "choix": [
+    "la commutativité et l'associativité de la multiplication",
+    "la distributivité",
+    "l'élément neutre",
+    "les priorités opératoires"
+   ],
+   "bonne": 0,
+   "explication": "On change l'ordre et le regroupement des facteurs : 25 × 4 = 100."
+  },
+  {
+   "id": "c-m-operations-2",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "18 × 99 se calcule astucieusement comme :",
+   "choix": [
+    "18 × 100 − 18",
+    "18 × 100 − 1",
+    "18 × 90 + 9",
+    "1 800 − 99"
+   ],
+   "bonne": 0,
+   "explication": "Distributivité : 18 × (100 − 1) = 1 800 − 18 = 1 782."
+  },
+  {
+   "id": "c-m-operations-3",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "Division euclidienne de 158 par 12 :",
+   "choix": [
+    "q = 13 et r = 2",
+    "q = 13 et r = 14",
+    "q = 12 et r = 14",
+    "q = 14 et r = −10"
+   ],
+   "bonne": 0,
+   "explication": "158 = 12 × 13 + 2 avec 2 < 12."
+  },
+  {
+   "id": "c-m-arith-1",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "PPCM(12 ; 18) =",
+   "choix": [
+    "36",
+    "6",
+    "216",
+    "72"
+   ],
+   "bonne": 0,
+   "explication": "Multiples de 18 : 18, 36… 36 est le premier multiple de 12. (6 est le PGCD.)"
+  },
+  {
+   "id": "c-m-arith-2",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Combien le nombre 36 a-t-il de diviseurs ?",
+   "choix": [
+    "9",
+    "8",
+    "6",
+    "12"
+   ],
+   "bonne": 0,
+   "explication": "1, 2, 3, 4, 6, 9, 12, 18, 36 : 9 diviseurs (6 × 6 ne compte qu'une fois)."
+  },
+  {
+   "id": "c-m-arith-3",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Si n est un entier, 2n + 1 est toujours :",
+   "choix": [
+    "impair",
+    "pair",
+    "premier",
+    "multiple de 3"
+   ],
+   "bonne": 0,
+   "explication": "2n est pair, donc 2n + 1 est impair (pas forcément premier : n = 4 donne 9)."
+  },
+  {
+   "id": "c-m-arith-4",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Le nombre 1 est-il premier ?",
+   "choix": [
+    "Non : il n'a qu'un seul diviseur",
+    "Oui, comme tous les impairs",
+    "Oui : il n'est divisible que par 1 et lui-même",
+    "Cela dépend de la convention"
+   ],
+   "bonne": 0,
+   "explication": "Un nombre premier a exactement DEUX diviseurs ; 1 n'en a qu'un."
+  },
+  {
+   "id": "c-m-fractions-1",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "3/4 de 60 =",
+   "choix": [
+    "45",
+    "20",
+    "80",
+    "15"
+   ],
+   "bonne": 0,
+   "explication": "60 ÷ 4 = 15, puis 15 × 3 = 45."
+  },
+  {
+   "id": "c-m-fractions-2",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "1/2 ÷ 1/4 =",
+   "choix": [
+    "2",
+    "1/8",
+    "1/2",
+    "8"
+   ],
+   "bonne": 0,
+   "explication": "Diviser par 1/4, c'est multiplier par 4 : il y a 2 quarts dans un demi."
+  },
+  {
+   "id": "c-m-fractions-3",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "Quel rangement est correct ?",
+   "choix": [
+    "3/8 < 1/2 < 5/8",
+    "5/8 < 1/2 < 3/8",
+    "1/2 < 3/8 < 5/8",
+    "3/8 < 5/8 < 1/2"
+   ],
+   "bonne": 0,
+   "explication": "1/2 = 4/8 : 3/8 < 4/8 < 5/8."
+  },
+  {
+   "id": "c-m-fractions-4",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "La fraction 7/3 :",
+   "choix": [
+    "est supérieure à 2",
+    "est inférieure à 1",
+    "est égale à 2,3",
+    "est un nombre décimal"
+   ],
+   "bonne": 0,
+   "explication": "7/3 = 2 + 1/3 ≈ 2,333… : plus grand que 2, et non décimal."
+  },
+  {
+   "id": "c-m-decimaux-1",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "Quel nombre est compris entre 2,4 et 2,5 ?",
+   "choix": [
+    "2,45",
+    "2,5",
+    "2,39",
+    "2,051"
+   ],
+   "bonne": 0,
+   "explication": "2,40 < 2,45 < 2,50. (2,051 < 2,4.)"
+  },
+  {
+   "id": "c-m-decimaux-2",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "0,1 × 0,2 =",
+   "choix": [
+    "0,02",
+    "0,2",
+    "0,002",
+    "0,3"
+   ],
+   "bonne": 0,
+   "explication": "1/10 × 2/10 = 2/100 = 0,02."
+  },
+  {
+   "id": "c-m-decimaux-3",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "3,2 × 10⁻² =",
+   "choix": [
+    "0,032",
+    "320",
+    "0,32",
+    "0,0032"
+   ],
+   "bonne": 0,
+   "explication": "Multiplier par 10⁻², c'est diviser par 100."
+  },
+  {
+   "id": "c-m-proportion-1",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Une voiture roule à 90 km/h. Quelle distance parcourt-elle en 20 minutes ?",
+   "choix": [
+    "30 km",
+    "45 km",
+    "18 km",
+    "4,5 km"
+   ],
+   "bonne": 0,
+   "explication": "20 min = 1/3 h ; 90 × 1/3 = 30 km."
+  },
+  {
+   "id": "c-m-proportion-2",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Sur un plan à l'échelle 1/200, une pièce mesure 2,5 cm. Sa longueur réelle est :",
+   "choix": [
+    "5 m",
+    "50 m",
+    "500 m",
+    "0,5 m"
+   ],
+   "bonne": 0,
+   "explication": "2,5 × 200 = 500 cm = 5 m."
+  },
+  {
+   "id": "c-m-proportion-3",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Lequel de ces tableaux (x → y) est un tableau de proportionnalité ?",
+   "choix": [
+    "2 → 5 ; 4 → 10 ; 6 → 15",
+    "2 → 5 ; 4 → 7 ; 6 → 9",
+    "1 → 3 ; 2 → 5 ; 3 → 7",
+    "2 → 4 ; 3 → 9 ; 4 → 16"
+   ],
+   "bonne": 0,
+   "explication": "On multiplie toujours par 2,5 : 5/2 = 10/4 = 15/6."
+  },
+  {
+   "id": "c-m-proportion-4",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Un élève dit : « 2 cahiers coûtent 3 €, donc 6 cahiers coûtent 7 € (j'ai ajouté 4) ». Son erreur :",
+   "choix": [
+    "il utilise un modèle additif au lieu d'un modèle multiplicatif",
+    "il se trompe dans la table de 3",
+    "il confond prix et quantité",
+    "il n'y a pas d'erreur"
+   ],
+   "bonne": 0,
+   "explication": "6 cahiers = 3 fois 2 cahiers, donc 3 × 3 € = 9 €."
+  },
+  {
+   "id": "c-m-pourcentages-1",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Un prix passe de 40 € à 50 €. C'est une augmentation de :",
+   "choix": [
+    "25 %",
+    "10 %",
+    "20 %",
+    "50 %"
+   ],
+   "bonne": 0,
+   "explication": "(50 − 40) ÷ 40 = 10/40 = 0,25."
+  },
+  {
+   "id": "c-m-pourcentages-2",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Après une baisse de 20 %, un article coûte 48 €. Son prix initial était :",
+   "choix": [
+    "60 €",
+    "57,60 €",
+    "68 €",
+    "58 €"
+   ],
+   "bonne": 0,
+   "explication": "Prix initial × 0,8 = 48, donc 48 ÷ 0,8 = 60 €."
+  },
+  {
+   "id": "c-m-pourcentages-3",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "15 % de 80 =",
+   "choix": [
+    "12",
+    "15",
+    "8",
+    "1,2"
+   ],
+   "bonne": 0,
+   "explication": "80 × 15 ÷ 100 = 12."
+  },
+  {
+   "id": "c-m-litteral-1",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Développe 3(x − 4)",
+   "choix": [
+    "3x − 12",
+    "3x − 4",
+    "x − 12",
+    "3x + 12"
+   ],
+   "bonne": 0,
+   "explication": "Distributivité : 3 × x − 3 × 4."
+  },
+  {
+   "id": "c-m-litteral-2",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Résous 4x − 3 = 2x + 7",
+   "choix": [
+    "x = 5",
+    "x = 2",
+    "x = 10/6",
+    "x = −5"
+   ],
+   "bonne": 0,
+   "explication": "On enlève 2x des deux côtés : 2x − 3 = 7 ; on ajoute 3 : 2x = 10 ; x = 5."
+  },
+  {
+   "id": "c-m-litteral-3",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Factorise 6x + 9",
+   "choix": [
+    "3(2x + 3)",
+    "6(x + 9)",
+    "3(2x + 9)",
+    "9(6x + 1)"
+   ],
+   "bonne": 0,
+   "explication": "Facteur commun 3 : 6x = 3 × 2x et 9 = 3 × 3."
+  },
+  {
+   "id": "c-m-litteral-4",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Les solutions de 2x − 1 < 5 sont :",
+   "choix": [
+    "x < 3",
+    "x > 3",
+    "x < 2",
+    "x ≤ 3"
+   ],
+   "bonne": 0,
+   "explication": "2x < 6, donc x < 3 (on divise par 2, positif : le sens ne change pas)."
+  },
+  {
+   "id": "c-m-fonctions-1",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "f(x) = 3x + 2 est une fonction :",
+   "choix": [
+    "affine",
+    "linéaire",
+    "constante",
+    "non numérique"
+   ],
+   "bonne": 0,
+   "explication": "Forme ax + b avec b ≠ 0 : affine (linéaire seulement si b = 0)."
+  },
+  {
+   "id": "c-m-fonctions-2",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Coefficient directeur de la droite passant par A(0 ; 1) et B(2 ; 5) :",
+   "choix": [
+    "2",
+    "4",
+    "1/2",
+    "5"
+   ],
+   "bonne": 0,
+   "explication": "(5 − 1) ÷ (2 − 0) = 2."
+  },
+  {
+   "id": "c-m-fonctions-3",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Antécédent de 7 par f(x) = 2x + 1 :",
+   "choix": [
+    "3",
+    "15",
+    "4",
+    "7"
+   ],
+   "bonne": 0,
+   "explication": "2x + 1 = 7 ⇔ x = 3. (15 est l'image de 7.)"
+  },
+  {
+   "id": "c-m-geo-plane-1",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "La somme des angles d'un triangle vaut :",
+   "choix": [
+    "180°",
+    "360°",
+    "90°",
+    "270°"
+   ],
+   "bonne": 0,
+   "explication": "Propriété du triangle (360° pour un quadrilatère)."
+  },
+  {
+   "id": "c-m-geo-plane-2",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Un quadrilatère dont les diagonales se coupent en leur milieu est :",
+   "choix": [
+    "un parallélogramme",
+    "forcément un rectangle",
+    "forcément un losange",
+    "un trapèze"
+   ],
+   "bonne": 0,
+   "explication": "Propriété caractéristique du parallélogramme."
+  },
+  {
+   "id": "c-m-geo-plane-3",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Un losange a toujours :",
+   "choix": [
+    "quatre côtés de même longueur",
+    "quatre angles droits",
+    "des diagonales de même longueur",
+    "un seul axe de symétrie"
+   ],
+   "bonne": 0,
+   "explication": "Définition du losange (il a deux axes : ses diagonales)."
+  },
+  {
+   "id": "c-m-geo-plane-4",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Dans un triangle isocèle, les angles à la base mesurent 50°. L'angle au sommet mesure :",
+   "choix": [
+    "80°",
+    "50°",
+    "100°",
+    "130°"
+   ],
+   "bonne": 0,
+   "explication": "180 − 2 × 50 = 80°."
+  },
+  {
+   "id": "c-m-transfo-1",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Une translation conserve :",
+   "choix": [
+    "les longueurs, les angles et l'orientation de la figure",
+    "les longueurs mais pas les angles",
+    "seulement les angles",
+    "rien, elle déforme la figure"
+   ],
+   "bonne": 0,
+   "explication": "C'est un glissement : la figure garde forme, taille et sens."
+  },
+  {
+   "id": "c-m-transfo-2",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Un agrandissement de rapport 3 multiplie les aires par :",
+   "choix": [
+    "9",
+    "3",
+    "6",
+    "27"
+   ],
+   "bonne": 0,
+   "explication": "Aires × k² = 9 ; volumes × k³ = 27."
+  },
+  {
+   "id": "c-m-transfo-3",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Symétrique du point A(2 ; 3) par rapport à l'origine O :",
+   "choix": [
+    "(−2 ; −3)",
+    "(2 ; −3)",
+    "(−2 ; 3)",
+    "(3 ; 2)"
+   ],
+   "bonne": 0,
+   "explication": "Symétrie centrale de centre O : on change le signe des deux coordonnées."
+  },
+  {
+   "id": "c-m-triangle-1",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Triangle ABC rectangle en A : cos(B) =",
+   "choix": [
+    "AB / BC",
+    "AC / BC",
+    "AB / AC",
+    "BC / AB"
+   ],
+   "bonne": 0,
+   "explication": "cos = côté adjacent / hypoténuse ; l'hypoténuse est [BC]."
+  },
+  {
+   "id": "c-m-triangle-2",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "(MN) // (BC), M sur [AB], N sur [AC] ; AM = 3, AB = 9, BC = 12. MN =",
+   "choix": [
+    "4",
+    "36",
+    "6",
+    "9"
+   ],
+   "bonne": 0,
+   "explication": "Thalès : MN/BC = AM/AB = 3/9, donc MN = 12 × 3/9 = 4."
+  },
+  {
+   "id": "c-m-triangle-3",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Un triangle de côtés 7, 24 et 25 est :",
+   "choix": [
+    "rectangle",
+    "équilatéral",
+    "isocèle",
+    "non rectangle"
+   ],
+   "bonne": 0,
+   "explication": "7² + 24² = 49 + 576 = 625 = 25²."
+  },
+  {
+   "id": "c-m-grandeurs-1",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "1,5 m² =",
+   "choix": [
+    "15 000 cm²",
+    "150 cm²",
+    "1 500 cm²",
+    "15 cm²"
+   ],
+   "bonne": 0,
+   "explication": "1 m² = 100 × 100 cm² = 10 000 cm²."
+  },
+  {
+   "id": "c-m-grandeurs-2",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "1 litre =",
+   "choix": [
+    "1 dm³",
+    "1 cm³",
+    "1 m³",
+    "10 cm³"
+   ],
+   "bonne": 0,
+   "explication": "1 L = 1 dm³ = 1 000 cm³."
+  },
+  {
+   "id": "c-m-grandeurs-3",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Volume d'un cylindre de rayon 2 cm et de hauteur 5 cm :",
+   "choix": [
+    "20π cm³",
+    "10π cm³",
+    "40π cm³",
+    "20 cm³"
+   ],
+   "bonne": 0,
+   "explication": "π × 2² × 5 = 20π cm³."
+  },
+  {
+   "id": "c-m-grandeurs-4",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Périmètre d'un cercle de diamètre 10 cm :",
+   "choix": [
+    "10π cm",
+    "20π cm",
+    "25π cm",
+    "5π cm"
+   ],
+   "bonne": 0,
+   "explication": "P = π × d = 10π cm."
+  },
+  {
+   "id": "c-m-grandeurs-5",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "2 h 45 min =",
+   "choix": [
+    "2,75 h",
+    "2,45 h",
+    "165 h",
+    "2,25 h"
+   ],
+   "bonne": 0,
+   "explication": "45 min = 45/60 h = 0,75 h."
+  },
+  {
+   "id": "c-m-stats-probas-1",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Moyenne de 12 ; 15 ; 9 ; 14 :",
+   "choix": [
+    "12,5",
+    "12",
+    "13",
+    "50"
+   ],
+   "bonne": 0,
+   "explication": "(12 + 15 + 9 + 14) ÷ 4 = 50 ÷ 4 = 12,5."
+  },
+  {
+   "id": "c-m-stats-probas-2",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Étendue de la série 4 ; 9 ; 2 ; 15 ; 7 :",
+   "choix": [
+    "13",
+    "15",
+    "11",
+    "7"
+   ],
+   "bonne": 0,
+   "explication": "15 − 2 = 13."
+  },
+  {
+   "id": "c-m-stats-probas-3",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Urne : 2 boules rouges, 3 vertes, 5 bleues. P(ne pas tirer une bleue) =",
+   "choix": [
+    "1/2",
+    "5/2",
+    "3/10",
+    "1/5"
+   ],
+   "bonne": 0,
+   "explication": "5 boules non bleues sur 10 ; ou 1 − 5/10."
+  },
+  {
+   "id": "c-m-stats-probas-4",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "On lance une pièce 3 fois. P(Face trois fois) =",
+   "choix": [
+    "1/8",
+    "1/6",
+    "3/8",
+    "1/3"
+   ],
+   "bonne": 0,
+   "explication": "(1/2)³ = 1/8."
+  },
+  {
+   "id": "c-m-algo-1",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "question": "Tableur : B2 contient 5. La cellule =B2*2+1 affiche :",
+   "choix": [
+    "11",
+    "12",
+    "7",
+    "15"
+   ],
+   "bonne": 0,
+   "explication": "5 × 2 + 1 = 11."
+  },
+  {
+   "id": "c-m-algo-2",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "question": "« mettre x à 1 ; répéter 3 fois : mettre x à x × 2 ». Valeur finale de x :",
+   "choix": [
+    "8",
+    "6",
+    "3",
+    "9"
+   ],
+   "bonne": 0,
+   "explication": "1 → 2 → 4 → 8."
+  },
+  {
+   "id": "c-m-didac-1",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève écrit 0,12 > 0,9 « car 12 > 9 ». Son erreur :",
+   "choix": [
+    "il compare les parties décimales comme des entiers",
+    "il ne connaît pas ses tables",
+    "il confond virgule et point",
+    "il n'y a pas d'erreur"
+   ],
+   "bonne": 0,
+   "explication": "0,90 > 0,12 : il faut comparer chiffre à chiffre (dixièmes d'abord)."
+  },
+  {
+   "id": "c-m-didac-2",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève calcule 37 + 25 = 512. Il :",
+   "choix": [
+    "additionne colonne par colonne sans faire la retenue",
+    "se trompe dans une table d'addition",
+    "multiplie au lieu d'additionner",
+    "a la bonne réponse"
+   ],
+   "bonne": 0,
+   "explication": "7 + 5 = 12 écrit en entier, puis 3 + 2 = 5 : la retenue n'est pas reportée."
+  },
+  {
+   "id": "c-m-didac-3",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Le passage à l'unité, le coefficient et les propriétés de linéarité sont :",
+   "choix": [
+    "des procédures de résolution de problèmes de proportionnalité",
+    "des méthodes de calcul mental sur les fractions",
+    "des étapes de la division posée",
+    "des critères de divisibilité"
+   ],
+   "bonne": 0,
+   "explication": "Ce sont les trois grandes procédures attendues en proportionnalité."
+  },
+  {
+   "id": "c-f-classes-1",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Plusieurs élèves sont absents. » « Plusieurs » est :",
+   "choix": [
+    "un déterminant indéfini",
+    "un pronom indéfini",
+    "un adjectif qualificatif",
+    "un adverbe"
+   ],
+   "bonne": 0,
+   "explication": "Placé devant le nom « élèves » : déterminant."
+  },
+  {
+   "id": "c-f-classes-2",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Il travaille bien. » « bien » est :",
+   "choix": [
+    "un adverbe",
+    "un adjectif",
+    "un nom",
+    "un déterminant"
+   ],
+   "bonne": 0,
+   "explication": "Invariable, il précise le verbe : adverbe."
+  },
+  {
+   "id": "c-f-classes-3",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Le livre dont je parle » : « dont » est :",
+   "choix": [
+    "un pronom relatif",
+    "une conjonction de coordination",
+    "une préposition",
+    "un déterminant"
+   ],
+   "bonne": 0,
+   "explication": "Il reprend « le livre » (antécédent) et introduit une relative."
+  },
+  {
+   "id": "c-f-fonctions-1",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Paul, mon voisin, est pompier. » « mon voisin » est :",
+   "choix": [
+    "en apposition (détaché, il complète le nom « Paul »)",
+    "attribut du sujet",
+    "COD",
+    "complément de phrase"
+   ],
+   "bonne": 0,
+   "explication": "Groupe nominal détaché par des virgules qui apporte une information sur Paul."
+  },
+  {
+   "id": "c-f-fonctions-2",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Le jardin de mon grand-père » : « de mon grand-père » est :",
+   "choix": [
+    "un complément du nom",
+    "un COI",
+    "un complément de phrase",
+    "un attribut"
+   ],
+   "bonne": 0,
+   "explication": "Il complète le nom « jardin » à l'intérieur du groupe nominal."
+  },
+  {
+   "id": "c-f-fonctions-3",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« On a élu Léa déléguée. » « déléguée » est :",
+   "choix": [
+    "attribut du COD",
+    "COD",
+    "épithète",
+    "attribut du sujet"
+   ],
+   "bonne": 0,
+   "explication": "Il caractérise le COD « Léa » à travers le verbe élire."
+  },
+  {
+   "id": "c-f-phrase-1",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Range ta chambre ! » est une phrase de type :",
+   "choix": [
+    "impératif (injonctif)",
+    "exclamatif",
+    "déclaratif",
+    "interrogatif"
+   ],
+   "bonne": 0,
+   "explication": "Elle donne un ordre ; le point d'exclamation ne suffit pas à en faire une exclamative."
+  },
+  {
+   "id": "c-f-phrase-2",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Le gâteau a été mangé par les enfants. » Cette phrase est à la forme :",
+   "choix": [
+    "passive",
+    "active",
+    "négative",
+    "emphatique"
+   ],
+   "bonne": 0,
+   "explication": "Être + participe passé, complément d'agent « par les enfants »."
+  },
+  {
+   "id": "c-f-phrase-3",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Quand il pleut, je reste chez moi. » « Quand il pleut » est une subordonnée :",
+   "choix": [
+    "circonstancielle de temps",
+    "relative",
+    "complétive",
+    "interrogative indirecte"
+   ],
+   "bonne": 0,
+   "explication": "Introduite par « quand », elle est complément de phrase (temps)."
+  },
+  {
+   "id": "c-f-conjugaison-1",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Subjonctif présent de « aller », 1re personne du pluriel :",
+   "choix": [
+    "que nous allions",
+    "que nous allons",
+    "que nous irons",
+    "que nous allassions"
+   ],
+   "bonne": 0,
+   "explication": "Que j'aille, que nous allions."
+  },
+  {
+   "id": "c-f-conjugaison-2",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "« Ils eurent fini » est au :",
+   "choix": [
+    "passé antérieur",
+    "plus-que-parfait",
+    "passé composé",
+    "futur antérieur"
+   ],
+   "bonne": 0,
+   "explication": "Auxiliaire au passé simple (eurent) + participe passé."
+  },
+  {
+   "id": "c-f-conjugaison-3",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "« Je serai parti » est au :",
+   "choix": [
+    "futur antérieur",
+    "conditionnel passé",
+    "futur simple",
+    "passé composé"
+   ],
+   "bonne": 0,
+   "explication": "Auxiliaire au futur (serai) + participe passé."
+  },
+  {
+   "id": "c-f-valeurs-1",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« Si tu venais, nous irions au cinéma. » Le conditionnel exprime :",
+   "choix": [
+    "une hypothèse",
+    "un ordre",
+    "un futur certain",
+    "une habitude passée"
+   ],
+   "bonne": 0,
+   "explication": "Si + imparfait → conditionnel présent : hypothèse (potentiel)."
+  },
+  {
+   "id": "c-f-valeurs-2",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« Il m'a dit qu'il viendrait. » Le conditionnel a ici une valeur de :",
+   "choix": [
+    "futur dans le passé",
+    "politesse",
+    "hypothèse irréelle",
+    "habitude"
+   ],
+   "bonne": 0,
+   "explication": "Action future par rapport à un moment passé (« il a dit »)."
+  },
+  {
+   "id": "c-f-accords-1",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Des robes ___ » (de la couleur du fruit) :",
+   "choix": [
+    "orange",
+    "oranges",
+    "orangés",
+    "orangées"
+   ],
+   "bonne": 0,
+   "explication": "Nom de fruit employé comme adjectif de couleur : invariable."
+  },
+  {
+   "id": "c-f-accords-2",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Ils se sont ___ des lettres. » (écrire)",
+   "choix": [
+    "écrit",
+    "écrits",
+    "écrites",
+    "écrire"
+   ],
+   "bonne": 0,
+   "explication": "Le COD « des lettres » est placé après : pas d'accord."
+  },
+  {
+   "id": "c-f-accords-3",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« C'est nous qui ___ raison. »",
+   "choix": [
+    "avons",
+    "ont",
+    "a",
+    "avez"
+   ],
+   "bonne": 0,
+   "explication": "Le verbe s'accorde avec l'antécédent de « qui » : nous."
+  },
+  {
+   "id": "c-f-lexique-1",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "« Porte-monnaie » est formé par :",
+   "choix": [
+    "composition",
+    "dérivation",
+    "emprunt",
+    "siglaison"
+   ],
+   "bonne": 0,
+   "explication": "Deux mots assemblés (porte + monnaie)."
+  },
+  {
+   "id": "c-f-lexique-2",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Le champ lexical d'un texte, c'est :",
+   "choix": [
+    "l'ensemble des mots qui se rapportent à un même thème",
+    "l'ensemble des mots d'une même famille",
+    "les différents sens d'un même mot",
+    "les synonymes d'un mot"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : mer, vague, sel, marin → champ lexical de la mer."
+  },
+  {
+   "id": "c-f-lexique-3",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Un mot polysémique :",
+   "choix": [
+    "a plusieurs sens",
+    "s'écrit de plusieurs façons",
+    "appartient à plusieurs familles",
+    "est emprunté à une autre langue"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : « une souris » (animal / ordinateur)."
+  },
+  {
+   "id": "c-f-orthographe-1",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« ___ je serai grand, je serai pompier. »",
+   "choix": [
+    "Quand",
+    "Quant",
+    "Qu'en",
+    "Camp"
+   ],
+   "bonne": 0,
+   "explication": "« Quand » = lorsque. « Quant à » = en ce qui concerne."
+  },
+  {
+   "id": "c-f-orthographe-2",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "Le pluriel de « bijou » est :",
+   "choix": [
+    "bijoux",
+    "bijous",
+    "bijoues",
+    "bijou"
+   ],
+   "bonne": 0,
+   "explication": "Bijou, caillou, chou, genou, hibou, joujou, pou prennent un x."
+  },
+  {
+   "id": "c-f-texte-1",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un narrateur qui dit « je » et participe à l'histoire est :",
+   "choix": [
+    "un narrateur personnage",
+    "un narrateur omniscient extérieur",
+    "l'auteur",
+    "un narrateur absent"
+   ],
+   "bonne": 0,
+   "explication": "Le narrateur est une instance du récit, distincte de l'auteur."
+  },
+  {
+   "id": "c-f-texte-2",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "« Il lui demanda s'il viendrait. » C'est du discours :",
+   "choix": [
+    "indirect",
+    "direct",
+    "indirect libre",
+    "théâtral"
+   ],
+   "bonne": 0,
+   "explication": "Paroles rapportées dans une subordonnée, sans guillemets."
+  },
+  {
+   "id": "c-f-texte-3",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "La focalisation interne, c'est :",
+   "choix": [
+    "le récit vu à travers les yeux d'un personnage",
+    "un narrateur qui sait tout de tous",
+    "un récit qui ne montre que les actions vues de l'extérieur",
+    "un récit au présent"
+   ],
+   "bonne": 0,
+   "explication": "Omniscient = focalisation zéro ; extérieur = externe."
+  },
+  {
+   "id": "c-f-texte-4",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un texte argumentatif cherche avant tout à :",
+   "choix": [
+    "convaincre ou persuader",
+    "raconter une histoire",
+    "décrire un lieu",
+    "donner des consignes"
+   ],
+   "bonne": 0,
+   "explication": "Thèse, arguments, exemples."
+  },
+  {
+   "id": "c-f-figures-1",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Boire un verre » est :",
+   "choix": [
+    "une métonymie",
+    "une métaphore",
+    "une litote",
+    "une hyperbole"
+   ],
+   "bonne": 0,
+   "explication": "Le contenant (le verre) désigne le contenu."
+  },
+  {
+   "id": "c-f-figures-2",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« La Nature est un temple où de vivants piliers… » (Baudelaire) contient :",
+   "choix": [
+    "une métaphore",
+    "une comparaison",
+    "une litote",
+    "un oxymore"
+   ],
+   "bonne": 0,
+   "explication": "La Nature est assimilée à un temple, sans outil de comparaison."
+  },
+  {
+   "id": "c-f-didac-1",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "La conscience phonologique, c'est :",
+   "choix": [
+    "la capacité à percevoir et manipuler les sons de la langue",
+    "la connaissance du nom des lettres",
+    "la capacité à lire vite",
+    "la maîtrise de l'orthographe"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : enlever la première syllabe de « chapeau » → « peau »."
+  },
+  {
+   "id": "c-f-didac-2",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Un phonème est :",
+   "choix": [
+    "le plus petit son distinctif de la langue",
+    "une lettre de l'alphabet",
+    "une syllabe",
+    "un mot court"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : [p] et [b] distinguent « pain » et « bain »."
+  },
+  {
+   "id": "c-f-didac-3",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Dans « roi », « oi » est :",
+   "choix": [
+    "un graphème qui code le son [wa]",
+    "un phonème",
+    "une syllabe",
+    "une lettre muette"
+   ],
+   "bonne": 0,
+   "explication": "Graphème = la ou les lettres qui écrivent un son."
+  },
+  {
+   "id": "c-f-didac-4",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Au CP, l'apprentissage de la lecture combine :",
+   "choix": [
+    "l'étude du code (décodage) et la compréhension",
+    "uniquement une méthode globale",
+    "uniquement la lecture à voix haute",
+    "la mémorisation de mots entiers seulement"
+   ],
+   "bonne": 0,
+   "explication": "Les programmes demandent un enseignement explicite du code mené avec la compréhension."
+  },
+  {
+   "id": "c-h-antiquite-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La bataille d'Alésia (52 av. J.-C.) oppose :",
+   "choix": [
+    "Jules César et Vercingétorix",
+    "Clovis et Syagrius",
+    "Charlemagne et les Saxons",
+    "Hannibal et Rome"
+   ],
+   "bonne": 0,
+   "explication": "Victoire de César : la Gaule devient romaine."
+  },
+  {
+   "id": "c-h-antiquite-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La Pax romana désigne :",
+   "choix": [
+    "une longue période de stabilité dans l'Empire romain (Ier-IIe siècles)",
+    "la chute de l'Empire romain",
+    "un traité entre Rome et la Gaule",
+    "la conversion de Rome au christianisme"
+   ],
+   "bonne": 0,
+   "explication": "Période de paix relative sous les premiers empereurs."
+  },
+  {
+   "id": "c-h-antiquite-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Le baptême de Clovis a lieu à :",
+   "choix": [
+    "Reims",
+    "Paris",
+    "Rome",
+    "Aix-la-Chapelle"
+   ],
+   "bonne": 0,
+   "explication": "Par l'évêque Remi, vers 496-508."
+  },
+  {
+   "id": "c-h-moderne-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "François Ier remporte la bataille de Marignan en :",
+   "choix": [
+    "1515",
+    "1492",
+    "1610",
+    "1598"
+   ],
+   "bonne": 0,
+   "explication": "1515, début de son règne."
+  },
+  {
+   "id": "c-h-moderne-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Louis XIV fait de Versailles :",
+   "choix": [
+    "le lieu de la cour et le symbole de la monarchie absolue",
+    "une forteresse militaire",
+    "le siège du Parlement",
+    "une simple résidence d'été"
+   ],
+   "bonne": 0,
+   "explication": "La cour s'y installe en 1682."
+  },
+  {
+   "id": "c-h-moderne-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Les Grandes Découvertes, ce sont notamment les voyages de :",
+   "choix": [
+    "Christophe Colomb (1492) et Magellan (1519-1522)",
+    "Marco Polo (1271)",
+    "James Cook (1768)",
+    "Napoléon en Égypte (1798)"
+   ],
+   "bonne": 0,
+   "explication": "XVe-XVIe siècles."
+  },
+  {
+   "id": "c-h-contemp-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le Code civil est promulgué en :",
+   "choix": [
+    "1804",
+    "1789",
+    "1815",
+    "1848"
+   ],
+   "bonne": 0,
+   "explication": "Sous Napoléon Bonaparte."
+  },
+  {
+   "id": "c-h-contemp-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "L'esclavage est définitivement aboli dans les colonies françaises en :",
+   "choix": [
+    "1848",
+    "1794",
+    "1789",
+    "1905"
+   ],
+   "bonne": 0,
+   "explication": "Aboli en 1794, rétabli en 1802, aboli définitivement en 1848 (Victor Schœlcher)."
+  },
+  {
+   "id": "c-h-contemp-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "L'appel du 18 juin 1940 est lancé par :",
+   "choix": [
+    "le général de Gaulle",
+    "le maréchal Pétain",
+    "Jean Moulin",
+    "Georges Clemenceau"
+   ],
+   "bonne": 0,
+   "explication": "Depuis Londres, à la BBC."
+  },
+  {
+   "id": "c-h-contemp-4",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Les traités de Rome (1957) créent :",
+   "choix": [
+    "la Communauté économique européenne (CEE)",
+    "l'Union européenne",
+    "l'euro",
+    "l'ONU"
+   ],
+   "bonne": 0,
+   "explication": "L'Union européenne date de 1992 (Maastricht)."
+  },
+  {
+   "id": "c-h-contemp-5",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La révolution industrielle en France au XIXe siècle repose notamment sur :",
+   "choix": [
+    "le charbon, la machine à vapeur et le chemin de fer",
+    "le pétrole et l'électronique",
+    "l'énergie nucléaire",
+    "Internet"
+   ],
+   "bonne": 0,
+   "explication": "Thème « L'âge industriel en France » (CM2)."
+  },
+  {
+   "id": "c-h-geo-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Une métropole est :",
+   "choix": [
+    "une grande ville qui concentre population, activités et fonctions de commandement",
+    "toute ville de plus de 10 000 habitants",
+    "une ville portuaire",
+    "uniquement la capitale"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : Lyon, Marseille."
+  },
+  {
+   "id": "c-h-geo-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Un espace de faible densité est :",
+   "choix": [
+    "un espace peu peuplé (montagne, rural isolé)",
+    "un espace très urbanisé",
+    "un littoral touristique",
+    "un centre-ville"
+   ],
+   "bonne": 0,
+   "explication": "Thème de 6e « Habiter un espace de faible densité »."
+  },
+  {
+   "id": "c-h-geo-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le développement durable associe :",
+   "choix": [
+    "l'économique, le social et l'environnemental",
+    "seulement la protection de la nature",
+    "la croissance économique uniquement",
+    "le tourisme et l'industrie"
+   ],
+   "bonne": 0,
+   "explication": "Répondre aux besoins d'aujourd'hui sans compromettre ceux de demain."
+  },
+  {
+   "id": "c-h-geo-4",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Sur une carte, la légende sert à :",
+   "choix": [
+    "expliquer les figurés (couleurs, symboles)",
+    "donner l'échelle",
+    "indiquer le nord",
+    "donner le titre"
+   ],
+   "bonne": 0,
+   "explication": "Titre, légende, échelle, orientation : quatre éléments distincts."
+  },
+  {
+   "id": "c-h-geo-5",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "La France (avec les outre-mer) compte environ :",
+   "choix": [
+    "68 millions d'habitants",
+    "40 millions d'habitants",
+    "100 millions d'habitants",
+    "20 millions d'habitants"
+   ],
+   "bonne": 0,
+   "explication": "Ordre de grandeur à connaître."
+  },
+  {
+   "id": "c-h-emc-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "En France, on peut voter à partir de :",
+   "choix": [
+    "18 ans",
+    "16 ans",
+    "21 ans",
+    "15 ans"
+   ],
+   "bonne": 0,
+   "explication": "Majorité électorale à 18 ans depuis 1974."
+  },
+  {
+   "id": "c-h-emc-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Les symboles de la République sont notamment :",
+   "choix": [
+    "Marianne, le drapeau tricolore, la Marseillaise, la devise, le 14 Juillet",
+    "le coq, la fleur de lys et la couronne",
+    "la tour Eiffel et l'Arc de triomphe",
+    "le blason et l'hermine"
+   ],
+   "bonne": 0,
+   "explication": "Article 2 de la Constitution pour l'emblème, l'hymne et la devise."
+  },
+  {
+   "id": "c-h-emc-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Un débat réglé en EMC, c'est :",
+   "choix": [
+    "une discussion organisée avec des règles de parole et des rôles, pour argumenter",
+    "une dispute libre entre élèves",
+    "un cours magistral sur la loi",
+    "un vote sans discussion"
+   ],
+   "bonne": 0,
+   "explication": "Il travaille le jugement et l'écoute."
+  },
+  {
+   "id": "c-h-didac-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "En histoire, une source primaire est :",
+   "choix": [
+    "un document produit à l'époque étudiée",
+    "un manuel scolaire récent",
+    "un film historique",
+    "une reconstitution en 3D"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : une charte médiévale, une affiche de 1914."
+  },
+  {
+   "id": "c-h-didac-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Au cycle 2, « Questionner le monde » travaille notamment :",
+   "choix": [
+    "se situer dans l'espace et dans le temps",
+    "l'histoire de la Révolution française",
+    "la géopolitique mondiale",
+    "les institutions européennes"
+   ],
+   "bonne": 0,
+   "explication": "Histoire et géographie disciplinaires commencent au cycle 3."
+  },
+  {
+   "id": "c-d-general-1",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "L'étayage (Bruner), c'est :",
+   "choix": [
+    "l'aide de l'adulte qui permet à l'enfant de réussir une tâche qu'il ne peut pas faire seul",
+    "l'évaluation finale",
+    "la sanction d'une erreur",
+    "le travail en autonomie totale"
+   ],
+   "bonne": 0,
+   "explication": "Il diminue au fur et à mesure que l'élève progresse."
+  },
+  {
+   "id": "c-d-general-2",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Pour Piaget, l'enfant construit ses connaissances par :",
+   "choix": [
+    "assimilation et accommodation, au fil de stades",
+    "conditionnement",
+    "imitation seule",
+    "mémorisation par cœur"
+   ],
+   "bonne": 0,
+   "explication": "Constructivisme."
+  },
+  {
+   "id": "c-d-general-3",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Un PAP (plan d'accompagnement personnalisé) concerne :",
+   "choix": [
+    "un élève avec des troubles des apprentissages (ex. dyslexie)",
+    "un élève atteint d'une maladie chronique",
+    "un élève en situation de handicap reconnu par la MDPH",
+    "un élève qui redouble"
+   ],
+   "bonne": 0,
+   "explication": "PAI = santé ; PPS = handicap (MDPH)."
+  },
+  {
+   "id": "c-d-general-4",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Le socle commun de connaissances, de compétences et de culture compte :",
+   "choix": [
+    "5 domaines",
+    "3 domaines",
+    "7 domaines",
+    "10 domaines"
+   ],
+   "bonne": 0,
+   "explication": "Langages, méthodes et outils, personne et citoyen, systèmes naturels et techniques, représentations du monde."
+  },
+  {
+   "id": "c-d-general-5",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Le RASED, c'est :",
+   "choix": [
+    "le réseau d'aides spécialisées aux élèves en difficulté",
+    "le règlement de l'école",
+    "le conseil d'école",
+    "une évaluation nationale"
+   ],
+   "bonne": 0,
+   "explication": "Enseignants spécialisés et psychologues de l'Éducation nationale."
+  },
+  {
+   "id": "c-d-general-6",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "L'évaluation diagnostique sert à :",
+   "choix": [
+    "faire le point sur les acquis avant un apprentissage",
+    "noter en fin de trimestre",
+    "sanctionner un comportement",
+    "valider un diplôme"
+   ],
+   "bonne": 0,
+   "explication": "Avant ; formative = pendant ; sommative = à la fin."
+  },
+  {
+   "id": "c-d-general-7",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "La pédagogie Freinet est connue pour :",
+   "choix": [
+    "le texte libre, la correspondance scolaire et l'imprimerie",
+    "le matériel sensoriel autonome",
+    "le cours magistral",
+    "la répétition par cœur"
+   ],
+   "bonne": 0,
+   "explication": "Le matériel sensoriel, c'est Montessori."
+  },
+  {
+   "id": "c-d-general-8",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Le cycle 1 correspond à :",
+   "choix": [
+    "l'école maternelle",
+    "CP, CE1, CE2",
+    "CM1, CM2, 6e",
+    "le collège"
+   ],
+   "bonne": 0,
+   "explication": "Cycle 2 = CP-CE2 ; cycle 3 = CM1-6e ; cycle 4 = 5e-3e."
+  }
+ ]
+}
