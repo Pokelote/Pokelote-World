@@ -64,6 +64,7 @@ details summary{cursor:pointer;color:var(--acc2)}
   </nav>
   <div id="app"><p class="mute">Chargement…</p></div>
 </main>
+<script src="../crpe/diagnostic/generateurs.js?v=1"></script>
 <script>
 const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
@@ -181,10 +182,13 @@ function survol(src, n) {
   pool.forEach((q) => (parTheme[q.theme] = parTheme[q.theme] || []).push(q));
   const rang = (q) => (vus.has(q.id) ? 2 : q.id.startsWith("s") ? 0 : 1);
   Object.values(parTheme).forEach((l) => { const m = shuffle(l); m.sort((a, b) => rang(a) - rang(b)); l.splice(0, l.length, ...m); });
-  const themes = shuffle(Object.keys(parTheme)), qs = [];
+  // 11 questions fabriquées au hasard (anti par-cœur, 10/12/2026) + le reste pris dans les banques.
+  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer(SOURCE_MAT[src].filter((m) => m !== "Didactique"), Math.round(n * 0.73)).map(etiqueter) : [];
+  const themes = shuffle(Object.keys(parTheme)), qs = [...gen];
   for (let i = 0; qs.length < n && themes.some((t) => parTheme[t][i]); i++) themes.forEach((t) => { if (qs.length < n && parTheme[t][i]) qs.push(parTheme[t][i]); });
   return { source: src, items: shuffle(qs).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) })) };
 }
+function etiqueter(q) { const th = BANQUE.themes[q.theme] || {}; q.themeLabel = th.label || q.theme; q.etape = th.etape; return q; }
 function programme() { const s = source(); return s === "jour" ? programmeDuJour() : survol(s, 15); }
 function choixSource(vue) {
   return `<div class="card" style="padding:12px 16px"><div class="stat"><span>Contenu</span><select id="src">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${k === source() ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>`;
@@ -329,7 +333,7 @@ const voixFr = () => speechSynthesis.getVoices().find((v) => /^fr/i.test(v.lang)
 function dire(texte, vitesse) {
   return new Promise((res) => {
     if (!V || !V.actif) return res();
-    const u = new SpeechSynthesisUtterance(texte.replace(/→/g, ", donc ").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/²/g, " au carré ").replace(/³/g, " au cube ").replace(/≈/g, " environ ").replace(/π/g, " pi ").replace(/√/g, " racine de "));
+    const u = new SpeechSynthesisUtterance(texte.replace(/→/g, ", donc ").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/²/g, " au carré ").replace(/³/g, " au cube ").replace(/≈/g, " environ ").replace(/π/g, " pi ").replace(/√/g, " racine de ").replace(/\^-/g, " puissance moins ").replace(/\^/g, " puissance ").replace(/≠/g, " différent de ").replace(/…/g, " blanc "));
     u.lang = "fr-FR"; const v = voixFr(); if (v) u.voice = v; u.rate = vitesse || V.vitesse;
     // Filet de sécurité : certaines voix ne signalent pas la fin de lecture.
     const secours = setTimeout(res, 2500 + (u.text.length * 85) / u.rate);

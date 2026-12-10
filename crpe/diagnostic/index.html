@@ -44,6 +44,7 @@ details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc)}
 </head>
 <body>
 <main id="app"><p class="mute">Chargement…</p></main>
+<script src="./generateurs.js?v=1"></script>
 <script>
 const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
@@ -75,10 +76,10 @@ const TESTS = {
   complet: { nom: "Diagnostic complet", duree: "1 h 30, en plusieurs fois si tu veux", ico: "🔬", info: "tout le programme, thème par thème (34 thèmes)" },
   express: { nom: "Diagnostic express", duree: "40 min", ico: "⚡", info: "" },
   // Séries de survol (10/12/2026) : 15 QCM tirés sur tous les thèmes d'une matière, jamais vus d'abord.
-  "survol-maths": { nom: "Série maths", duree: "10 min", ico: "📐", info: "15 questions nouvelles, tous les thèmes", mats: ["Maths"] },
-  "survol-francais": { nom: "Série français", duree: "10 min", ico: "📖", info: "15 questions nouvelles, tous les thèmes", mats: ["Français"] },
-  "survol-hg": { nom: "Série histoire-géo-EMC", duree: "10 min", ico: "🌍", info: "15 questions nouvelles, tous les thèmes", mats: ["Histoire-géo-EMC"] },
-  "survol-tout": { nom: "Série toutes matières", duree: "10 min", ico: "🎲", info: "15 questions nouvelles, tout le programme", mats: ["Maths", "Français", "Histoire-géo-EMC", "Didactique"] },
+  "survol-maths": { nom: "Série maths", duree: "10 min", ico: "📐", info: "15 questions renouvelées à chaque série (nombres, phrases, dates tirés au hasard)", mats: ["Maths"] },
+  "survol-francais": { nom: "Série français", duree: "10 min", ico: "📖", info: "15 questions renouvelées à chaque série (nombres, phrases, dates tirés au hasard)", mats: ["Français"] },
+  "survol-hg": { nom: "Série histoire-géo-EMC", duree: "10 min", ico: "🌍", info: "15 questions renouvelées à chaque série (nombres, phrases, dates tirés au hasard)", mats: ["Histoire-géo-EMC"] },
+  "survol-tout": { nom: "Série toutes matières", duree: "10 min", ico: "🎲", info: "15 questions renouvelées à chaque série, tout le programme", mats: ["Maths", "Français", "Histoire-géo-EMC", "Didactique"] },
 };
 let VUS = new Set();
 function tirageSurvol(test, n) {
@@ -95,13 +96,20 @@ const testDe = (id) => (/^s[mfh]-/.test(id) ? "series" : id.startsWith("m2-") ? 
 function nouveau(test) {
   const qs = [];
   if (test.startsWith("survol-")) {
-    tirageSurvol(test, 15).sort((a, b) => ORDRE.indexOf(a.matiere) - ORDRE.indexOf(b.matiere)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) }));
+    // Demande du 10/12/2026 : pour éviter le par-cœur, 11 questions fabriquées au hasard (nombres, phrases,
+    // dates tirés à chaque fois) + 4 questions de la banque jamais vues.
+    const gen = window.GEN_CRPE ? window.GEN_CRPE.generer(TESTS[test].mats.filter((m) => m !== "Didactique"), 11).map(etiqueter) : [];
+    gen.forEach((q) => (GEN[q.id] = q));
+    const banque = tirageSurvol(test, 15 - gen.length);
+    shuffle([...gen, ...banque]).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]), ...(q.genere ? { g: q } : {}) }));
     return { test, debut: new Date().toISOString(), qs, i: 0, reponses: [] };
   }
   ORDRE.forEach((m) => shuffle(B.questions.filter((q) => q.matiere === m && testDe(q.id) === test)).forEach((q) => qs.push({ id: q.id, ordre: shuffle([0, 1, 2, 3]) })));
   return { test, debut: new Date().toISOString(), qs, i: 0, reponses: [] };
 }
-const Q = (id) => B.questions.find((q) => q.id === id);
+const GEN = {}; // questions fabriquées par generateurs.js pour la série en cours
+const Q = (id) => GEN[id] || B.questions.find((q) => q.id === id);
+function etiqueter(q) { const th = B.themes[q.theme] || {}; q.themeLabel = th.label || q.theme; q.etape = th.etape; return q; }
 
 
 // Aide après chaque réponse (demande de Clément du 08/12/2026) : si c'est faux ou « Je ne sais pas », la
@@ -218,6 +226,7 @@ function resultat(passage, ok) {
     P = await lire(CLE_EC, null);
     if (P && (!P.qs || P.i >= P.qs.length)) P = null;
     if (P && !P.test) P.test = "express";
+    if (P) P.qs.forEach((x) => x.g && (GEN[x.id] = x.g));
     const sv = new URLSearchParams(location.search).get("survol");
     if (sv && TESTS["survol-" + sv]) { if (!P || P.test !== "survol-" + sv) { P = nouveau("survol-" + sv); ecrire(CLE_EC, P); } question(); } else accueil();
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger le diagnostic : ${esc(e.message)}</p>`; }
