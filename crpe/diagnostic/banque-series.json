@@ -1,0 +1,2614 @@
+{
+ "version": 1,
+ "nom": "Séries de survol",
+ "questions": [
+  {
+   "id": "sm-1",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Dans 45 382, le chiffre des centaines est :",
+   "choix": [
+    "3",
+    "4",
+    "8",
+    "5"
+   ],
+   "bonne": 0,
+   "explication": "4 dizaines de mille, 5 unités de mille, 3 centaines, 8 dizaines, 2 unités."
+  },
+  {
+   "id": "sm-2",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Dans 45 382, le nombre de centaines est :",
+   "choix": [
+    "453",
+    "3",
+    "45",
+    "4 538"
+   ],
+   "bonne": 0,
+   "explication": "Nombre de centaines = tout ce qui est à gauche du chiffre des centaines, lui compris : 453."
+  },
+  {
+   "id": "sm-3",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Combien de dizaines dans 1 000 ?",
+   "choix": [
+    "100",
+    "10",
+    "1 000",
+    "1"
+   ],
+   "bonne": 0,
+   "explication": "1 000 = 100 × 10."
+  },
+  {
+   "id": "sm-4",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "En chiffres romains, XIV vaut :",
+   "choix": [
+    "14",
+    "16",
+    "9",
+    "11"
+   ],
+   "bonne": 0,
+   "explication": "X = 10, IV = 4 (I avant V se retranche)."
+  },
+  {
+   "id": "sm-5",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "etape": "p-m-operations",
+   "question": "Notre système de numération est :",
+   "choix": [
+    "décimal et positionnel",
+    "additif",
+    "en base 12",
+    "non positionnel"
+   ],
+   "bonne": 0,
+   "explication": "Base dix ; la valeur d'un chiffre dépend de sa position."
+  },
+  {
+   "id": "sm-6",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "Dans la division euclidienne de 47 par 5 :",
+   "choix": [
+    "quotient 9, reste 2",
+    "quotient 9, reste 3",
+    "quotient 8, reste 7",
+    "quotient 9,4"
+   ],
+   "bonne": 0,
+   "explication": "47 = 5 × 9 + 2 avec 2 < 5."
+  },
+  {
+   "id": "sm-7",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "25 × 4 × 37 se calcule vite grâce à :",
+   "choix": [
+    "l'associativité et la commutativité de la multiplication",
+    "la distributivité",
+    "la soustraction",
+    "la division"
+   ],
+   "bonne": 0,
+   "explication": "On regroupe 25 × 4 = 100, puis 100 × 37 = 3 700."
+  },
+  {
+   "id": "sm-8",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "Calculer 15 × 12 = 15 × 10 + 15 × 2 utilise :",
+   "choix": [
+    "la distributivité",
+    "la commutativité",
+    "l'associativité",
+    "l'élément neutre"
+   ],
+   "bonne": 0,
+   "explication": "k(a + b) = ka + kb."
+  },
+  {
+   "id": "sm-9",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "La soustraction est-elle commutative ?",
+   "choix": [
+    "Non",
+    "Oui",
+    "Seulement avec des entiers",
+    "Seulement avec des décimaux"
+   ],
+   "bonne": 0,
+   "explication": "5 − 3 ≠ 3 − 5."
+  },
+  {
+   "id": "sm-10",
+   "matiere": "Maths",
+   "theme": "c-m-operations",
+   "themeLabel": "Propriétés des opérations, division euclidienne",
+   "etape": "p-m-operations",
+   "question": "3 + 4 × 2 =",
+   "choix": [
+    "11",
+    "14",
+    "24",
+    "10"
+   ],
+   "bonne": 0,
+   "explication": "La multiplication est prioritaire : 3 + 8."
+  },
+  {
+   "id": "sm-11",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "3/4 + 1/6 =",
+   "choix": [
+    "11/12",
+    "4/10",
+    "4/24",
+    "1/2"
+   ],
+   "bonne": 0,
+   "explication": "Dénominateur commun 12 : 9/12 + 2/12."
+  },
+  {
+   "id": "sm-12",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "Quelle fraction est la plus grande ?",
+   "choix": [
+    "5/6",
+    "3/4",
+    "2/3",
+    "7/12"
+   ],
+   "bonne": 0,
+   "explication": "En douzièmes : 10/12, 9/12, 8/12, 7/12."
+  },
+  {
+   "id": "sm-13",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "2/3 de 24 =",
+   "choix": [
+    "16",
+    "8",
+    "12",
+    "36"
+   ],
+   "bonne": 0,
+   "explication": "24 ÷ 3 × 2."
+  },
+  {
+   "id": "sm-14",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "(2/5) ÷ (4/3) =",
+   "choix": [
+    "3/10",
+    "8/15",
+    "6/12",
+    "5/6"
+   ],
+   "bonne": 0,
+   "explication": "On multiplie par l'inverse : 2/5 × 3/4 = 6/20 = 3/10."
+  },
+  {
+   "id": "sm-15",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "etape": "p-m-rationnels",
+   "question": "7/4 s'écrit aussi :",
+   "choix": [
+    "1 + 3/4",
+    "7,4",
+    "4/7",
+    "1,4"
+   ],
+   "bonne": 0,
+   "explication": "7/4 = 4/4 + 3/4 = 1,75."
+  },
+  {
+   "id": "sm-16",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "Quel nombre est compris entre 2,3 et 2,4 ?",
+   "choix": [
+    "2,35",
+    "2,5",
+    "2,03",
+    "2,41"
+   ],
+   "bonne": 0,
+   "explication": "Il y a une infinité de décimaux entre deux décimaux."
+  },
+  {
+   "id": "sm-17",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "10⁻³ =",
+   "choix": [
+    "0,001",
+    "−1 000",
+    "0,0001",
+    "−0,001"
+   ],
+   "bonne": 0,
+   "explication": "Un millième."
+  },
+  {
+   "id": "sm-18",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "3,7 × 100 =",
+   "choix": [
+    "370",
+    "3,700",
+    "37",
+    "3 700"
+   ],
+   "bonne": 0,
+   "explication": "Chaque chiffre prend une valeur cent fois plus grande."
+  },
+  {
+   "id": "sm-19",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Un nombre est divisible par 9 si :",
+   "choix": [
+    "la somme de ses chiffres est divisible par 9",
+    "il se termine par 9",
+    "il est impair",
+    "il se termine par 0 ou 9"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : 729 → 7 + 2 + 9 = 18."
+  },
+  {
+   "id": "sm-20",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Lequel est premier ?",
+   "choix": [
+    "29",
+    "27",
+    "33",
+    "51"
+   ],
+   "bonne": 0,
+   "explication": "27 = 3 × 9, 33 = 3 × 11, 51 = 3 × 17."
+  },
+  {
+   "id": "sm-21",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "PPCM(6 ; 8) =",
+   "choix": [
+    "24",
+    "48",
+    "2",
+    "14"
+   ],
+   "bonne": 0,
+   "explication": "Multiples de 8 : 8, 16, 24 ; 24 est multiple de 6."
+  },
+  {
+   "id": "sm-22",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Sur une carte au 1/25 000, 4 cm représentent :",
+   "choix": [
+    "1 km",
+    "100 m",
+    "10 km",
+    "25 km"
+   ],
+   "bonne": 0,
+   "explication": "4 × 25 000 = 100 000 cm = 1 km."
+  },
+  {
+   "id": "sm-23",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Un tableau est de proportionnalité si :",
+   "choix": [
+    "on passe d'une ligne à l'autre en multipliant toujours par le même nombre",
+    "les nombres augmentent",
+    "on ajoute toujours le même nombre",
+    "les deux lignes ont la même somme"
+   ],
+   "bonne": 0,
+   "explication": "Coefficient de proportionnalité constant."
+  },
+  {
+   "id": "sm-24",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Une voiture roule à 90 km/h pendant 20 min. Distance :",
+   "choix": [
+    "30 km",
+    "45 km",
+    "18 km",
+    "60 km"
+   ],
+   "bonne": 0,
+   "explication": "20 min = 1/3 h ; 90 ÷ 3."
+  },
+  {
+   "id": "sm-25",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Le prix de l'essence et le nombre de litres achetés sont :",
+   "choix": [
+    "proportionnels",
+    "non proportionnels",
+    "inversement proportionnels",
+    "sans lien"
+   ],
+   "bonne": 0,
+   "explication": "Prix = prix au litre × litres."
+  },
+  {
+   "id": "sm-26",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Une hausse de 10 % puis une baisse de 10 % donnent :",
+   "choix": [
+    "une baisse de 1 %",
+    "aucun changement",
+    "une hausse de 1 %",
+    "une baisse de 10 %"
+   ],
+   "bonne": 0,
+   "explication": "1,1 × 0,9 = 0,99."
+  },
+  {
+   "id": "sm-27",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "20 % de 45 =",
+   "choix": [
+    "9",
+    "4,5",
+    "20",
+    "25"
+   ],
+   "bonne": 0,
+   "explication": "45 × 0,2."
+  },
+  {
+   "id": "sm-28",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Prix après une remise de 30 % sur 80 € :",
+   "choix": [
+    "56 €",
+    "50 €",
+    "24 €",
+    "104 €"
+   ],
+   "bonne": 0,
+   "explication": "80 × 0,7."
+  },
+  {
+   "id": "sm-29",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Factorise 6x + 9",
+   "choix": [
+    "3(2x + 3)",
+    "6(x + 9)",
+    "3(2x + 9)",
+    "15x"
+   ],
+   "bonne": 0,
+   "explication": "3 est facteur commun."
+  },
+  {
+   "id": "sm-30",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Solution de 2x − 5 > 3 :",
+   "choix": [
+    "x > 4",
+    "x < 4",
+    "x > −1",
+    "x > 8"
+   ],
+   "bonne": 0,
+   "explication": "2x > 8 donc x > 4."
+  },
+  {
+   "id": "sm-31",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "(a + b)² =",
+   "choix": [
+    "a² + 2ab + b²",
+    "a² + b²",
+    "a² + ab + b²",
+    "2a + 2b"
+   ],
+   "bonne": 0,
+   "explication": "Identité remarquable."
+  },
+  {
+   "id": "sm-32",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Sur un graphique, l'image de 2 par f se lit :",
+   "choix": [
+    "sur l'axe des ordonnées, au point de la courbe d'abscisse 2",
+    "sur l'axe des abscisses",
+    "à l'intersection avec l'axe des ordonnées",
+    "sur la légende"
+   ],
+   "bonne": 0,
+   "explication": "On part de x = 2, on monte jusqu'à la courbe, on lit y."
+  },
+  {
+   "id": "sm-33",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Une droite passe par (0 ; 1) et (2 ; 5). Coefficient directeur :",
+   "choix": [
+    "2",
+    "4",
+    "5",
+    "1/2"
+   ],
+   "bonne": 0,
+   "explication": "(5 − 1) ÷ (2 − 0) = 2."
+  },
+  {
+   "id": "sm-34",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Un antécédent de 7 par f(x) = 2x + 1 est :",
+   "choix": [
+    "3",
+    "15",
+    "4",
+    "7"
+   ],
+   "bonne": 0,
+   "explication": "2x + 1 = 7 donne x = 3."
+  },
+  {
+   "id": "sm-35",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Un losange a :",
+   "choix": [
+    "quatre côtés égaux et des diagonales perpendiculaires",
+    "quatre angles droits",
+    "des diagonales de même longueur",
+    "un seul axe de symétrie"
+   ],
+   "bonne": 0,
+   "explication": "Ses diagonales se coupent en leur milieu, perpendiculairement."
+  },
+  {
+   "id": "sm-36",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Le centre du cercle circonscrit à un triangle est le point de concours :",
+   "choix": [
+    "des médiatrices",
+    "des hauteurs",
+    "des médianes",
+    "des bissectrices"
+   ],
+   "bonne": 0,
+   "explication": "Il est équidistant des trois sommets."
+  },
+  {
+   "id": "sm-37",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Deux droites perpendiculaires à une même troisième sont :",
+   "choix": [
+    "parallèles entre elles",
+    "perpendiculaires entre elles",
+    "sécantes",
+    "confondues forcément"
+   ],
+   "bonne": 0,
+   "explication": "Propriété du cycle 3."
+  },
+  {
+   "id": "sm-38",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "L'image d'une figure par une translation est :",
+   "choix": [
+    "la même figure glissée, sans rotation ni retournement",
+    "la figure retournée",
+    "la figure agrandie",
+    "la figure tournée d'un demi-tour"
+   ],
+   "bonne": 0,
+   "explication": "Translation : glissement selon une direction, un sens, une longueur."
+  },
+  {
+   "id": "sm-39",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Une symétrie centrale correspond à :",
+   "choix": [
+    "une rotation d'un demi-tour (180°)",
+    "un retournement autour d'une droite",
+    "une translation",
+    "un agrandissement"
+   ],
+   "bonne": 0,
+   "explication": "Le centre est le milieu de chaque segment [MM']."
+  },
+  {
+   "id": "sm-40",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Un agrandissement de rapport 3 multiplie les aires par :",
+   "choix": [
+    "9",
+    "3",
+    "6",
+    "27"
+   ],
+   "bonne": 0,
+   "explication": "Aires × k² ; longueurs × k ; volumes × k³."
+  },
+  {
+   "id": "sm-41",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Combien d'axes de symétrie a un rectangle (non carré) ?",
+   "choix": [
+    "2",
+    "4",
+    "1",
+    "0"
+   ],
+   "bonne": 0,
+   "explication": "Les deux médiatrices des côtés ; pas les diagonales."
+  },
+  {
+   "id": "sm-42",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Le triangle de côtés 5, 12, 13 est :",
+   "choix": [
+    "rectangle",
+    "équilatéral",
+    "isocèle",
+    "quelconque non rectangle"
+   ],
+   "bonne": 0,
+   "explication": "5² + 12² = 25 + 144 = 169 = 13²."
+  },
+  {
+   "id": "sm-43",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "cos(60°) =",
+   "choix": [
+    "0,5",
+    "√3/2",
+    "1",
+    "0"
+   ],
+   "bonne": 0,
+   "explication": "Valeur remarquable."
+  },
+  {
+   "id": "sm-44",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Dans un triangle rectangle, tan(angle) =",
+   "choix": [
+    "opposé / adjacent",
+    "adjacent / hypoténuse",
+    "opposé / hypoténuse",
+    "hypoténuse / opposé"
+   ],
+   "bonne": 0,
+   "explication": "SOH CAH TOA."
+  },
+  {
+   "id": "sm-45",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Périmètre d'un cercle de rayon 5 cm :",
+   "choix": [
+    "10π cm",
+    "25π cm",
+    "5π cm",
+    "100π cm"
+   ],
+   "bonne": 0,
+   "explication": "P = 2πr."
+  },
+  {
+   "id": "sm-46",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "1 m² =",
+   "choix": [
+    "10 000 cm²",
+    "100 cm²",
+    "1 000 cm²",
+    "10 cm²"
+   ],
+   "bonne": 0,
+   "explication": "1 m = 100 cm, donc 1 m² = 100 × 100 cm²."
+  },
+  {
+   "id": "sm-47",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "2 h 45 min =",
+   "choix": [
+    "165 min",
+    "245 min",
+    "2,45 h",
+    "145 min"
+   ],
+   "bonne": 0,
+   "explication": "2 × 60 + 45. Attention : 2 h 45 = 2,75 h."
+  },
+  {
+   "id": "sm-48",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Volume d'un cylindre de rayon 2 cm et hauteur 10 cm :",
+   "choix": [
+    "40π cm³",
+    "20π cm³",
+    "400π cm³",
+    "4π cm³"
+   ],
+   "bonne": 0,
+   "explication": "V = πr²h = π × 4 × 10."
+  },
+  {
+   "id": "sm-49",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Un carré de 4 × 4 et un rectangle de 8 × 2 ont :",
+   "choix": [
+    "la même aire (16) mais des périmètres différents (16 et 20)",
+    "la même aire et le même périmètre",
+    "des aires différentes",
+    "le même périmètre"
+   ],
+   "bonne": 0,
+   "explication": "Aire et périmètre ne varient pas ensemble : situation classique pour les dissocier."
+  },
+  {
+   "id": "sm-50",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "1,5 t =",
+   "choix": [
+    "1 500 kg",
+    "150 kg",
+    "15 000 kg",
+    "15 kg"
+   ],
+   "bonne": 0,
+   "explication": "1 tonne = 1 000 kg."
+  },
+  {
+   "id": "sm-51",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Étendue de 3 ; 7 ; 12 ; 5 :",
+   "choix": [
+    "9",
+    "12",
+    "7",
+    "27"
+   ],
+   "bonne": 0,
+   "explication": "Max − min = 12 − 3."
+  },
+  {
+   "id": "sm-52",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "On lance un dé équilibré. P(obtenir un nombre pair) =",
+   "choix": [
+    "1/2",
+    "1/3",
+    "1/6",
+    "2/3"
+   ],
+   "bonne": 0,
+   "explication": "3 issues favorables (2, 4, 6) sur 6."
+  },
+  {
+   "id": "sm-53",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Moyenne de 8, 12, 10, 14 :",
+   "choix": [
+    "11",
+    "10",
+    "12",
+    "44"
+   ],
+   "bonne": 0,
+   "explication": "Somme 44 ÷ 4."
+  },
+  {
+   "id": "sm-54",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "question": "Dans Scratch, « répéter 4 fois : avancer de 50, tourner de 90° » trace :",
+   "choix": [
+    "un carré",
+    "un triangle",
+    "une ligne droite",
+    "un cercle"
+   ],
+   "bonne": 0,
+   "explication": "4 côtés égaux, 4 angles droits."
+  },
+  {
+   "id": "sm-55",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "question": "Dans un tableur, la formule =B2*C2 :",
+   "choix": [
+    "multiplie les contenus des cellules B2 et C2",
+    "additionne B2 et C2",
+    "affiche le texte B2*C2",
+    "copie B2 dans C2"
+   ],
+   "bonne": 0,
+   "explication": "Une formule commence par = ."
+  },
+  {
+   "id": "sm-56",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "etape": "p-m-algo",
+   "question": "Pour tracer un triangle équilatéral dans Scratch, on tourne à chaque fois de :",
+   "choix": [
+    "120°",
+    "60°",
+    "90°",
+    "180°"
+   ],
+   "bonne": 0,
+   "explication": "Angle extérieur = 180 − 60 = 120°."
+  },
+  {
+   "id": "sm-57",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève écrit 3,5 × 10 = 3,50. Son erreur vient :",
+   "choix": [
+    "de la règle « on ajoute un zéro » apprise sur les entiers",
+    "d'une erreur de table",
+    "d'une mauvaise lecture",
+    "d'une erreur de virgule au hasard"
+   ],
+   "bonne": 0,
+   "explication": "Il faut parler de valeur des chiffres (glissement dans le tableau de numération)."
+  },
+  {
+   "id": "sm-58",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "« Pierre a 12 billes, il en perd 5. Combien lui en reste-t-il ? » C'est un problème :",
+   "choix": [
+    "de transformation (recherche de l'état final)",
+    "de comparaison",
+    "de partage",
+    "de proportionnalité"
+   ],
+   "bonne": 0,
+   "explication": "Typologie de Vergnaud : état initial → transformation → état final."
+  },
+  {
+   "id": "sm-59",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Le matériel « base dix » (unités, barres, plaques) sert surtout à :",
+   "choix": [
+    "comprendre les groupements par dix (numération)",
+    "apprendre les tables",
+    "mesurer des longueurs",
+    "faire de la géométrie"
+   ],
+   "bonne": 0,
+   "explication": "Manipuler, puis représenter, puis abstraire."
+  },
+  {
+   "id": "sm-60",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève trouve 4 + 5 en comptant 4, 5, 6, 7, 8, 9 sur ses doigts à partir de 4. Il pratique :",
+   "choix": [
+    "le surcomptage",
+    "le comptage de tout",
+    "le calcul mémorisé",
+    "le calcul réfléchi"
+   ],
+   "bonne": 0,
+   "explication": "Étape vers le calcul mémorisé."
+  },
+  {
+   "id": "sf-1",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Il marche lentement. » « lentement » est :",
+   "choix": [
+    "un adverbe",
+    "un adjectif",
+    "un nom",
+    "une préposition"
+   ],
+   "bonne": 0,
+   "explication": "Invariable, il modifie le verbe."
+  },
+  {
+   "id": "sf-2",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Le beau temps revient. » « beau » est :",
+   "choix": [
+    "un adjectif qualificatif",
+    "un adverbe",
+    "un déterminant",
+    "un nom"
+   ],
+   "bonne": 0,
+   "explication": "Il qualifie le nom « temps »."
+  },
+  {
+   "id": "sf-3",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Le livre dont je parle » : « dont » est :",
+   "choix": [
+    "un pronom relatif",
+    "une conjonction",
+    "un adverbe",
+    "un déterminant"
+   ],
+   "bonne": 0,
+   "explication": "Il reprend « le livre » et introduit la relative."
+  },
+  {
+   "id": "sf-4",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Plusieurs élèves sont absents. » « Plusieurs » est :",
+   "choix": [
+    "un déterminant indéfini",
+    "un adjectif",
+    "un pronom",
+    "un adverbe"
+   ],
+   "bonne": 0,
+   "explication": "Il introduit le nom « élèves »."
+  },
+  {
+   "id": "sf-5",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Il pense à ses vacances. » « à » est :",
+   "choix": [
+    "une préposition",
+    "un verbe",
+    "un déterminant",
+    "un pronom"
+   ],
+   "bonne": 0,
+   "explication": "Il introduit le complément « ses vacances »."
+  },
+  {
+   "id": "sf-6",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Je le vois. » « le » est :",
+   "choix": [
+    "un pronom personnel",
+    "un déterminant",
+    "un article défini",
+    "un nom"
+   ],
+   "bonne": 0,
+   "explication": "Devant un verbe, il remplace un nom : pronom."
+  },
+  {
+   "id": "sf-7",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Il parle à son frère. » « à son frère » est :",
+   "choix": [
+    "COI",
+    "COD",
+    "complément de phrase",
+    "attribut"
+   ],
+   "bonne": 0,
+   "explication": "Construit avec une préposition, il complète le verbe."
+  },
+  {
+   "id": "sf-8",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Il donne un livre à Paul. » « à Paul » est :",
+   "choix": [
+    "COS (second complément)",
+    "COD",
+    "sujet",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Après un COD, le complément indirect est dit second."
+  },
+  {
+   "id": "sf-9",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Le chat dort sur le canapé. » « sur le canapé » est :",
+   "choix": [
+    "complément du verbe / complément de lieu",
+    "COD",
+    "complément du nom",
+    "attribut"
+   ],
+   "bonne": 0,
+   "explication": "Il indique le lieu."
+  },
+  {
+   "id": "sf-10",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Arrive enfin le printemps. » Le sujet est :",
+   "choix": [
+    "le printemps",
+    "enfin",
+    "arrive",
+    "il n'y a pas de sujet"
+   ],
+   "bonne": 0,
+   "explication": "Sujet inversé."
+  },
+  {
+   "id": "sf-11",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Le jardin de mes parents est fleuri. » « fleuri » est :",
+   "choix": [
+    "attribut du sujet",
+    "épithète",
+    "COD",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Après le verbe « être »."
+  },
+  {
+   "id": "sf-12",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Une robe rouge » : « rouge » est :",
+   "choix": [
+    "épithète",
+    "attribut",
+    "COD",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Directement accolé au nom."
+  },
+  {
+   "id": "sf-13",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Range ta chambre ! » est une phrase :",
+   "choix": [
+    "injonctive",
+    "déclarative",
+    "interrogative",
+    "exclamative"
+   ],
+   "bonne": 0,
+   "explication": "Elle donne un ordre."
+  },
+  {
+   "id": "sf-14",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Le gâteau a été mangé par Léo. » La phrase est à la voix :",
+   "choix": [
+    "passive",
+    "active",
+    "pronominale",
+    "impersonnelle"
+   ],
+   "bonne": 0,
+   "explication": "Sujet qui subit + être + participe + complément d'agent."
+  },
+  {
+   "id": "sf-15",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« L'homme qui court est mon voisin. » « qui court » est :",
+   "choix": [
+    "une subordonnée relative",
+    "une subordonnée complétive",
+    "une indépendante",
+    "une circonstancielle"
+   ],
+   "bonne": 0,
+   "explication": "Introduite par un pronom relatif, elle complète « l'homme »."
+  },
+  {
+   "id": "sf-16",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Je pense que tu as raison. » La subordonnée est :",
+   "choix": [
+    "complétive (COD)",
+    "relative",
+    "circonstancielle de cause",
+    "interrogative indirecte"
+   ],
+   "bonne": 0,
+   "explication": "« que » conjonction, la subordonnée est COD de « pense »."
+  },
+  {
+   "id": "sf-17",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Il pleut, je reste à la maison. » Les propositions sont :",
+   "choix": [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées",
+    "relatives"
+   ],
+   "bonne": 0,
+   "explication": "Séparées par une virgule, sans mot de liaison."
+  },
+  {
+   "id": "sf-18",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Puisqu'il pleut, je reste. » La subordonnée exprime :",
+   "choix": [
+    "la cause",
+    "le but",
+    "la concession",
+    "la condition"
+   ],
+   "bonne": 0,
+   "explication": "« puisque » = cause."
+  },
+  {
+   "id": "sf-19",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "Combien de propositions dans « Il sort, prend son vélo et part » ?",
+   "choix": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "bonne": 0,
+   "explication": "Une proposition par verbe conjugué."
+  },
+  {
+   "id": "sf-20",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Futur simple de « voir », 1re personne du singulier :",
+   "choix": [
+    "je verrai",
+    "je voirai",
+    "je voyerai",
+    "je vairai"
+   ],
+   "bonne": 0,
+   "explication": "Radical irrégulier verr-."
+  },
+  {
+   "id": "sf-21",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Imparfait de « nous crions » :",
+   "choix": [
+    "nous criions",
+    "nous crions",
+    "nous criyons",
+    "nous crîmes"
+   ],
+   "bonne": 0,
+   "explication": "Radical cri- + -ions."
+  },
+  {
+   "id": "sf-22",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Passé composé de « venir », elle :",
+   "choix": [
+    "elle est venue",
+    "elle a venu",
+    "elle a venue",
+    "elle est venu"
+   ],
+   "bonne": 0,
+   "explication": "Auxiliaire être, accord avec le sujet."
+  },
+  {
+   "id": "sf-23",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Le verbe « finir » est du :",
+   "choix": [
+    "2e groupe",
+    "1er groupe",
+    "3e groupe",
+    "aucun groupe"
+   ],
+   "bonne": 0,
+   "explication": "Infinitif en -ir et participe présent en -issant."
+  },
+  {
+   "id": "sf-24",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Conditionnel présent de « pouvoir », ils :",
+   "choix": [
+    "ils pourraient",
+    "ils pouvaient",
+    "ils pourront",
+    "ils pourrait"
+   ],
+   "bonne": 0,
+   "explication": "Radical du futur + terminaisons de l'imparfait."
+  },
+  {
+   "id": "sf-25",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Plus-que-parfait de « manger », je :",
+   "choix": [
+    "j'avais mangé",
+    "j'eus mangé",
+    "j'ai mangé",
+    "je mangeais"
+   ],
+   "bonne": 0,
+   "explication": "Auxiliaire à l'imparfait + participe passé."
+  },
+  {
+   "id": "sf-26",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« L'eau bout à 100 °C. » Valeur du présent :",
+   "choix": [
+    "vérité générale",
+    "présent d'énonciation",
+    "présent de narration",
+    "futur proche"
+   ],
+   "bonne": 0,
+   "explication": "Toujours vrai."
+  },
+  {
+   "id": "sf-27",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "Dans un récit au passé, l'imparfait sert souvent :",
+   "choix": [
+    "à décrire l'arrière-plan (décor, habitudes)",
+    "aux actions de premier plan",
+    "au futur",
+    "à l'ordre"
+   ],
+   "bonne": 0,
+   "explication": "Le passé simple porte les actions principales."
+  },
+  {
+   "id": "sf-28",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« Il a dit qu'il viendrait. » Valeur du conditionnel :",
+   "choix": [
+    "futur dans le passé",
+    "politesse",
+    "hypothèse",
+    "souhait"
+   ],
+   "bonne": 0,
+   "explication": "Discours rapporté au passé."
+  },
+  {
+   "id": "sf-29",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Ils se sont ___ les mains. » (laver)",
+   "choix": [
+    "lavé",
+    "lavés",
+    "lavées",
+    "laver"
+   ],
+   "bonne": 0,
+   "explication": "Le COD « les mains » est après le verbe : pas d'accord."
+  },
+  {
+   "id": "sf-30",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Quelle belle journée ! » « Quelle » s'accorde avec :",
+   "choix": [
+    "journée",
+    "belle",
+    "le sujet",
+    "rien"
+   ],
+   "bonne": 0,
+   "explication": "Déterminant exclamatif, féminin singulier."
+  },
+  {
+   "id": "sf-31",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Les enfants ___ jouent dehors. » (tout)",
+   "choix": [
+    "tous",
+    "tout",
+    "toutes",
+    "toute"
+   ],
+   "bonne": 0,
+   "explication": "Ici pronom ou déterminant au pluriel masculin."
+  },
+  {
+   "id": "sf-32",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Ma sœur et moi ___ allées au marché. »",
+   "choix": [
+    "sommes",
+    "sont",
+    "est",
+    "êtes"
+   ],
+   "bonne": 0,
+   "explication": "« Ma sœur et moi » = nous."
+  },
+  {
+   "id": "sf-33",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "« Paronymes » désigne :",
+   "choix": [
+    "des mots presque homonymes souvent confondus (éminent / imminent)",
+    "des mots de sens contraire",
+    "des mots identiques",
+    "des synonymes"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : allocution / allocation."
+  },
+  {
+   "id": "sf-34",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Le champ lexical de la mer :",
+   "choix": [
+    "vague, marin, écume, rivage",
+    "mère, maire, mer",
+    "marin, marine, marée (famille)",
+    "bateau seulement"
+   ],
+   "bonne": 0,
+   "explication": "Mots qui se rapportent à un même thème."
+  },
+  {
+   "id": "sf-35",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Dans « grenouille », « -ouille » est :",
+   "choix": [
+    "une partie du radical (pas un suffixe)",
+    "un suffixe diminutif",
+    "un préfixe",
+    "une désinence"
+   ],
+   "bonne": 0,
+   "explication": "Attention à ne pas découper au hasard : on cherche la famille de mots."
+  },
+  {
+   "id": "sf-36",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "« Il a un cœur de pierre » : sens :",
+   "choix": [
+    "figuré",
+    "propre",
+    "littéral",
+    "technique"
+   ],
+   "bonne": 0,
+   "explication": "Il est insensible."
+  },
+  {
+   "id": "sf-37",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Le suffixe « -able » dans « lavable » signifie :",
+   "choix": [
+    "qui peut être",
+    "qui fait",
+    "petit",
+    "action de"
+   ],
+   "bonne": 0,
+   "explication": "Lavable = qui peut être lavé."
+  },
+  {
+   "id": "sf-38",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« Il ___ parti hier. »",
+   "choix": [
+    "est",
+    "et",
+    "ait",
+    "es"
+   ],
+   "bonne": 0,
+   "explication": "On peut remplacer par « était »."
+  },
+  {
+   "id": "sf-39",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« Je ___ ai dit. »",
+   "choix": [
+    "leur",
+    "leurs",
+    "leurent",
+    "leures"
+   ],
+   "bonne": 0,
+   "explication": "Pronom personnel devant un verbe : invariable."
+  },
+  {
+   "id": "sf-40",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« Il faut ___ la porte. »",
+   "choix": [
+    "fermer",
+    "fermé",
+    "fermez",
+    "fermait"
+   ],
+   "bonne": 0,
+   "explication": "Après « il faut », un infinitif (remplace par « mordre »)."
+  },
+  {
+   "id": "sf-41",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "Pluriel de « genou » :",
+   "choix": [
+    "genoux",
+    "genous",
+    "genou",
+    "genoues"
+   ],
+   "bonne": 0,
+   "explication": "Bijou, caillou, chou, genou, hibou, joujou, pou : -x."
+  },
+  {
+   "id": "sf-42",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« ___ que tu fais ? »",
+   "choix": [
+    "Qu'est-ce",
+    "Quest-ce",
+    "Qu'esce",
+    "Quesque"
+   ],
+   "bonne": 0,
+   "explication": "Qu'est-ce que."
+  },
+  {
+   "id": "sf-43",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un narrateur qui est aussi personnage et dit « je » est un narrateur :",
+   "choix": [
+    "interne à l'histoire (homodiégétique)",
+    "externe",
+    "omniscient forcément",
+    "absent"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : un récit autobiographique."
+  },
+  {
+   "id": "sf-44",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Les genres littéraires principaux sont :",
+   "choix": [
+    "roman / récit, poésie, théâtre, argumentation",
+    "conte, fable, roman, nouvelle seulement",
+    "prose et vers seulement",
+    "fiction et réalité"
+   ],
+   "bonne": 0,
+   "explication": "Grands genres."
+  },
+  {
+   "id": "sf-45",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Une fable se termine souvent par :",
+   "choix": [
+    "une morale",
+    "une didascalie",
+    "un refrain",
+    "une chute comique obligatoire"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : La Fontaine."
+  },
+  {
+   "id": "sf-46",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un alexandrin compte :",
+   "choix": [
+    "12 syllabes",
+    "10 syllabes",
+    "8 syllabes",
+    "14 syllabes"
+   ],
+   "bonne": 0,
+   "explication": "Vers classique."
+  },
+  {
+   "id": "sf-47",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Le schéma narratif comporte :",
+   "choix": [
+    "situation initiale, élément perturbateur, péripéties, dénouement, situation finale",
+    "introduction, développement, conclusion",
+    "exposition et chute",
+    "thèse et arguments"
+   ],
+   "bonne": 0,
+   "explication": "Structure du récit."
+  },
+  {
+   "id": "sf-48",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Cette faim de loup » est :",
+   "choix": [
+    "une métaphore",
+    "une comparaison",
+    "une personnification",
+    "une antithèse"
+   ],
+   "bonne": 0,
+   "explication": "Rapprochement sans outil de comparaison."
+  },
+  {
+   "id": "sf-49",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Il est fort comme un bœuf » :",
+   "choix": [
+    "une comparaison",
+    "une métaphore",
+    "une litote",
+    "une anaphore"
+   ],
+   "bonne": 0,
+   "explication": "Présence de l'outil « comme »."
+  },
+  {
+   "id": "sf-50",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Je meurs de soif » :",
+   "choix": [
+    "une hyperbole",
+    "un euphémisme",
+    "une litote",
+    "une métonymie"
+   ],
+   "bonne": 0,
+   "explication": "Exagération."
+  },
+  {
+   "id": "sf-51",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Boire un verre » (le contenu pour le contenant) :",
+   "choix": [
+    "une métonymie",
+    "une métaphore",
+    "une hyperbole",
+    "un oxymore"
+   ],
+   "bonne": 0,
+   "explication": "On désigne le contenu par le contenant."
+  },
+  {
+   "id": "sf-52",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "La conscience phonologique, c'est :",
+   "choix": [
+    "la capacité à percevoir et manipuler les sons de la langue (syllabes, phonèmes)",
+    "savoir l'alphabet",
+    "savoir écrire son prénom",
+    "comprendre un texte lu"
+   ],
+   "bonne": 0,
+   "explication": "Travail clé en GS-CP : frapper les syllabes, trouver le son commun."
+  },
+  {
+   "id": "sf-53",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Les deux composantes de la lecture sont :",
+   "choix": [
+    "l'identification des mots (décodage) et la compréhension",
+    "l'écriture et l'oral",
+    "la grammaire et l'orthographe",
+    "la vitesse et la diction"
+   ],
+   "bonne": 0,
+   "explication": "Lire = décoder × comprendre."
+  },
+  {
+   "id": "sf-54",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Pour travailler la compréhension, on peut :",
+   "choix": [
+    "faire reformuler, questionner les inférences, rappeler le récit",
+    "seulement faire lire à voix haute plus vite",
+    "copier le texte",
+    "faire une dictée"
+   ],
+   "bonne": 0,
+   "explication": "Stratégies explicites de compréhension."
+  },
+  {
+   "id": "sf-55",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "La fluence de lecture se mesure en :",
+   "choix": [
+    "mots correctement lus par minute",
+    "nombre de livres lus",
+    "points au contrôle",
+    "nombre de fautes d'orthographe"
+   ],
+   "bonne": 0,
+   "explication": "Évaluation repère CP-CE1."
+  },
+  {
+   "id": "sf-56",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Les cycles de l'école sont :",
+   "choix": [
+    "cycle 1 maternelle, cycle 2 CP-CE2, cycle 3 CM1-6e, cycle 4 5e-3e",
+    "cycle 1 CP-CE1, cycle 2 CE2-CM2",
+    "cycle 1 PS-GS, cycle 2 CP-CM2",
+    "cycle 2 CM1-CM2, cycle 3 collège"
+   ],
+   "bonne": 0,
+   "explication": "Depuis 2016."
+  },
+  {
+   "id": "sf-57",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "L'évaluation formative sert à :",
+   "choix": [
+    "réguler les apprentissages en cours de route",
+    "classer les élèves",
+    "certifier un niveau final",
+    "sanctionner"
+   ],
+   "bonne": 0,
+   "explication": "Elle aide l'élève et l'enseignant à ajuster."
+  },
+  {
+   "id": "sf-58",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "La différenciation pédagogique consiste à :",
+   "choix": [
+    "adapter les supports, aides ou objectifs aux besoins des élèves",
+    "donner moins de travail aux meilleurs",
+    "faire des groupes définitifs",
+    "noter différemment"
+   ],
+   "bonne": 0,
+   "explication": "Même objectif, chemins différents."
+  },
+  {
+   "id": "sf-59",
+   "matiere": "Didactique",
+   "theme": "c-d-general",
+   "themeLabel": "Didactique générale et système éducatif",
+   "etape": "p-d-seance",
+   "question": "Le socle commun comprend :",
+   "choix": [
+    "5 domaines de formation",
+    "3 piliers",
+    "7 compétences",
+    "10 matières"
+   ],
+   "bonne": 0,
+   "explication": "Depuis 2016."
+  },
+  {
+   "id": "sh-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Les premiers hommes vivent de chasse, pêche et cueillette au :",
+   "choix": [
+    "Paléolithique",
+    "Néolithique",
+    "Moyen Âge",
+    "Âge du fer"
+   ],
+   "bonne": 0,
+   "explication": "Le Néolithique = agriculture, élevage, sédentarisation."
+  },
+  {
+   "id": "sh-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La conquête de la Gaule par Jules César se termine en :",
+   "choix": [
+    "52 av. J.-C. (Alésia)",
+    "800",
+    "476",
+    "1515"
+   ],
+   "bonne": 0,
+   "explication": "Défaite de Vercingétorix."
+  },
+  {
+   "id": "sh-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Clovis est :",
+   "choix": [
+    "le roi des Francs, baptisé vers 496",
+    "un empereur romain",
+    "un roi capétien",
+    "un chef gaulois"
+   ],
+   "bonne": 0,
+   "explication": "Il fonde la dynastie mérovingienne."
+  },
+  {
+   "id": "sh-4",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La fin de l'Empire romain d'Occident date de :",
+   "choix": [
+    "476",
+    "800",
+    "52 av. J.-C.",
+    "1492"
+   ],
+   "bonne": 0,
+   "explication": "Fin de l'Antiquité, début du Moyen Âge."
+  },
+  {
+   "id": "sh-5",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Les croisades sont :",
+   "choix": [
+    "des expéditions militaires chrétiennes vers Jérusalem",
+    "des voyages commerciaux",
+    "des invasions vikings",
+    "des guerres entre la France et l'Angleterre"
+   ],
+   "bonne": 0,
+   "explication": "À partir de 1095."
+  },
+  {
+   "id": "sh-6",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La guerre de Cent Ans oppose :",
+   "choix": [
+    "la France et l'Angleterre",
+    "la France et l'Espagne",
+    "les catholiques et les protestants",
+    "Rome et Carthage"
+   ],
+   "bonne": 0,
+   "explication": "1337-1453 ; Jeanne d'Arc."
+  },
+  {
+   "id": "sh-7",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Saint Louis désigne :",
+   "choix": [
+    "Louis IX",
+    "Louis XIV",
+    "Louis XVI",
+    "Louis VI"
+   ],
+   "bonne": 0,
+   "explication": "XIIIe siècle."
+  },
+  {
+   "id": "sh-8",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La seigneurie est :",
+   "choix": [
+    "le domaine d'un seigneur où vivent des paysans",
+    "une ville libre",
+    "un monastère",
+    "une province romaine"
+   ],
+   "bonne": 0,
+   "explication": "Réserve + tenures, château."
+  },
+  {
+   "id": "sh-9",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Christophe Colomb atteint l'Amérique en :",
+   "choix": [
+    "1492",
+    "1515",
+    "1789",
+    "1453"
+   ],
+   "bonne": 0,
+   "explication": "Grandes découvertes."
+  },
+  {
+   "id": "sh-10",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "La bataille de Marignan date de :",
+   "choix": [
+    "1515",
+    "1492",
+    "1598",
+    "1610"
+   ],
+   "bonne": 0,
+   "explication": "Victoire de François Ier."
+  },
+  {
+   "id": "sh-11",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "L'ordonnance de Villers-Cotterêts (1539) impose :",
+   "choix": [
+    "le français dans les actes officiels",
+    "l'école obligatoire",
+    "la liberté de culte",
+    "l'impôt sur le revenu"
+   ],
+   "bonne": 0,
+   "explication": "François Ier."
+  },
+  {
+   "id": "sh-12",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Les Lumières sont :",
+   "choix": [
+    "un mouvement d'idées du XVIIIe siècle fondé sur la raison",
+    "une famille royale",
+    "une guerre",
+    "une religion"
+   ],
+   "bonne": 0,
+   "explication": "Voltaire, Rousseau, Montesquieu, Diderot."
+  },
+  {
+   "id": "sh-13",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "La traite atlantique désigne :",
+   "choix": [
+    "le commerce d'esclaves africains vers l'Amérique",
+    "un traité de paix",
+    "un commerce d'épices",
+    "le commerce de blé"
+   ],
+   "bonne": 0,
+   "explication": "Commerce triangulaire."
+  },
+  {
+   "id": "sh-14",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Louis XIV fait construire :",
+   "choix": [
+    "le château de Versailles",
+    "Chambord",
+    "le Louvre médiéval",
+    "l'Arc de triomphe"
+   ],
+   "bonne": 0,
+   "explication": "Symbole de la monarchie absolue."
+  },
+  {
+   "id": "sh-15",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La prise de la Bastille a lieu le :",
+   "choix": [
+    "14 juillet 1789",
+    "4 août 1789",
+    "21 janvier 1793",
+    "14 juillet 1790"
+   ],
+   "bonne": 0,
+   "explication": "Début symbolique de la Révolution."
+  },
+  {
+   "id": "sh-16",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La Ire République est proclamée en :",
+   "choix": [
+    "1792",
+    "1789",
+    "1848",
+    "1870"
+   ],
+   "bonne": 0,
+   "explication": "Septembre 1792."
+  },
+  {
+   "id": "sh-17",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Napoléon Bonaparte crée notamment :",
+   "choix": [
+    "le Code civil (1804) et les lycées",
+    "la Sécurité sociale",
+    "l'école obligatoire",
+    "le suffrage féminin"
+   ],
+   "bonne": 0,
+   "explication": "Empire 1804-1815."
+  },
+  {
+   "id": "sh-18",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "L'esclavage est définitivement aboli en France en :",
+   "choix": [
+    "1848",
+    "1794",
+    "1789",
+    "1905"
+   ],
+   "bonne": 0,
+   "explication": "Victor Schœlcher. (1794 : 1re abolition, rétabli en 1802.)"
+  },
+  {
+   "id": "sh-19",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le suffrage universel masculin est établi en :",
+   "choix": [
+    "1848",
+    "1789",
+    "1944",
+    "1870"
+   ],
+   "bonne": 0,
+   "explication": "IIe République."
+  },
+  {
+   "id": "sh-20",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Les femmes votent pour la première fois en France en :",
+   "choix": [
+    "1945 (droit accordé en 1944)",
+    "1918",
+    "1848",
+    "1958"
+   ],
+   "bonne": 0,
+   "explication": "Ordonnance d'avril 1944."
+  },
+  {
+   "id": "sh-21",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La révolution industrielle (XIXe) est liée :",
+   "choix": [
+    "à la machine à vapeur, au charbon, aux usines",
+    "à l'imprimerie",
+    "à Internet",
+    "à l'agriculture seule"
+   ],
+   "bonne": 0,
+   "explication": "Exode rural, chemins de fer."
+  },
+  {
+   "id": "sh-22",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La Ve République est fondée en :",
+   "choix": [
+    "1958",
+    "1945",
+    "1870",
+    "1968"
+   ],
+   "bonne": 0,
+   "explication": "Constitution du général de Gaulle."
+  },
+  {
+   "id": "sh-23",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le traité de Rome (1957) crée :",
+   "choix": [
+    "la Communauté économique européenne",
+    "l'ONU",
+    "l'OTAN",
+    "l'euro"
+   ],
+   "bonne": 0,
+   "explication": "Les débuts de la construction européenne."
+  },
+  {
+   "id": "sh-24",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le génocide des Juifs pendant la Seconde Guerre mondiale est appelé :",
+   "choix": [
+    "la Shoah",
+    "la Reconquista",
+    "la Terreur",
+    "l'Exode"
+   ],
+   "bonne": 0,
+   "explication": "Environ 6 millions de victimes."
+  },
+  {
+   "id": "sh-25",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le climat de la Bretagne est :",
+   "choix": [
+    "océanique",
+    "méditerranéen",
+    "continental",
+    "montagnard"
+   ],
+   "bonne": 0,
+   "explication": "Doux et humide."
+  },
+  {
+   "id": "sh-26",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "La plus haute montagne de France est :",
+   "choix": [
+    "le mont Blanc",
+    "le Vignemale",
+    "le puy de Dôme",
+    "le mont Ventoux"
+   ],
+   "bonne": 0,
+   "explication": "4 805 m environ, dans les Alpes."
+  },
+  {
+   "id": "sh-27",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "La France compte :",
+   "choix": [
+    "13 régions métropolitaines et 5 régions d'outre-mer",
+    "22 régions",
+    "101 régions",
+    "18 régions métropolitaines"
+   ],
+   "bonne": 0,
+   "explication": "18 régions au total depuis 2016."
+  },
+  {
+   "id": "sh-28",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Une métropole est :",
+   "choix": [
+    "une grande ville qui concentre population, activités et pouvoirs de commandement",
+    "un village",
+    "une région rurale",
+    "une île"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : Paris, Lyon."
+  },
+  {
+   "id": "sh-29",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le continent le plus peuplé est :",
+   "choix": [
+    "l'Asie",
+    "l'Afrique",
+    "l'Europe",
+    "l'Amérique"
+   ],
+   "bonne": 0,
+   "explication": "Plus de 4,5 milliards d'habitants."
+  },
+  {
+   "id": "sh-30",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "La population mondiale est d'environ :",
+   "choix": [
+    "8 milliards",
+    "2 milliards",
+    "15 milliards",
+    "800 millions"
+   ],
+   "bonne": 0,
+   "explication": "Seuil franchi en 2022."
+  },
+  {
+   "id": "sh-31",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le développement durable vise à concilier :",
+   "choix": [
+    "économie, société et environnement",
+    "seulement l'économie",
+    "seulement l'écologie",
+    "la ville et la campagne"
+   ],
+   "bonne": 0,
+   "explication": "Trois piliers."
+  },
+  {
+   "id": "sh-32",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Un DROM est :",
+   "choix": [
+    "un département et région d'outre-mer",
+    "un pays indépendant",
+    "une ville",
+    "une région européenne"
+   ],
+   "bonne": 0,
+   "explication": "Guadeloupe, Martinique, Guyane, La Réunion, Mayotte."
+  },
+  {
+   "id": "sh-33",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "L'équateur partage la Terre en :",
+   "choix": [
+    "hémisphère Nord et hémisphère Sud",
+    "Est et Ouest",
+    "deux continents",
+    "deux océans"
+   ],
+   "bonne": 0,
+   "explication": "Le méridien de Greenwich sépare Est et Ouest."
+  },
+  {
+   "id": "sh-34",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La devise de la République est :",
+   "choix": [
+    "Liberté, Égalité, Fraternité",
+    "Travail, Famille, Patrie",
+    "Paix et Justice",
+    "Unité, Progrès"
+   ],
+   "bonne": 0,
+   "explication": "Article 2 de la Constitution."
+  },
+  {
+   "id": "sh-35",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La Marseillaise a été écrite par :",
+   "choix": [
+    "Rouget de Lisle",
+    "Victor Hugo",
+    "Napoléon",
+    "Jules Ferry"
+   ],
+   "bonne": 0,
+   "explication": "En 1792."
+  },
+  {
+   "id": "sh-36",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Les lois sont votées par :",
+   "choix": [
+    "le Parlement (Assemblée nationale et Sénat)",
+    "le Président seul",
+    "le Premier ministre",
+    "les maires"
+   ],
+   "bonne": 0,
+   "explication": "Pouvoir législatif."
+  },
+  {
+   "id": "sh-37",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "L'âge du droit de vote en France est :",
+   "choix": [
+    "18 ans",
+    "16 ans",
+    "21 ans",
+    "20 ans"
+   ],
+   "bonne": 0,
+   "explication": "Depuis 1974."
+  },
+  {
+   "id": "sh-38",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le harcèlement à l'école se caractérise par :",
+   "choix": [
+    "des violences répétées, avec un rapport de force et une volonté de nuire",
+    "une dispute isolée",
+    "un conflit entre amis",
+    "une bagarre unique"
+   ],
+   "bonne": 0,
+   "explication": "Programme pHARe."
+  },
+  {
+   "id": "sh-39",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le Défenseur des droits :",
+   "choix": [
+    "veille au respect des droits, notamment de l'enfant",
+    "juge les crimes",
+    "vote les lois",
+    "dirige l'école"
+   ],
+   "bonne": 0,
+   "explication": "Autorité indépendante."
+  },
+  {
+   "id": "sh-40",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Une frise chronologique sert à :",
+   "choix": [
+    "situer des événements dans le temps et mesurer des durées",
+    "dessiner une carte",
+    "classer des documents par taille",
+    "résumer une leçon"
+   ],
+   "bonne": 0,
+   "explication": "Construire des repères ; respecter l'échelle."
+  },
+  {
+   "id": "sh-41",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Un document patrimonial ou une sortie (musée, monument) permet :",
+   "choix": [
+    "de confronter les élèves à des traces du passé",
+    "de remplacer la leçon",
+    "de faire du sport",
+    "d'éviter l'écrit"
+   ],
+   "bonne": 0,
+   "explication": "Démarche d'enquête sur des sources."
+  },
+  {
+   "id": "sh-42",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Le débat réglé en EMC vise à :",
+   "choix": [
+    "argumenter, écouter l'autre et respecter des règles d'échange",
+    "trouver un vainqueur",
+    "noter l'oral",
+    "imposer l'avis de l'enseignant"
+   ],
+   "bonne": 0,
+   "explication": "Développer le jugement et l'esprit critique."
+  },
+  {
+   "id": "sh-43",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Au cycle 2, le domaine « Questionner le monde » inclut :",
+   "choix": [
+    "se repérer dans l'espace et le temps",
+    "la géopolitique",
+    "l'histoire de l'Antiquité en détail",
+    "la Constitution de 1958"
+   ],
+   "bonne": 0,
+   "explication": "L'histoire-géo commence vraiment au cycle 3."
+  },
+  {
+   "id": "sh-44",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Distinguer histoire et mémoire, c'est expliquer que :",
+   "choix": [
+    "l'histoire est une connaissance construite et vérifiée, la mémoire un souvenir vécu ou transmis",
+    "ce sont des synonymes",
+    "la mémoire est plus vraie",
+    "l'histoire est une opinion"
+   ],
+   "bonne": 0,
+   "explication": "Esprit critique sur les sources."
+  }
+ ]
+}
