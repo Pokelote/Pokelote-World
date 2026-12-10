@@ -165,7 +165,33 @@ function programmeDuJour() {
   const items = [];
   const cs = shuffle(cartes).map((c) => ({ type: "carte", c })), qs = qcm.map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
   while (cs.length || qs.length) { if (cs.length) items.push(cs.shift()); if (cs.length) items.push(cs.shift()); if (qs.length) items.push(qs.shift()); }
-  return { items, leger, dues: dues.length, nouvelles: Math.min(nbNouv, nouvelles.length), qcm: qcm.length, fragiles };
+  return { source: "jour", items, leger, dues: dues.length, nouvelles: Math.min(nbNouv, nouvelles.length), qcm: qcm.length, fragiles };
+}
+
+// ---------- Survol par matière (demande du 10/12/2026) ----------
+// Séries de 15 QCM sur une matière, en balayant tous les thèmes du programme ; questions jamais vues en
+// premier (banque-series.json d'abord). Utilisable à l'écrit (Métro) comme à l'oral (Voiture).
+const SOURCES = { jour: "📅 Programme du jour", maths: "📐 Survol maths", francais: "📖 Survol français", hg: "🌍 Survol histoire-géo-EMC", tout: "🎲 Survol toutes matières" };
+const SOURCE_MAT = { maths: ["Maths"], francais: ["Français"], hg: ["Histoire-géo-EMC"], tout: ["Maths", "Français", "Histoire-géo-EMC", "Didactique"] };
+function source() { try { const v = localStorage.getItem("crpe-source"); return SOURCES[v] ? v : "jour"; } catch (e) { return "jour"; } }
+function survol(src, n) {
+  const vus = new Set(LOG.log.map((l) => l.id));
+  const pool = BANQUE.questions.filter((q) => SOURCE_MAT[src].includes(q.matiere));
+  const parTheme = {};
+  pool.forEach((q) => (parTheme[q.theme] = parTheme[q.theme] || []).push(q));
+  const rang = (q) => (vus.has(q.id) ? 2 : q.id.startsWith("s") ? 0 : 1);
+  Object.values(parTheme).forEach((l) => { const m = shuffle(l); m.sort((a, b) => rang(a) - rang(b)); l.splice(0, l.length, ...m); });
+  const themes = shuffle(Object.keys(parTheme)), qs = [];
+  for (let i = 0; qs.length < n && themes.some((t) => parTheme[t][i]); i++) themes.forEach((t) => { if (qs.length < n && parTheme[t][i]) qs.push(parTheme[t][i]); });
+  return { source: src, items: shuffle(qs).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) })) };
+}
+function programme() { const s = source(); return s === "jour" ? programmeDuJour() : survol(s, 15); }
+function choixSource(vue) {
+  return `<div class="card" style="padding:12px 16px"><div class="stat"><span>Contenu</span><select id="src">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${k === source() ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>`;
+}
+function brancherSource(vue) {
+  const e = document.getElementById("src");
+  if (e) e.onchange = () => { try { localStorage.setItem("crpe-source", e.value); } catch (x) {} PROG = null; vue(); };
 }
 
 // ---------- Enregistrement d'une réponse ----------
@@ -223,10 +249,11 @@ function vueJour() {
 // ---------- Mode métro (écrit) ----------
 let M = null;
 function vueMetro() {
-  if (!PROG) PROG = programmeDuJour();
+  if (!PROG || PROG.source !== source()) PROG = programme();
   M = { items: PROG.items.slice(), i: 0, ok: 0, ko: 0 };
-  if (!M.items.length) { $app.innerHTML = `<div class="card"><h2>🎉 Rien à revoir pour l'instant</h2><p>Tout le programme du jour est fait. Reviens demain, ou lance une série libre.</p><div class="row"><button class="btn" id="libre">Série libre de 10</button></div></div>`; document.getElementById("libre").onclick = () => { PROG.items = libre(10); vueMetro(); }; return; }
+  if (!M.items.length) { $app.innerHTML = choixSource() + `<div class="card"><h2>🎉 Rien à revoir pour l'instant</h2><p>Tout le programme du jour est fait. Reviens demain, ou lance une série libre.</p><div class="row"><button class="btn" id="libre">Série libre de 10</button></div></div>`; document.getElementById("libre").onclick = () => { PROG.items = libre(10); vueMetro(); }; brancherSource(vueMetro); return; }
   metroItem();
+  $app.insertAdjacentHTML("afterbegin", choixSource()); brancherSource(vueMetro);
 }
 function libre(n) {
   const qs = shuffle(BANQUE.questions).slice(0, Math.ceil(n / 2)).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
@@ -334,7 +361,8 @@ function ouiNon(alts) {
 }
 function vueVoiture() {
   const conf = JSON.parse(localStorage.getItem("crpe-voiture") || '{"vitesse":1,"pause":7,"micro":true,"pedago":true}');
-  $app.innerHTML = `<div class="card"><h2>🚗 Mode voiture</h2>
+  if (!PROG || PROG.source !== source()) PROG = programme();
+  $app.innerHTML = choixSource() + `<div class="card"><h2>🚗 Mode voiture</h2>
       <p>Tout se fait à l'oral, sans toucher l'écran : la question est lue, tu réponds à voix haute, puis tu entends la réponse, le cours et comment l'expliquer à un élève.</p>
       <p class="mute">⚠️ Lance la série <b>avant de démarrer</b> et pose le téléphone sur son support : l'écran reste allumé tout seul.</p>
       <div class="stat"><span>Vitesse de lecture</span><select id="vit">${[0.85, 1, 1.15, 1.3].map((v) => `<option value="${v}" ${v == conf.vitesse ? "selected" : ""}>${v === 1 ? "normale" : v < 1 ? "lente" : v < 1.2 ? "rapide" : "très rapide"}</option>`).join("")}</select></div>
@@ -342,8 +370,9 @@ function vueVoiture() {
       <div class="stat"><span>Lire « comment l'expliquer à un élève »</span><input type="checkbox" id="ped" ${conf.pedago ? "checked" : ""}></div>
       <div class="stat"><span>Noter mes réponses à la voix ${SR ? "" : "<span class='mute'>(non disponible sur ce navigateur)</span>"}</span><input type="checkbox" id="mic" ${conf.micro && SR ? "checked" : ""} ${SR ? "" : "disabled"}></div>
       <p class="mute" style="margin:8px 0 0">Pour les QCM, dis « A », « B », « C », « D » ou « je ne sais pas ». Pour les cartes, dis « je savais » ou « à revoir ».</p>
-      <div class="row"><button class="btn big" id="start">▶️ Démarrer (${(PROG || (PROG = programmeDuJour())).items.length || 10} éléments)</button></div>
+      <div class="row"><button class="btn big" id="start">▶️ Démarrer (${PROG.items.length || 10} éléments)</button></div>
     </div>`;
+  brancherSource(vueVoiture);
   document.getElementById("start").onclick = () => {
     const c = { vitesse: +document.getElementById("vit").value, pause: +document.getElementById("pau").value, pedago: document.getElementById("ped").checked, micro: document.getElementById("mic").checked };
     localStorage.setItem("crpe-voiture", JSON.stringify(c));
@@ -467,7 +496,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
   try {
     const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=1").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=1").then((r) => r.json())]);
     // + banques des diagnostics par matière (10/12/2026) ; facultatives si absentes du cache hors ligne
-    const extra = await Promise.all(["maths", "francais", "hg"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=1").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
+    const extra = await Promise.all(["maths", "francais", "hg", "series"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=1").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
     CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions, ...extra.flat()] };
     [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
