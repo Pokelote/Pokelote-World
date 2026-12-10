@@ -1,0 +1,646 @@
+{
+ "version": 1,
+ "nom": "Diagnostic maths",
+ "questions": [
+  {
+   "id": "m2-1",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Aire d'un disque de diamètre 6 cm :",
+   "choix": [
+    "9π cm²",
+    "36π cm²",
+    "6π cm²",
+    "12π cm²"
+   ],
+   "bonne": 0,
+   "explication": "Rayon = 3 cm ; A = π × 3² = 9π cm². Attention : la formule utilise le rayon, pas le diamètre."
+  },
+  {
+   "id": "m2-2",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "250 cm³ =",
+   "choix": [
+    "0,25 L",
+    "2,5 L",
+    "25 L",
+    "0,025 L"
+   ],
+   "bonne": 0,
+   "explication": "1 L = 1 dm³ = 1 000 cm³, donc 250 cm³ = 0,25 L."
+  },
+  {
+   "id": "m2-3",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "3,4 km =",
+   "choix": [
+    "3 400 m",
+    "340 m",
+    "34 000 m",
+    "0,34 m"
+   ],
+   "bonne": 0,
+   "explication": "1 km = 1 000 m."
+  },
+  {
+   "id": "m2-4",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Aire d'un trapèze de bases 8 cm et 4 cm, de hauteur 5 cm :",
+   "choix": [
+    "30 cm²",
+    "60 cm²",
+    "160 cm²",
+    "17 cm²"
+   ],
+   "bonne": 0,
+   "explication": "(B + b) × h ÷ 2 = (8 + 4) × 5 ÷ 2 = 30 cm²."
+  },
+  {
+   "id": "m2-5",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "Volume d'un pavé droit de 5 cm × 4 cm × 3 cm :",
+   "choix": [
+    "60 cm³",
+    "12 cm³",
+    "47 cm³",
+    "120 cm³"
+   ],
+   "bonne": 0,
+   "explication": "V = L × l × h = 60 cm³."
+  },
+  {
+   "id": "m2-6",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "etape": "p-m-aires",
+   "question": "On double la longueur et la largeur d'un rectangle. Son aire est :",
+   "choix": [
+    "multipliée par 4",
+    "multipliée par 2",
+    "multipliée par 8",
+    "inchangée"
+   ],
+   "bonne": 0,
+   "explication": "Agrandissement de rapport 2 : aire × 2² = 4."
+  },
+  {
+   "id": "m2-7",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "f(x) = −2x + 5. f(3) =",
+   "choix": [
+    "−1",
+    "11",
+    "1",
+    "−6"
+   ],
+   "bonne": 0,
+   "explication": "−2 × 3 + 5 = −6 + 5 = −1."
+  },
+  {
+   "id": "m2-8",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Quelle fonction est linéaire ?",
+   "choix": [
+    "f(x) = 4x",
+    "f(x) = 4x + 1",
+    "f(x) = x²",
+    "f(x) = 4"
+   ],
+   "bonne": 0,
+   "explication": "Linéaire : f(x) = ax (pas de terme constant)."
+  },
+  {
+   "id": "m2-9",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "La droite d'équation y = 2x − 3 coupe l'axe des ordonnées en :",
+   "choix": [
+    "−3",
+    "2",
+    "3",
+    "3/2"
+   ],
+   "bonne": 0,
+   "explication": "Pour x = 0, y = −3 : c'est l'ordonnée à l'origine b."
+  },
+  {
+   "id": "m2-10",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Une fonction affine de coefficient directeur négatif est :",
+   "choix": [
+    "décroissante",
+    "croissante",
+    "constante",
+    "toujours positive"
+   ],
+   "bonne": 0,
+   "explication": "a < 0 : quand x augmente, f(x) diminue."
+  },
+  {
+   "id": "m2-11",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "etape": "p-m-equations",
+   "question": "Tarif : 5 € d'abonnement + 2 € par entrée. Prix pour x entrées :",
+   "choix": [
+    "f(x) = 2x + 5",
+    "f(x) = 5x + 2",
+    "f(x) = 7x",
+    "f(x) = 10x"
+   ],
+   "bonne": 0,
+   "explication": "Partie fixe 5 (ordonnée à l'origine) + 2 € par entrée (coefficient)."
+  },
+  {
+   "id": "m2-12",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Un parallélogramme qui a un angle droit est :",
+   "choix": [
+    "un rectangle",
+    "un losange",
+    "un trapèze",
+    "forcément un carré"
+   ],
+   "bonne": 0,
+   "explication": "Propriété caractéristique du rectangle."
+  },
+  {
+   "id": "m2-13",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Dans un triangle, un angle mesure 90° et un autre 35°. Le troisième mesure :",
+   "choix": [
+    "55°",
+    "45°",
+    "65°",
+    "90°"
+   ],
+   "bonne": 0,
+   "explication": "180 − 90 − 35 = 55°."
+  },
+  {
+   "id": "m2-14",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "La médiatrice d'un segment est l'ensemble des points :",
+   "choix": [
+    "équidistants des deux extrémités",
+    "alignés avec les extrémités",
+    "situés au milieu du segment",
+    "à 1 cm du segment"
+   ],
+   "bonne": 0,
+   "explication": "Caractérisation de la médiatrice."
+  },
+  {
+   "id": "m2-15",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "etape": "p-m-geo-plane",
+   "question": "Somme des angles d'un quadrilatère :",
+   "choix": [
+    "360°",
+    "180°",
+    "540°",
+    "90°"
+   ],
+   "bonne": 0,
+   "explication": "Deux triangles : 2 × 180°."
+  },
+  {
+   "id": "m2-16",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Combien d'axes de symétrie a un triangle équilatéral ?",
+   "choix": [
+    "3",
+    "1",
+    "0",
+    "6"
+   ],
+   "bonne": 0,
+   "explication": "Les trois médiatrices (qui sont aussi hauteurs et médianes)."
+  },
+  {
+   "id": "m2-17",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Une réduction de rapport 1/2 multiplie les volumes par :",
+   "choix": [
+    "1/8",
+    "1/2",
+    "1/4",
+    "2"
+   ],
+   "bonne": 0,
+   "explication": "Volumes × k³ = (1/2)³ = 1/8."
+  },
+  {
+   "id": "m2-18",
+   "matiere": "Maths",
+   "theme": "c-m-transfo",
+   "themeLabel": "Transformations : symétries, translation, agrandissement",
+   "etape": "p-m-symetries",
+   "question": "Une rotation conserve :",
+   "choix": [
+    "les longueurs et les angles",
+    "seulement les angles",
+    "seulement les longueurs",
+    "la direction des droites"
+   ],
+   "bonne": 0,
+   "explication": "C'est une isométrie (mais elle tourne les directions)."
+  },
+  {
+   "id": "m2-19",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Triangle rectangle d'hypoténuse 10 cm, un côté de l'angle droit mesure 8 cm. L'autre :",
+   "choix": [
+    "6 cm",
+    "2 cm",
+    "√164 cm",
+    "18 cm"
+   ],
+   "bonne": 0,
+   "explication": "10² − 8² = 36 → 6 cm."
+  },
+  {
+   "id": "m2-20",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Triangle ABC rectangle en A, AB = 3 et BC = 5. sin(C) =",
+   "choix": [
+    "3/5",
+    "4/5",
+    "3/4",
+    "5/3"
+   ],
+   "bonne": 0,
+   "explication": "sin = côté opposé / hypoténuse ; l'opposé de C est [AB]."
+  },
+  {
+   "id": "m2-21",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "(MN) // (BC) et AM/AB = 2/5. Si BC = 10, alors MN =",
+   "choix": [
+    "4",
+    "25",
+    "5",
+    "2"
+   ],
+   "bonne": 0,
+   "explication": "Thalès : MN = BC × 2/5 = 4."
+  },
+  {
+   "id": "m2-22",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "etape": "p-m-triangle",
+   "question": "Pour prouver qu'un triangle est rectangle à partir de ses trois côtés, on utilise :",
+   "choix": [
+    "la réciproque du théorème de Pythagore",
+    "le théorème de Thalès",
+    "la trigonométrie",
+    "la somme des angles"
+   ],
+   "bonne": 0,
+   "explication": "On compare le carré du plus grand côté à la somme des deux autres."
+  },
+  {
+   "id": "m2-23",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Une population passe de 200 à 170. Évolution :",
+   "choix": [
+    "−15 %",
+    "−30 %",
+    "−17 %",
+    "+15 %"
+   ],
+   "bonne": 0,
+   "explication": "(170 − 200) ÷ 200 = −0,15."
+  },
+  {
+   "id": "m2-24",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Augmenter de 5 % revient à multiplier par :",
+   "choix": [
+    "1,05",
+    "1,5",
+    "0,05",
+    "0,95"
+   ],
+   "bonne": 0,
+   "explication": "1 + 5/100."
+  },
+  {
+   "id": "m2-25",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "etape": "p-m-proportion",
+   "question": "Un article à 120 € est soldé à 90 €. La remise est de :",
+   "choix": [
+    "25 %",
+    "30 %",
+    "33 %",
+    "20 %"
+   ],
+   "bonne": 0,
+   "explication": "30 ÷ 120 = 0,25."
+  },
+  {
+   "id": "m2-26",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "Écriture scientifique de 45 000 :",
+   "choix": [
+    "4,5 × 10⁴",
+    "45 × 10³",
+    "4,5 × 10³",
+    "0,45 × 10⁵"
+   ],
+   "bonne": 0,
+   "explication": "Un seul chiffre non nul avant la virgule."
+  },
+  {
+   "id": "m2-27",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "Arrondi au dixième de 3,467 :",
+   "choix": [
+    "3,5",
+    "3,4",
+    "3,47",
+    "3"
+   ],
+   "bonne": 0,
+   "explication": "Le chiffre des centièmes (6) est ≥ 5 : on arrondit au-dessus."
+  },
+  {
+   "id": "m2-28",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "etape": "p-m-rationnels",
+   "question": "0,5 ÷ 0,25 =",
+   "choix": [
+    "2",
+    "0,125",
+    "0,2",
+    "20"
+   ],
+   "bonne": 0,
+   "explication": "Combien de fois 0,25 dans 0,5 ? 2."
+  },
+  {
+   "id": "m2-29",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "PGCD(48 ; 60) =",
+   "choix": [
+    "12",
+    "6",
+    "240",
+    "24"
+   ],
+   "bonne": 0,
+   "explication": "48 = 2⁴ × 3 ; 60 = 2² × 3 × 5 → 2² × 3 = 12."
+  },
+  {
+   "id": "m2-30",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Décomposition en facteurs premiers de 60 :",
+   "choix": [
+    "2² × 3 × 5",
+    "2 × 30",
+    "4 × 15",
+    "2 × 3 × 10"
+   ],
+   "bonne": 0,
+   "explication": "Tous les facteurs doivent être premiers."
+  },
+  {
+   "id": "m2-31",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "etape": "p-m-arith",
+   "question": "Un nombre divisible par 2 et par 3 est divisible par :",
+   "choix": [
+    "6",
+    "5",
+    "9",
+    "12"
+   ],
+   "bonne": 0,
+   "explication": "2 et 3 sont premiers entre eux : divisible par 2 × 3."
+  },
+  {
+   "id": "m2-32",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Médiane de 2 ; 5 ; 8 ; 10 :",
+   "choix": [
+    "6,5",
+    "5",
+    "8",
+    "6,25"
+   ],
+   "bonne": 0,
+   "explication": "Effectif pair : moyenne des deux valeurs centrales (5 + 8) ÷ 2."
+  },
+  {
+   "id": "m2-33",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "Moyenne de 12 sur 3 devoirs : la somme des notes vaut :",
+   "choix": [
+    "36",
+    "12",
+    "15",
+    "4"
+   ],
+   "bonne": 0,
+   "explication": "Somme = moyenne × effectif."
+  },
+  {
+   "id": "m2-34",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "etape": "p-m-stats",
+   "question": "On tire une carte dans un jeu de 32 cartes. P(cœur) =",
+   "choix": [
+    "1/4",
+    "1/32",
+    "8/52",
+    "1/8"
+   ],
+   "bonne": 0,
+   "explication": "8 cœurs sur 32."
+  },
+  {
+   "id": "m2-35",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "5 stylos coûtent 4 €. 15 stylos coûtent :",
+   "choix": [
+    "12 €",
+    "14 €",
+    "20 €",
+    "19 €"
+   ],
+   "bonne": 0,
+   "explication": "3 fois plus de stylos : 3 × 4 €."
+  },
+  {
+   "id": "m2-36",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "etape": "p-m-proportion",
+   "question": "Un cycliste parcourt 45 km en 1 h 30. Sa vitesse moyenne :",
+   "choix": [
+    "30 km/h",
+    "45 km/h",
+    "67,5 km/h",
+    "35 km/h"
+   ],
+   "bonne": 0,
+   "explication": "45 ÷ 1,5 = 30."
+  },
+  {
+   "id": "m2-37",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Développe (x + 2)(x − 3)",
+   "choix": [
+    "x² − x − 6",
+    "x² + x − 6",
+    "x² − 6",
+    "x² − 5x − 6"
+   ],
+   "bonne": 0,
+   "explication": "x² − 3x + 2x − 6."
+  },
+  {
+   "id": "m2-38",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "etape": "p-m-litteral",
+   "question": "Résous 3(x + 1) = 12",
+   "choix": [
+    "x = 3",
+    "x = 4",
+    "x = 11/3",
+    "x = 5"
+   ],
+   "bonne": 0,
+   "explication": "On divise les deux côtés par 3 : x + 1 = 4 ; puis x = 3."
+  },
+  {
+   "id": "m2-39",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève trouve 12 cm² pour l'aire d'un carré de 3 cm de côté. Il :",
+   "choix": [
+    "confond aire et périmètre",
+    "oublie l'unité",
+    "multiplie par 2 au lieu de 4",
+    "a juste"
+   ],
+   "bonne": 0,
+   "explication": "12 cm est le périmètre ; l'aire vaut 9 cm²."
+  },
+  {
+   "id": "m2-40",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "etape": "p-m-pieges",
+   "question": "Un élève range 2,5 ; 2,17 ; 2,8 ainsi : 2,5 < 2,8 < 2,17. Il :",
+   "choix": [
+    "traite la partie décimale comme un nombre entier",
+    "confond dixièmes et unités",
+    "range dans l'ordre décroissant",
+    "a juste"
+   ],
+   "bonne": 0,
+   "explication": "Il compare 5, 8 et 17 comme des entiers ; 2,17 est le plus petit."
+  }
+ ]
+}

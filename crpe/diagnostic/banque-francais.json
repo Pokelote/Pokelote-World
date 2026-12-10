@@ -1,0 +1,566 @@
+{
+ "version": 1,
+ "nom": "Diagnostic francais",
+ "questions": [
+  {
+   "id": "f2-1",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Ce gâteau paraît délicieux. » « délicieux » est :",
+   "choix": [
+    "attribut du sujet",
+    "épithète",
+    "COD",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Relié au sujet par le verbe attributif « paraître »."
+  },
+  {
+   "id": "f2-2",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Une maison en pierre » : « en pierre » est :",
+   "choix": [
+    "un complément du nom",
+    "un COI",
+    "un complément de phrase",
+    "un attribut"
+   ],
+   "bonne": 0,
+   "explication": "Il complète le nom « maison »."
+  },
+  {
+   "id": "f2-3",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Je trouve ce film ennuyeux. » « ennuyeux » est :",
+   "choix": [
+    "attribut du COD",
+    "épithète",
+    "attribut du sujet",
+    "COD"
+   ],
+   "bonne": 0,
+   "explication": "Il qualifie le COD « ce film » à travers le verbe « trouver »."
+  },
+  {
+   "id": "f2-4",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Hier soir, nous avons dîné chez Marc. » « Hier soir » est :",
+   "choix": [
+    "un complément de phrase",
+    "un COD",
+    "le sujet",
+    "un complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Supprimable et déplaçable."
+  },
+  {
+   "id": "f2-5",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "etape": "p-f-fonctions",
+   "question": "« Le chien de la voisine aboie. » Le sujet est :",
+   "choix": [
+    "le chien de la voisine",
+    "la voisine",
+    "le chien",
+    "aboie"
+   ],
+   "bonne": 0,
+   "explication": "C'est le groupe entier « le chien de la voisine » qui aboie."
+  },
+  {
+   "id": "f2-6",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un narrateur qui connaît les pensées de tous les personnages adopte une focalisation :",
+   "choix": [
+    "zéro (omnisciente)",
+    "interne",
+    "externe",
+    "nulle"
+   ],
+   "bonne": 0,
+   "explication": "Il sait tout, plus que les personnages."
+  },
+  {
+   "id": "f2-7",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "« Il pleuvait. Pourquoi était-il venu ? Il le regrettait déjà. » La question relève du :",
+   "choix": [
+    "discours indirect libre",
+    "discours direct",
+    "discours indirect",
+    "dialogue théâtral"
+   ],
+   "bonne": 0,
+   "explication": "Pensée du personnage sans guillemets ni verbe introducteur, temps du récit."
+  },
+  {
+   "id": "f2-8",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Un incipit est :",
+   "choix": [
+    "le début d'un texte",
+    "la fin d'un roman",
+    "un résumé",
+    "le titre"
+   ],
+   "bonne": 0,
+   "explication": "La première phrase ou le premier paragraphe."
+  },
+  {
+   "id": "f2-9",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Une analepse est :",
+   "choix": [
+    "un retour en arrière dans le récit",
+    "une anticipation",
+    "une pause descriptive",
+    "une ellipse"
+   ],
+   "bonne": 0,
+   "explication": "Flash-back ; l'anticipation est une prolepse."
+  },
+  {
+   "id": "f2-10",
+   "matiere": "Français",
+   "theme": "c-f-texte",
+   "themeLabel": "Analyse de texte : narration, énonciation",
+   "etape": "p-f-textes",
+   "question": "Au théâtre, une didascalie est :",
+   "choix": [
+    "une indication de mise en scène",
+    "une réplique",
+    "une tirade",
+    "un aparté"
+   ],
+   "bonne": 0,
+   "explication": "Souvent en italique, elle n'est pas prononcée."
+  },
+  {
+   "id": "f2-11",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Je me demande s'il viendra. » La subordonnée est :",
+   "choix": [
+    "interrogative indirecte",
+    "relative",
+    "circonstancielle de condition",
+    "complétive en « que »"
+   ],
+   "bonne": 0,
+   "explication": "« si » introduit ici une question rapportée."
+  },
+  {
+   "id": "f2-12",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Bien qu'il soit fatigué, il travaille. » La subordonnée exprime :",
+   "choix": [
+    "la concession (opposition)",
+    "la cause",
+    "le but",
+    "la conséquence"
+   ],
+   "bonne": 0,
+   "explication": "« bien que » + subjonctif."
+  },
+  {
+   "id": "f2-13",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« C'est lui qui a gagné. » Cette phrase est à la forme :",
+   "choix": [
+    "emphatique",
+    "passive",
+    "négative",
+    "impersonnelle"
+   ],
+   "bonne": 0,
+   "explication": "Mise en relief avec « c'est… qui »."
+  },
+  {
+   "id": "f2-14",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "etape": "p-f-phrase",
+   "question": "« Il fait beau. » Le verbe est employé de façon :",
+   "choix": [
+    "impersonnelle",
+    "pronominale",
+    "passive",
+    "transitive"
+   ],
+   "bonne": 0,
+   "explication": "« il » ne représente personne."
+  },
+  {
+   "id": "f2-15",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Leurs amis sont partis. » « Leurs » est :",
+   "choix": [
+    "un déterminant possessif",
+    "un pronom personnel",
+    "un pronom possessif",
+    "un adjectif"
+   ],
+   "bonne": 0,
+   "explication": "Devant un nom, il s'accorde : déterminant."
+  },
+  {
+   "id": "f2-16",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« Celui-ci est le mien. » « le mien » est :",
+   "choix": [
+    "un pronom possessif",
+    "un déterminant possessif",
+    "un nom",
+    "un adjectif"
+   ],
+   "bonne": 0,
+   "explication": "Il remplace « mon livre »."
+  },
+  {
+   "id": "f2-17",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« mais » est :",
+   "choix": [
+    "une conjonction de coordination",
+    "une préposition",
+    "un adverbe",
+    "une conjonction de subordination"
+   ],
+   "bonne": 0,
+   "explication": "Mais, ou, et, donc, or, ni, car."
+  },
+  {
+   "id": "f2-18",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "etape": "p-f-classes",
+   "question": "« lorsque » est :",
+   "choix": [
+    "une conjonction de subordination",
+    "une conjonction de coordination",
+    "un adverbe",
+    "une préposition"
+   ],
+   "bonne": 0,
+   "explication": "Il introduit une subordonnée circonstancielle de temps."
+  },
+  {
+   "id": "f2-19",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Dans « défaire », le préfixe « dé- » exprime :",
+   "choix": [
+    "l'inverse, la séparation",
+    "la répétition",
+    "l'intensité",
+    "le lieu"
+   ],
+   "bonne": 0,
+   "explication": "Faire → défaire ; la répétition, c'est « re- »."
+  },
+  {
+   "id": "f2-20",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Des homonymes sont :",
+   "choix": [
+    "des mots de même forme mais de sens différents",
+    "des mots de sens proche",
+    "des mots de sens contraire",
+    "des mots de la même famille"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : verre / vert / ver."
+  },
+  {
+   "id": "f2-21",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "« Rapide » et « lent » sont :",
+   "choix": [
+    "des antonymes",
+    "des synonymes",
+    "des homonymes",
+    "des paronymes"
+   ],
+   "bonne": 0,
+   "explication": "Sens contraires."
+  },
+  {
+   "id": "f2-22",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "etape": "p-f-lexique",
+   "question": "Lesquels appartiennent à la famille de mots de « terre » ?",
+   "choix": [
+    "terrain, enterrer, atterrir",
+    "sol, planète, monde",
+    "taire, tard, tir",
+    "mer, ciel, air"
+   ],
+   "bonne": 0,
+   "explication": "Même radical « terr- » ; « sol, planète » relèvent du champ lexical."
+  },
+  {
+   "id": "f2-23",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Les fleurs que j'ai ___ » (cueillir)",
+   "choix": [
+    "cueillies",
+    "cueilli",
+    "cueillis",
+    "cueillie"
+   ],
+   "bonne": 0,
+   "explication": "Avec avoir, COD « que » (= les fleurs) placé avant : accord."
+  },
+  {
+   "id": "f2-24",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Elles sont ___ hier. » (partir)",
+   "choix": [
+    "parties",
+    "parti",
+    "partis",
+    "partie"
+   ],
+   "bonne": 0,
+   "explication": "Avec être, accord avec le sujet."
+  },
+  {
+   "id": "f2-25",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "etape": "p-f-accords",
+   "question": "« Des chemises bleu ___ » (clair)",
+   "choix": [
+    "clair",
+    "claires",
+    "clairs",
+    "claire"
+   ],
+   "bonne": 0,
+   "explication": "Adjectif de couleur composé : invariable."
+  },
+  {
+   "id": "f2-26",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Passé simple de « faire », 1re personne du pluriel :",
+   "choix": [
+    "nous fîmes",
+    "nous faisâmes",
+    "nous firent",
+    "nous faisions"
+   ],
+   "bonne": 0,
+   "explication": "Je fis, nous fîmes, ils firent."
+  },
+  {
+   "id": "f2-27",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "Impératif présent de « aller », 2e personne du singulier :",
+   "choix": [
+    "va",
+    "vas",
+    "alle",
+    "vais"
+   ],
+   "bonne": 0,
+   "explication": "Va ! (mais « vas-y »)."
+  },
+  {
+   "id": "f2-28",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "etape": "p-f-conjugaison",
+   "question": "« que tu sois » est au :",
+   "choix": [
+    "subjonctif présent",
+    "indicatif présent",
+    "conditionnel présent",
+    "impératif"
+   ],
+   "bonne": 0,
+   "explication": "Que je sois, que tu sois."
+  },
+  {
+   "id": "f2-29",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« Je voudrais un café, s'il vous plaît. » Valeur du conditionnel :",
+   "choix": [
+    "politesse (atténuation)",
+    "hypothèse",
+    "futur dans le passé",
+    "information non vérifiée"
+   ],
+   "bonne": 0,
+   "explication": "Il adoucit la demande."
+  },
+  {
+   "id": "f2-30",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "etape": "p-f-temps",
+   "question": "« Napoléon meurt en 1821. » Valeur du présent :",
+   "choix": [
+    "présent de narration (historique)",
+    "présent d'énonciation",
+    "vérité générale",
+    "futur proche"
+   ],
+   "bonne": 0,
+   "explication": "Fait passé raconté au présent pour le rendre vivant."
+  },
+  {
+   "id": "f2-31",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "« ___ livres-là sont à moi. »",
+   "choix": [
+    "Ces",
+    "Ses",
+    "C'est",
+    "S'est"
+   ],
+   "bonne": 0,
+   "explication": "Démonstratif (on les montre) : ces."
+  },
+  {
+   "id": "f2-32",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "etape": "p-f-orthographe",
+   "question": "Pluriel de « carnaval » :",
+   "choix": [
+    "carnavals",
+    "carnavaux",
+    "carnavales",
+    "carnaval"
+   ],
+   "bonne": 0,
+   "explication": "Exceptions en -als : bal, carnaval, chacal, festival, récital, régal."
+  },
+  {
+   "id": "f2-33",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "etape": "p-f-lexique",
+   "question": "« Je ne te hais point » (Corneille) est :",
+   "choix": [
+    "une litote",
+    "un euphémisme",
+    "une hyperbole",
+    "une anaphore"
+   ],
+   "bonne": 0,
+   "explication": "Dire moins pour faire entendre plus (je t'aime)."
+  },
+  {
+   "id": "f2-34",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "En maternelle, la dictée à l'adulte permet à l'élève :",
+   "choix": [
+    "de produire un texte oralement que l'adulte écrit, pour découvrir l'écrit",
+    "d'apprendre l'orthographe des mots",
+    "de recopier un modèle",
+    "de lire seul un album"
+   ],
+   "bonne": 0,
+   "explication": "Il compose, l'adulte transcrit : rapport oral / écrit."
+  },
+  {
+   "id": "f2-35",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "etape": "p-f-textes",
+   "question": "Un élève de CP lit « bal » au lieu de « lab ». Sa difficulté porte sur :",
+   "choix": [
+    "le déchiffrage (ordre des graphèmes)",
+    "la compréhension",
+    "le vocabulaire",
+    "la conjugaison"
+   ],
+   "bonne": 0,
+   "explication": "Il inverse l'ordre des lettres : travail de décodage gauche-droite."
+  }
+ ]
+}

@@ -1,0 +1,486 @@
+{
+ "version": 1,
+ "nom": "Diagnostic hg",
+ "questions": [
+  {
+   "id": "h2-1",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "En géographie, une étude de cas consiste à :",
+   "choix": [
+    "partir d'un exemple précis et localisé pour comprendre une notion, puis généraliser",
+    "apprendre une liste de capitales",
+    "étudier uniquement des cartes du monde",
+    "faire un exposé libre"
+   ],
+   "bonne": 0,
+   "explication": "Puis on change d'échelle (France, monde)."
+  },
+  {
+   "id": "h2-2",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "La trace écrite d'une séance d'histoire doit :",
+   "choix": [
+    "répondre à la question de départ en quelques phrases",
+    "recopier tout le manuel",
+    "lister les documents",
+    "être dictée sans lien avec l'activité"
+   ],
+   "bonne": 0,
+   "explication": "Elle synthétise ce qui a été construit."
+  },
+  {
+   "id": "h2-3",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Le croquis en géographie est :",
+   "choix": [
+    "une représentation simplifiée et organisée d'un espace, avec une légende",
+    "un dessin artistique libre",
+    "une photographie",
+    "une carte topographique officielle"
+   ],
+   "bonne": 0,
+   "explication": "Titre, légende organisée, orientation."
+  },
+  {
+   "id": "h2-4",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "etape": "p-a-hg-intro",
+   "question": "Au cycle 3, l'histoire s'organise :",
+   "choix": [
+    "en thèmes chronologiques (CM1 : avant la France → Empire ; CM2 : République → Union européenne)",
+    "par ordre alphabétique des personnages",
+    "uniquement sur l'histoire locale",
+    "sans repères chronologiques"
+   ],
+   "bonne": 0,
+   "explication": "Programmes du cycle 3."
+  },
+  {
+   "id": "h2-5",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La Première Guerre mondiale se termine par l'armistice du :",
+   "choix": [
+    "11 novembre 1918",
+    "8 mai 1945",
+    "14 juillet 1919",
+    "28 juin 1914"
+   ],
+   "bonne": 0,
+   "explication": "Le 28 juin 1914 est l'attentat de Sarajevo."
+  },
+  {
+   "id": "h2-6",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La loi de 1905 :",
+   "choix": [
+    "sépare les Églises et l'État",
+    "rend l'école obligatoire",
+    "abolit l'esclavage",
+    "donne le droit de vote aux femmes"
+   ],
+   "bonne": 0,
+   "explication": "Fondement de la laïcité."
+  },
+  {
+   "id": "h2-7",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le régime de Vichy (1940-1944) est dirigé par :",
+   "choix": [
+    "Philippe Pétain",
+    "Charles de Gaulle",
+    "Léon Blum",
+    "Jean Jaurès"
+   ],
+   "bonne": 0,
+   "explication": "Collaboration avec l'Allemagne nazie."
+  },
+  {
+   "id": "h2-8",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "La IIIe République est proclamée en :",
+   "choix": [
+    "1870",
+    "1848",
+    "1792",
+    "1958"
+   ],
+   "bonne": 0,
+   "explication": "4 septembre 1870, après la défaite de Sedan."
+  },
+  {
+   "id": "h2-9",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Jules Ferry est surtout connu pour :",
+   "choix": [
+    "les lois scolaires de 1881-1882",
+    "le Code civil",
+    "la loi de 1905",
+    "la Déclaration des droits de l'homme"
+   ],
+   "bonne": 0,
+   "explication": "École gratuite, laïque et obligatoire."
+  },
+  {
+   "id": "h2-10",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "etape": "p-a-hg-themes",
+   "question": "Le 8 mai 1945 marque :",
+   "choix": [
+    "la fin de la Seconde Guerre mondiale en Europe",
+    "le débarquement en Normandie",
+    "la libération de Paris",
+    "l'armistice de 1918"
+   ],
+   "bonne": 0,
+   "explication": "Débarquement : 6 juin 1944 ; libération de Paris : août 1944."
+  },
+  {
+   "id": "h2-11",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Henri IV met fin aux guerres de Religion par :",
+   "choix": [
+    "l'édit de Nantes (1598)",
+    "le traité de Versailles",
+    "l'édit de Fontainebleau",
+    "la Déclaration des droits"
+   ],
+   "bonne": 0,
+   "explication": "L'édit de Fontainebleau (1685) le révoque."
+  },
+  {
+   "id": "h2-12",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "La Renaissance est notamment marquée par :",
+   "choix": [
+    "l'imprimerie et le renouveau des arts",
+    "la révolution industrielle",
+    "la Révolution française",
+    "les croisades"
+   ],
+   "bonne": 0,
+   "explication": "XVe-XVIe siècles (Gutenberg, Léonard de Vinci)."
+  },
+  {
+   "id": "h2-13",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "La monarchie absolue signifie que le roi :",
+   "choix": [
+    "concentre tous les pouvoirs",
+    "partage le pouvoir avec un Parlement élu",
+    "est élu par le peuple",
+    "n'a qu'un rôle religieux"
+   ],
+   "bonne": 0,
+   "explication": "Modèle : Louis XIV."
+  },
+  {
+   "id": "h2-14",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "etape": "p-a-hg-themes",
+   "question": "Le château de Chambord est lié à :",
+   "choix": [
+    "François Ier",
+    "Louis XIV",
+    "Napoléon",
+    "Charlemagne"
+   ],
+   "bonne": 0,
+   "explication": "Construit à partir de 1519."
+  },
+  {
+   "id": "h2-15",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Les Gaulois écrivant peu, on les connaît surtout par :",
+   "choix": [
+    "les textes romains et l'archéologie",
+    "leurs propres livres d'histoire",
+    "des films",
+    "des récits égyptiens"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : la Guerre des Gaules de César."
+  },
+  {
+   "id": "h2-16",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Charlemagne est couronné empereur en :",
+   "choix": [
+    "800",
+    "987",
+    "496",
+    "1066"
+   ],
+   "bonne": 0,
+   "explication": "À Rome, par le pape."
+  },
+  {
+   "id": "h2-17",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "Hugues Capet devient roi en :",
+   "choix": [
+    "987",
+    "800",
+    "1515",
+    "1214"
+   ],
+   "bonne": 0,
+   "explication": "Début des Capétiens."
+  },
+  {
+   "id": "h2-18",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "etape": "p-a-hg-themes",
+   "question": "La féodalité repose sur :",
+   "choix": [
+    "des liens entre seigneurs et vassaux (un fief contre la fidélité)",
+    "l'élection du roi",
+    "l'égalité devant la loi",
+    "l'économie industrielle"
+   ],
+   "bonne": 0,
+   "explication": "Société médiévale."
+  },
+  {
+   "id": "h2-19",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Une carte à petite échelle (1/1 000 000) représente :",
+   "choix": [
+    "un vaste espace avec peu de détails",
+    "un petit espace très détaillé",
+    "uniquement des villes",
+    "un plan de quartier"
+   ],
+   "bonne": 0,
+   "explication": "Plus le dénominateur est grand, plus l'échelle est petite."
+  },
+  {
+   "id": "h2-20",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Les mobilités pendulaires sont :",
+   "choix": [
+    "les trajets quotidiens domicile-travail",
+    "les migrations internationales",
+    "les départs en vacances",
+    "les déménagements"
+   ],
+   "bonne": 0,
+   "explication": "Typiques du périurbain."
+  },
+  {
+   "id": "h2-21",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le littoral est :",
+   "choix": [
+    "l'espace de contact entre la terre et la mer",
+    "une zone de montagne",
+    "le centre d'une ville",
+    "une frontière terrestre"
+   ],
+   "bonne": 0,
+   "explication": "Thème de 6e « Habiter les littoraux »."
+  },
+  {
+   "id": "h2-22",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Les cinq océans sont :",
+   "choix": [
+    "Pacifique, Atlantique, Indien, Arctique, Austral",
+    "Pacifique, Méditerranée, Atlantique, Indien, Noire",
+    "Atlantique, Manche, Pacifique, Indien, Baltique",
+    "Pacifique, Atlantique, Caspienne, Indien, Arctique"
+   ],
+   "bonne": 0,
+   "explication": "La Méditerranée, la Baltique ou la Caspienne sont des mers."
+  },
+  {
+   "id": "h2-23",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Le plus long fleuve de France est :",
+   "choix": [
+    "la Loire",
+    "la Seine",
+    "le Rhône",
+    "la Garonne"
+   ],
+   "bonne": 0,
+   "explication": "Environ 1 000 km."
+  },
+  {
+   "id": "h2-24",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "etape": "p-a-hg-espace",
+   "question": "Un espace périurbain est :",
+   "choix": [
+    "une couronne autour d'une ville, sous son influence",
+    "le centre historique d'une ville",
+    "un espace rural isolé",
+    "une zone industrielle portuaire"
+   ],
+   "bonne": 0,
+   "explication": "Lotissements, navettes quotidiennes vers la ville."
+  },
+  {
+   "id": "h2-25",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La Déclaration des droits de l'homme et du citoyen date de :",
+   "choix": [
+    "1789",
+    "1848",
+    "1905",
+    "1958"
+   ],
+   "bonne": 0,
+   "explication": "26 août 1789."
+  },
+  {
+   "id": "h2-26",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le maire est élu par :",
+   "choix": [
+    "le conseil municipal",
+    "directement tous les habitants",
+    "le préfet",
+    "le Président de la République"
+   ],
+   "bonne": 0,
+   "explication": "Les citoyens élisent le conseil municipal, qui élit le maire."
+  },
+  {
+   "id": "h2-27",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La laïcité garantit :",
+   "choix": [
+    "la liberté de croire ou de ne pas croire et la neutralité de l'État",
+    "l'interdiction des religions",
+    "une religion officielle",
+    "l'obligation de pratiquer"
+   ],
+   "bonne": 0,
+   "explication": "Loi de 1905 ; Charte de la laïcité à l'école (2013)."
+  },
+  {
+   "id": "h2-28",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le Président de la République est élu pour :",
+   "choix": [
+    "5 ans",
+    "7 ans",
+    "4 ans",
+    "6 ans"
+   ],
+   "bonne": 0,
+   "explication": "Quinquennat depuis 2000 (septennat avant)."
+  },
+  {
+   "id": "h2-29",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "Le conseil d'élèves (ou de coopération) permet :",
+   "choix": [
+    "d'apprendre à débattre et à décider ensemble des règles de la classe",
+    "de noter les élèves",
+    "de punir collectivement",
+    "de remplacer l'enseignant"
+   ],
+   "bonne": 0,
+   "explication": "Pratique de l'EMC : engagement et règle."
+  },
+  {
+   "id": "h2-30",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "etape": "p-a-hg-emc",
+   "question": "La Convention internationale des droits de l'enfant (ONU) date de :",
+   "choix": [
+    "1989",
+    "1948",
+    "1958",
+    "2005"
+   ],
+   "bonne": 0,
+   "explication": "1948 = Déclaration universelle des droits de l'homme."
+  }
+ ]
+}

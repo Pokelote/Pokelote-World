@@ -466,7 +466,9 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
 (async () => {
   try {
     const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=1").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=1").then((r) => r.json())]);
-    CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions] };
+    // + banques des diagnostics par matière (10/12/2026) ; facultatives si absentes du cache hors ligne
+    const extra = await Promise.all(["maths", "francais", "hg"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=1").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
+    CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions, ...extra.flat()] };
     [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
     // Matières décochées dans l'onglet Boîtes à questions : l'appli prend quand même les trois.
