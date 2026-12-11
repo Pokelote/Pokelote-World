@@ -58,6 +58,7 @@ details summary{cursor:pointer;color:var(--acc2)}
   <h1>🎓 Entraînement CRPE</h1>
   <nav id="nav">
     <button data-v="jour" class="on">📅 Aujourd'hui</button>
+    <button data-v="quiz">🗂️ Quiz du jour</button>
     <button data-v="metro">🚇 Métro (écrit)</button>
     <button data-v="voiture">🚗 Voiture (oral)</button>
     <button data-v="progres">📊 Progression</button>
@@ -200,7 +201,10 @@ function brancherSource(vue) {
 
 // ---------- Enregistrement d'une réponse ----------
 function noter(item, juste, mode) {
-  if (item.type === "carte") {
+  if (item.type === "carte" && item.c.gen) {
+    const c = item.c;
+    LOG.log.push({ d: new Date().toISOString(), src: "qcm", id: c.id, matiere: c.matiere, theme: c.theme, juste, mode });
+  } else if (item.type === "carte") {
     const c = item.c;
     if (juste !== null) {
       const prev = ETAT[c.id] || { ok: 0, ko: 0 };
@@ -315,11 +319,53 @@ function metroItem() {
   document.getElementById("stop").onclick = metroFin;
 }
 function metroFin() {
+  if (M.quiz) return quizFin();
   PROG = null;
   $app.innerHTML = `<div class="card"><h2>Série terminée</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
     <p class="mute">C'est enregistré. Les cartes ratées reviennent demain, les autres dans 7 jours.</p>
     <div class="row"><button class="btn" id="enc">Continuer</button><button class="btn sec" id="prog">Voir ma progression</button></div></div>`;
   document.getElementById("enc").onclick = () => aller("metro");
+  document.getElementById("prog").onclick = () => aller("progres");
+}
+
+// ---------- Quiz du jour (demande du 11/12/2026) ----------
+// Un quiz par matière et par jour, au format des boîtes à questions (question → réponse + exemple →
+// « je savais / à revoir ») : 6 cartes des boîtes (à revoir d'abord, puis jamais vues) + 4 cartes
+// fabriquées au hasard par generateurs.js. Le quiz du jour est figé (gardé sur l'appareil).
+const QUIZ_MATS = [["maths", "📐", "Maths"], ["francais", "📖", "Français"], ["hgemc", "🌍", "Histoire-géo-EMC"]];
+function quizCle(m) { return `crpe-quiz-${AUJ}-${m}`; }
+function quizLire(m) { try { return JSON.parse(localStorage.getItem(quizCle(m)) || "null"); } catch (e) { return null; } }
+function quizEcrire(m, q) { try { localStorage.setItem(quizCle(m), JSON.stringify(q)); } catch (e) {} }
+function quizCreer(m, nom) {
+  const cartes = CARTES.filter((c) => c.matiere === m);
+  const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
+  const autres = cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ).sort((a, b) => (ETAT[a.id].last || "").localeCompare(ETAT[b.id].last || ""));
+  const choix = [...dues, ...neuves, ...autres].slice(0, 6);
+  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer([nom], 4).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true })) : [];
+  const q = { cartes: shuffle([...choix, ...gen]), fait: false, ok: 0, ko: 0 };
+  quizEcrire(m, q);
+  return q;
+}
+function vueQuiz() {
+  $app.innerHTML = `<div class="card"><h2>🗂️ Quiz du jour</h2><p class="mute" style="margin:0">Un quiz par matière, au format de tes boîtes à questions : tu réponds dans ta tête (ou sur une feuille), tu regardes la réponse et l'exemple, puis « je savais » ou « à revoir ». 10 cartes chacun, dont 4 renouvelées au hasard.</p></div>
+    ${QUIZ_MATS.map(([m, ico, nom]) => { const q = quizLire(m); return `<div class="card"><h2>${ico} ${nom}</h2>
+      <p class="mute" style="margin:0 0 8px">${q && q.fait ? `✅ Fait aujourd'hui : ${q.ok} je savais · ${q.ko} à revoir` : q ? `En cours` : `10 cartes · 5 à 10 min`}</p>
+      <div class="row"><button class="btn ${q && q.fait ? "sec" : ""}" data-quiz="${m}">${q && q.fait ? "Refaire" : "Commencer"}</button></div></div>`; }).join("")}`;
+  $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
+    const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
+    const q = quizLire(m) || quizCreer(m, nom);
+    M = { items: q.cartes.map((c) => ({ type: "carte", c })), i: 0, ok: 0, ko: 0, quiz: m };
+    metroItem();
+  }));
+}
+function quizFin() {
+  const q = quizLire(M.quiz) || { cartes: [] };
+  q.fait = true; q.ok = M.ok; q.ko = M.ko; quizEcrire(M.quiz, q);
+  const nom = QUIZ_MATS.find((x) => x[0] === M.quiz)[2];
+  $app.innerHTML = `<div class="card"><h2>🗂️ Quiz ${nom} terminé</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
+    <p class="mute">C'est enregistré : les cartes « à revoir » reviennent demain dans les boîtes.</p>
+    <div class="row"><button class="btn" id="qz">Autre matière</button><button class="btn sec" id="prog">Ma progression</button></div></div>`;
+  document.getElementById("qz").onclick = () => aller("quiz");
   document.getElementById("prog").onclick = () => aller("progres");
 }
 
@@ -497,7 +543,7 @@ function vueProgres() {
 function aller(v) {
   if (V && v !== "voiture") stopVoiture();
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-  ({ jour: vueJour, metro: vueMetro, voiture: vueVoiture, progres: vueProgres })[v]();
+  ({ jour: vueJour, quiz: vueQuiz, metro: vueMetro, voiture: vueVoiture, progres: vueProgres })[v]();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => aller(b.dataset.v)));

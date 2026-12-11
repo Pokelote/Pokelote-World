@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples à travailler</title>
+<!-- Exemples pour s'approprier les fiches de révision en les recopiant (demande de Clément du 11/12/2026) :
+     on choisit le thème de la partie qu'on vient de recopier, la page fabrique des exemples nouveaux à
+     chaque fois (crpe/diagnostic/generateurs.js), à faire sur la feuille ; la correction est cachée. -->
+<style>
+:root{--bg:#0b1220;--card:#121c2e;--ink:#e8eefc;--mute:#9fb0cf;--line:#24324d;--acc:#5b8cff;--ok:#3ecf8e}
+:root[data-theme="light"]{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5b6b88;--line:#dbe2ee;--acc:#2f5fe0;--ok:#138a55}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5b6b88;--line:#dbe2ee;--acc:#2f5fe0;--ok:#138a55}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.mats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.themes{display:flex;gap:6px;flex-wrap:wrap}
+.themes .chip{font-size:14px;padding:6px 12px}
+.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex:first-of-type{border-top:0}
+.num{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:26px;margin-right:8px}
+.q{font-weight:600}
+ol.ch{margin:6px 0 0;padding-left:22px;color:var(--mute)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.cor{margin-top:6px;padding:10px 12px;border-left:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:6px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%;margin-top:6px}
+a{color:var(--acc)}
+.mute{color:var(--mute)}
+@media print{.mats,.themes,.btn,summary{display:none}details{display:block}details>*{display:block}body{background:#fff;color:#000}.card{border:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>✍️ Exemples à travailler</h1>
+  <p class="sub">Tu recopies une partie de ta fiche, puis tu choisis son thème ici et tu fais les exemples sur ta feuille. Ils changent à chaque fois.</p>
+  <div class="card">
+    <div class="mats" id="mats"></div>
+    <div class="themes" id="themes"></div>
+  </div>
+  <div id="liste"></div>
+</main>
+<script src="../diagnostic/generateurs.js?v=1"></script>
+<script>
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const melange = (l) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const G = window.GEN_CRPE;
+const MATS = { maths: ["📐 Maths", G.maths], francais: ["📖 Français", G.francais], hg: ["🌍 Histoire-géo-EMC", G.hg] };
+const BASE = "https://pokelote.github.io/Pokelote-World/crpe/";
+// Fiche à recopier correspondant à chaque thème.
+const FICHE = {
+  "c-m-numeration": "ran-maths/ran-03-quatre-operations.pdf", "c-m-operations": "ran-maths/ran-03-quatre-operations.pdf", "c-m-arith": "ran-maths/ran-04-arithmetique.pdf",
+  "c-m-fractions": "ran-maths/ran-05-rationnels.pdf", "c-m-decimaux": "ran-maths/ran-05-rationnels.pdf", "c-m-proportion": "ran-maths/ran-07-proportionnalite.pdf",
+  "c-m-pourcentages": "ran-maths/ran-11-pourcentages.pdf", "c-m-litteral": "ran-maths/ran-08-calcul-litteral.pdf", "c-m-fonctions": "ran-maths/ran-10-equations-fonctions.pdf",
+  "c-m-geo-plane": "ran-maths/ran-01-geometrie-plane.pdf", "c-m-transfo": "ran-maths/ran-02-symetries-polygones.pdf", "c-m-triangle": "ran-maths/ran-01-geometrie-plane.pdf",
+  "c-m-grandeurs": "ran-maths/ran-06-aires-perimetres.pdf", "c-m-stats-probas": "ran-maths/fiche-revision-toutes-les-ran.pdf", "c-m-algo": "ran-maths/ran-12-tableur-algorithmique.pdf",
+  "c-m-didac": "ran-maths/fiche-revision-toutes-les-ran.pdf",
+  "c-f-classes": "francais/fiche-01-classes-de-mots.pdf", "c-f-fonctions": "francais/fiche-02-fonctions.pdf", "c-f-phrase": "francais/fiche-03-phrase.pdf",
+  "c-f-conjugaison": "francais/fiche-04-conjugaison.pdf", "c-f-valeurs": "francais/fiche-05-valeurs-des-temps.pdf", "c-f-accords": "francais/fiche-06-accords.pdf",
+  "c-f-lexique": "francais/fiche-07-lexique.pdf", "c-f-figures": "francais/fiche-07-lexique.pdf", "c-f-orthographe": "francais/fiche-08-orthographe.pdf", "c-f-didac": "francais/fiche-revision-francais.pdf",
+  "c-d-general": "francais/fiche-revision-francais.pdf",
+  "c-h-antiquite": "histoire-geo/fiche-02-se-reperer-dans-le-temps.pdf", "c-h-moderne": "histoire-geo/fiche-02-se-reperer-dans-le-temps.pdf", "c-h-contemp": "histoire-geo/fiche-02-se-reperer-dans-le-temps.pdf",
+  "c-h-geo": "histoire-geo/fiche-03-se-reperer-dans-l-espace.pdf", "c-h-emc": "histoire-geo/fiche-04-emc.pdf", "c-h-didac": "histoire-geo/fiche-01-epreuve-et-demarche.pdf",
+};
+let LABELS = {}, PAR_THEME = {}, mat = "maths", theme = null;
+
+// On repère quel générateur produit quel thème en les essayant chacun quelques fois.
+function indexer() {
+  Object.entries(MATS).forEach(([m, [, gens]]) => {
+    PAR_THEME[m] = {};
+    gens.forEach((g) => { for (let i = 0; i < 6; i++) { try { const q = g(); (PAR_THEME[m][q.theme] = PAR_THEME[m][q.theme] || new Set()).add(g); } catch (e) {} } });
+  });
+}
+function exemples(m, t, n) {
+  const gens = [...PAR_THEME[m][t]], out = [], vus = new Set();
+  for (let k = 0; out.length < n && k < n * 30; k++) {
+    const q = gens[k % gens.length]();
+    if (q.theme !== t || vus.has(q.question)) continue;
+    vus.add(q.question); out.push(q);
+  }
+  return out;
+}
+const sansChoix = (q) => /^(.*=\s*$|.*=\s*…|.*:$)/.test(q.question) && !/^(Lequel|Laquelle|Quelle fraction|Le plus petit|Lesquels|Quel événement|Qui était)/.test(q.question);
+function rendreMats() {
+  document.getElementById("mats").innerHTML = Object.entries(MATS).map(([m, [nom]]) => `<button class="chip ${m === mat ? "on" : ""}" data-m="${m}">${nom}</button>`).join("");
+  document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { mat = b.dataset.m; theme = null; rendreMats(); rendreThemes(); document.getElementById("liste").innerHTML = ""; }));
+}
+function rendreThemes() {
+  const ts = Object.keys(PAR_THEME[mat]).sort((a, b) => (LABELS[a] || a).localeCompare(LABELS[b] || b));
+  document.getElementById("themes").innerHTML = ts.map((t) => `<button class="chip ${t === theme ? "on" : ""}" data-t="${t}">${esc(LABELS[t] || t)}</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { theme = b.dataset.t; rendreThemes(); rendreListe(); }));
+}
+function rendreListe() {
+  const l = exemples(mat, theme, 6);
+  document.getElementById("liste").innerHTML = `<div class="card"><h2>${esc(LABELS[theme] || theme)}</h2>
+    ${FICHE[theme] ? `<p class="mute" style="margin:0 0 6px">Fiche : <a href="${BASE + FICHE[theme]}" target="_blank">${FICHE[theme].split("/")[1]}</a></p>` : ""}
+    ${l.map((q, i) => `<div class="ex"><div class="q"><span class="num">${i + 1}</span>${esc(q.question)}</div>
+      ${sansChoix(q) ? "" : `<ol class="ch" type="A">${melange(q.choix).map((c) => `<li>${esc(c)}</li>`).join("")}</ol>`}
+      <details><summary>Voir la correction</summary><div class="cor"><b>${esc(q.choix[0])}</b><br>${esc(q.explication)}</div></details></div>`).join("")}
+    <button class="btn" id="enc">🔄 6 nouveaux exemples</button></div>`;
+  document.getElementById("enc").onclick = rendreListe;
+}
+(async () => {
+  try { const b = await fetch("../diagnostic/banque-complet.json?v=1").then((r) => r.json()); Object.entries(b.themes).forEach(([k, v]) => (LABELS[k] = v.label)); } catch (e) {}
+  indexer(); rendreMats(); rendreThemes();
+})();
+</script>
+</body>
+</html>
