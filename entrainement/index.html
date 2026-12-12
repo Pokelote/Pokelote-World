@@ -375,12 +375,44 @@ function quizFin() {
 // D, je ne sais pas » ou « je savais / à revoir ». Sans elle, les cartes écoutées ne changent pas de date.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let V = null, wake = null;
-const voixFr = () => speechSynthesis.getVoices().find((v) => /^fr/i.test(v.lang));
-function dire(texte, vitesse) {
+// Voix (demande du 12/12/2026 : « une voix plus humaine ») : on classe les voix françaises de l'appareil,
+// les voix « neuronales » d'abord (Edge : « Microsoft Denise/Henri Online (Natural) » ; Android/Chrome :
+// « Google français » ; Apple : voix « Premium » / « Améliorée »). Clément peut aussi en choisir une.
+function noteVoix(v) {
+  const n = v.name;
+  let s = 0;
+  if (/natural|neural|naturel|premium|enhanced|amélioré|wavenet|studio/i.test(n)) s += 50;
+  if (/online|en ligne/i.test(n)) s += 20;
+  if (/google/i.test(n)) s += 25;
+  if (/denise|henri|eloise|vivienne|remy|rémy|audrey|thomas|amélie|amelie|marie/i.test(n)) s += 10;
+  if (/fr-FR|fr_FR/i.test(v.lang)) s += 5;
+  if (v.localService === false) s += 5;
+  if (/compact|espeak|e-speak/i.test(n)) s -= 40;
+  return s;
+}
+const voixFrancaises = () => speechSynthesis.getVoices().filter((v) => /^fr/i.test(v.lang)).sort((a, b) => noteVoix(b) - noteVoix(a));
+function voixFr() {
+  const l = voixFrancaises();
+  let choix = null; try { choix = localStorage.getItem("crpe-voix"); } catch (e) {}
+  return l.find((v) => v.voiceURI === choix) || l[0];
+}
+// Lecture plus naturelle : phrase par phrase, avec une courte respiration entre les phrases.
+function phrases(t) { return t.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ü«0-9])/).map((x) => x.trim()).filter(Boolean); }
+async function dire(texte, vitesse) {
+  for (const ph of phrases(nettoyerOral(texte))) {
+    if (!V || !V.actif || V.saut) return;
+    await direUne(ph, vitesse);
+    if (V && V.actif) await new Promise((r) => setTimeout(r, 220));
+  }
+}
+function nettoyerOral(t) {
+  return t.replace(/→/g, ", donc ").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/²/g, " au carré ").replace(/³/g, " au cube ").replace(/≈/g, " environ ").replace(/π/g, " pi ").replace(/√/g, " racine de ").replace(/\^-/g, " puissance moins ").replace(/\^/g, " puissance ").replace(/≠/g, " différent de ").replace(/…/g, " blanc ").replace(/\bav\. J\.-C\./g, "avant Jésus-Christ").replace(/\bEx\. :/g, "Par exemple :").replace(/km\/h/g, " kilomètres heure").replace(/(\d)\s*\/\s*(\d)/g, "$1 sur $2");
+}
+function direUne(texte, vitesse, forcer) {
   return new Promise((res) => {
-    if (!V || !V.actif) return res();
-    const u = new SpeechSynthesisUtterance(texte.replace(/→/g, ", donc ").replace(/×/g, " fois ").replace(/÷/g, " divisé par ").replace(/²/g, " au carré ").replace(/³/g, " au cube ").replace(/≈/g, " environ ").replace(/π/g, " pi ").replace(/√/g, " racine de ").replace(/\^-/g, " puissance moins ").replace(/\^/g, " puissance ").replace(/≠/g, " différent de ").replace(/…/g, " blanc "));
-    u.lang = "fr-FR"; const v = voixFr(); if (v) u.voice = v; u.rate = vitesse || V.vitesse;
+    if (!forcer && (!V || !V.actif)) return res();
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = "fr-FR"; const v = voixFr(); if (v) { u.voice = v; u.lang = v.lang; } u.rate = vitesse || (V ? V.vitesse : 1); u.pitch = 1;
     // Filet de sécurité : certaines voix ne signalent pas la fin de lecture.
     const secours = setTimeout(res, 2500 + (u.text.length * 85) / u.rate);
     u.onend = () => { clearTimeout(secours); res(); }; u.onerror = u.onend;
@@ -425,11 +457,23 @@ function vueVoiture() {
       <div class="stat"><span>Vitesse de lecture</span><select id="vit">${[0.85, 1, 1.15, 1.3].map((v) => `<option value="${v}" ${v == conf.vitesse ? "selected" : ""}>${v === 1 ? "normale" : v < 1 ? "lente" : v < 1.2 ? "rapide" : "très rapide"}</option>`).join("")}</select></div>
       <div class="stat"><span>Temps pour répondre</span><select id="pau">${[5, 7, 10, 15].map((v) => `<option value="${v}" ${v == conf.pause ? "selected" : ""}>${v} s</option>`).join("")}</select></div>
       <div class="stat"><span>Lire « comment l'expliquer à un élève »</span><input type="checkbox" id="ped" ${conf.pedago ? "checked" : ""}></div>
+      <div class="stat"><span>Voix</span><select id="voix" style="max-width:60%"></select></div>
+      <div class="row" style="margin:4px 0 8px"><button class="btn sec" id="tester">🔊 Écouter cette voix</button></div>
+      <p class="mute" style="margin:0 0 8px;font-size:13px">Les voix les plus naturelles sont en haut de la liste : « Google français » sur Android, « Microsoft Denise / Henri Online (Natural) » dans Edge sur PC, voix « Premium / Améliorée » sur iPhone. Sur Android, tu peux en ajouter d'autres : Paramètres › Synthèse vocale › Google › Installer des données vocales › Français (choisis une voix « haute qualité »).</p>
       <div class="stat"><span>Noter mes réponses à la voix ${SR ? "" : "<span class='mute'>(non disponible sur ce navigateur)</span>"}</span><input type="checkbox" id="mic" ${conf.micro && SR ? "checked" : ""} ${SR ? "" : "disabled"}></div>
       <p class="mute" style="margin:8px 0 0">Pour les QCM, dis « A », « B », « C », « D » ou « je ne sais pas ». Pour les cartes, dis « je savais » ou « à revoir ».</p>
       <div class="row"><button class="btn big" id="start">▶️ Démarrer (${PROG.items.length || 10} éléments)</button></div>
     </div>`;
   brancherSource(vueVoiture);
+  const remplirVoix = () => {
+    const sel = document.getElementById("voix"); if (!sel) return;
+    const l = voixFrancaises(), cur = voixFr();
+    sel.innerHTML = l.length ? l.map((v) => `<option value="${esc(v.voiceURI)}" ${cur && v.voiceURI === cur.voiceURI ? "selected" : ""}>${esc(v.name)}${noteVoix(v) >= 45 ? " ⭐" : ""}</option>`).join("") : `<option>Voix par défaut</option>`;
+  };
+  remplirVoix();
+  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = remplirVoix;
+  document.getElementById("voix").onchange = (e) => { try { localStorage.setItem("crpe-voix", e.target.value); } catch (x) {} };
+  document.getElementById("tester").onclick = () => { speechSynthesis.cancel(); direUne("Bonjour Clément ! Quel est le plus long fleuve de France ? A : la Seine. B : la Loire. Bonne réponse : la Loire, environ mille kilomètres.", +document.getElementById("vit").value, true); };
   document.getElementById("start").onclick = () => {
     const c = { vitesse: +document.getElementById("vit").value, pause: +document.getElementById("pau").value, pedago: document.getElementById("ped").checked, micro: document.getElementById("mic").checked };
     localStorage.setItem("crpe-voiture", JSON.stringify(c));
