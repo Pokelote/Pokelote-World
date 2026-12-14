@@ -63,6 +63,11 @@ def fiches_dossier(dossier, revision, court, nom_complet):
 
 
 FICHES_GROUPES = [
+    ("✍️ Fiches à recopier à la main (toutes les notions : à retenir, exemple, piège, pour un élève)", [
+        ("fiches-a-recopier/maths.pdf", "Fiches à recopier — maths (12 RAN)", "vocabulaire + une carte par notion + pièges + auto-test"),
+        ("fiches-a-recopier/francais.pdf", "Fiches à recopier — français (8 fiches)", "une carte par notion + pièges + auto-test"),
+        ("fiches-a-recopier/hg-emc.pdf", "Fiches à recopier — histoire-géo-EMC (5 fiches)", "une carte par notion + pièges + auto-test"),
+    ]),
     ("Mathématiques — les 12 RAN", FICHES_MATHS),
     ("Français", fiches_dossier("francais", "fiche-revision-francais.pdf", "de français", "Français")),
     ("Histoire-géographie-EMC", fiches_dossier("histoire-geo", "fiche-revision-histoire-geo-emc.pdf", "d'histoire-géo-EMC", "Histoire-géographie-EMC")),
