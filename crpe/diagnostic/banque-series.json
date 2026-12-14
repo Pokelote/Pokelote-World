@@ -952,7 +952,7 @@
    "theme": "c-m-didac",
    "themeLabel": "Didactique des maths : erreurs et procédures",
    "etape": "p-m-pieges",
-   "question": "Un élève trouve 4 + 5 en comptant 4, 5, 6, 7, 8, 9 sur ses doigts à partir de 4. Il pratique :",
+   "question": "Pour calculer 4 + 5, un élève part de 4 et compte « 5, 6, 7, 8, 9 » sur ses doigts. Il pratique :",
    "choix": [
     "le surcomptage",
     "le comptage de tout",
@@ -1098,13 +1098,13 @@
    "etape": "p-f-fonctions",
    "question": "« Le chat dort sur le canapé. » « sur le canapé » est :",
    "choix": [
-    "complément du verbe / complément de lieu",
+    "complément de phrase (lieu)",
     "COD",
     "complément du nom",
     "attribut"
    ],
    "bonne": 0,
-   "explication": "Il indique le lieu."
+   "explication": "On peut le supprimer (« Le chat dort ») et le déplacer (« Sur le canapé, le chat dort ») : complément de phrase de lieu."
   },
   {
    "id": "sf-10",
@@ -1448,15 +1448,15 @@
    "theme": "c-f-accords",
    "themeLabel": "Accords",
    "etape": "p-f-accords",
-   "question": "« Les enfants ___ jouent dehors. » (tout)",
+   "question": "« ___ les enfants jouent dehors. » (tout)",
    "choix": [
-    "tous",
-    "tout",
-    "toutes",
-    "toute"
+    "Tous",
+    "Tout",
+    "Toutes",
+    "Toute"
    ],
    "bonne": 0,
-   "explication": "Ici pronom ou déterminant au pluriel masculin."
+   "explication": "Devant « les enfants » (masculin pluriel), « tout » s'accorde : tous. On écrirait aussi « Les enfants jouent tous dehors »."
   },
   {
    "id": "sf-32",
@@ -1512,15 +1512,15 @@
    "theme": "c-f-lexique",
    "themeLabel": "Lexique",
    "etape": "p-f-lexique",
-   "question": "Dans « grenouille », « -ouille » est :",
+   "question": "Dans « chanteur », « -eur » est :",
    "choix": [
-    "une partie du radical (pas un suffixe)",
-    "un suffixe diminutif",
+    "un suffixe (celui qui fait l'action)",
     "un préfixe",
-    "une désinence"
+    "une partie du radical",
+    "une terminaison de conjugaison"
    ],
    "bonne": 0,
-   "explication": "Attention à ne pas découper au hasard : on cherche la famille de mots."
+   "explication": "chant- (radical) + -eur (suffixe) : celui qui chante. Le suffixe change le verbe en nom."
   },
   {
    "id": "sf-36",
@@ -1768,7 +1768,7 @@
    "theme": "c-f-figures",
    "themeLabel": "Figures de style",
    "etape": "p-f-lexique",
-   "question": "« Boire un verre » (le contenu pour le contenant) :",
+   "question": "« Boire un verre » (le contenant pour le contenu) :",
    "choix": [
     "une métonymie",
     "une métaphore",
