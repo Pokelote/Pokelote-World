@@ -107,7 +107,7 @@ function rendreListe() {
   document.getElementById("enc").onclick = rendreListe;
 }
 (async () => {
-  try { const b = await fetch("../diagnostic/banque-complet.json?v=1").then((r) => r.json()); Object.entries(b.themes).forEach(([k, v]) => (LABELS[k] = v.label)); } catch (e) {}
+  try { const b = await fetch("../diagnostic/banque-complet.json?v=2").then((r) => r.json()); Object.entries(b.themes).forEach(([k, v]) => (LABELS[k] = v.label)); } catch (e) {}
   indexer(); rendreMats(); rendreThemes();
 })();
 </script>

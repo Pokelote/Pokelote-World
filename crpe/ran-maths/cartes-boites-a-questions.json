@@ -1627,7 +1627,7 @@
   "type": "Fonctions",
   "q": "Qu'est-ce que le sujet ? Comment l'identifier ?",
   "r": "Fonction du groupe qui commande l'accord du verbe (personne, nombre). Test : on peut l'encadrer par « c'est… qui ».",
-  "ex": "« Les enfants jouent » : « c'est les enfants qui jouent » → « les enfants » est sujet.",
+  "ex": "« Les enfants jouent » : « ce sont les enfants qui jouent » → « les enfants » est sujet.",
   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\" width=\"160\" height=\"90\" font-family=\"DejaVu Sans, Arial, sans-serif\" font-size=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\"><rect x=\"6\" y=\"16\" width=\"62\" height=\"20\" fill=\"currentColor\" fill-opacity=\"0.15\"/><rect x=\"72\" y=\"16\" width=\"38\" height=\"20\"/><text x=\"37\" y=\"30\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"middle\" font-size=\"9\">Les enfants</text><text x=\"91\" y=\"30\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"middle\" font-size=\"9\">jouent</text><text x=\"113\" y=\"30\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"start\" font-size=\"6.5\">dans la cour.</text><text x=\"37\" y=\"48\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"middle\" font-size=\"8\">sujet</text><text x=\"91\" y=\"48\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"middle\" font-size=\"8\">verbe</text><text x=\"80\" y=\"74\" stroke=\"none\" fill=\"currentColor\" text-anchor=\"middle\" font-size=\"8\" font-style=\"italic\">« C'est les enfants QUI jouent »</text></svg>"
  },
  {
@@ -2054,7 +2054,7 @@
   "type": "Lexique",
   "q": "Définis la comparaison, la métaphore, la personnification, l'hyperbole et l'anaphore.",
   "r": "Comparaison : rapprochement avec un outil (comme) ; métaphore : sans outil ; personnification : prêter des traits humains à une chose ; hyperbole : exagération ; anaphore : répétition en début de vers ou de phrase.",
-  "ex": "« fort comme un lion » / « Ce lion attaqua » / « Le vent hurle » / « Je meurs de faim »."
+  "ex": "« fort comme un lion » / « Cet homme est un lion » / « Le vent hurle » / « Je meurs de faim »."
  },
  {
   "id": "f-qu-est-ce-qu-un-emprunt",
@@ -2072,7 +2072,7 @@
   "type": "Piège",
   "q": "Champ lexical et famille de mots, est-ce pareil ?",
   "r": "Non : le champ lexical regroupe des mots liés à un même thème (mer : vague, sable, bateau) ; la famille de mots partage un même radical (terre, terrain, enterrer).",
-  "ex": "Polysémie ≠ homonymie."
+  "ex": "« vague, sable, bateau » (champ lexical de la mer) ≠ « terre, terrain, enterrer » (famille de terre)."
  },
  {
   "id": "f-comment-distinguer-a-et-a",

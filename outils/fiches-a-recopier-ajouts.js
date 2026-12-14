@@ -31,7 +31,7 @@ const AJOUTS = {
   "m6-2": { ex: "Rectangles 1 × 9 et 3 × 3 : même aire 9, périmètres 20 et 12.", eleve: "« Avec la même ficelle, on peut entourer des surfaces plus ou moins grandes : périmètre et aire ne vont pas ensemble. »" },
   "m6-3": { eleve: "« Je découpe la figure en morceaux que je connais, je calcule chaque aire, puis j'additionne. »" },
   "m7-0": { ex: "Prix et masse de pommes à 2 €/kg : 1 kg → 2 €, 3 kg → 6 € : proportionnel. Âge et taille : non.", eleve: "« Si j'achète 2 fois plus, je paie 2 fois plus : c'est ça, la proportionnalité. »" },
-  "m7-1": { ex: "5 kg de pommes à 7,50 € les 3 kg : retour à l'unité 7,50 ÷ 3 = 2,50 €/kg, donc 5 × 2,50 = 12,50 €.", eleve: "« Pour 5 kg, je peux passer par 1 kg (retour à l'unité) ou additionner 3 kg + 2 kg (linéarité). »" },
+  "m7-1": { ex: "5 kg de pommes à 7,50 € les 3 kg : retour à l'unité 7,50 ÷ 3 = 2,50 €/kg, donc 5 × 2,50 = 12,50 €.", eleve: "« Pour 5 kg, je peux passer par 1 kg (retour à l'unité) ou utiliser la linéarité : 5 kg = 3 kg + 2 kg, donc 7,50 € + 5 € = 12,50 €. »" },
   "m7-2": { eleve: "« 60 km/h, c'est 60 km en 1 h, donc 1 km par minute. »" },
   "m8-0": { ex: "Pour x = 3 : 2x² − 5 = 2 × 9 − 5 = 13.", eleve: "« La lettre, c'est une boîte où on pourra mettre n'importe quel nombre. »" },
   "m8-1": { eleve: "« Développer, c'est transformer un produit en somme ; factoriser, c'est l'inverse : on cherche le facteur commun. »" },
@@ -47,7 +47,7 @@ const AJOUTS = {
   "m11-1": { ex: "+20 % puis −20 % : × 1,2 × 0,8 = × 0,96, soit une baisse de 4 %.", eleve: "« Augmenter de 10 %, c'est garder 100 % et ajouter 10 % : on multiplie par 1,10. »" },
   "m11-2": { eleve: "« Après −50 %, il faut doubler (+100 %) pour revenir au prix de départ. »" },
   "m12-0": { eleve: "« En recopiant vers le bas, les lettres et les numéros avancent ; le $ “bloque” ce qui ne doit pas bouger. »" },
-  "m12-1": { ex: "Répéter 4 fois : avancer de 100, tourner de 90° → le lutin trace un carré.", eleve: "« Un algorithme, c'est une recette de cuisine : des étapes dans l'ordre, sans oublier rien. »" },
+  "m12-1": { ex: "Répéter 4 fois : avancer de 100, tourner de 90° → le lutin trace un carré.", eleve: "« Un algorithme, c'est une recette de cuisine : des étapes dans l'ordre, sans rien oublier. »" },
   "m12-2": { eleve: "« Je fais tourner le programme à la main dans un tableau : une ligne par instruction, une colonne par variable. »" },
 
   // ---------- FRANÇAIS ----------

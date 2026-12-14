@@ -6791,7 +6791,7 @@ function CrpeBoitesContent() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("./crpe/ran-maths/cartes-boites-a-questions.json")
+    fetch("./crpe/ran-maths/cartes-boites-a-questions.json?v=3")
       .then((r) => r.json())
       .then((c) => !cancelled && setCartes(c))
       .catch(() => !cancelled && setCartes([]));

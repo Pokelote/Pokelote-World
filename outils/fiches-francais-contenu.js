@@ -98,7 +98,7 @@ const FICHES_FRANCAIS = [
         html: `
 <div class="def"><b>Sujet</b> : fonction du groupe qui commande l'accord du verbe en personne et en nombre.</div>
 <div class="prop"><b>Tests</b> : on l'encadre par « c'est… qui » ; on le remplace par un pronom (il, elle, ils, elles) ; il peut être inversé (« Où vont les oiseaux ? »).</div>
-<div class="ex">« Dans la cour jouent les enfants » : c'est les enfants qui jouent → sujet inversé, le verbe s'accorde au pluriel.</div>`,
+<div class="ex">« Dans la cour jouent les enfants » : ce sont les enfants qui jouent → sujet inversé, le verbe s'accorde au pluriel.</div>`,
       },
       {
         h: "Les compléments du verbe et l'attribut",
@@ -378,7 +378,7 @@ const FICHES_FRANCAIS = [
 <table>
   <tr><th>Figure</th><th>Définition</th><th>Exemple</th></tr>
   <tr><td>comparaison</td><td>rapprochement avec un outil (comme, tel…)</td><td>Il est fort comme un lion.</td></tr>
-  <tr><td>métaphore</td><td>rapprochement sans outil</td><td>Ce lion attaqua.</td></tr>
+  <tr><td>métaphore</td><td>rapprochement sans outil</td><td>Cet homme est un lion.</td></tr>
   <tr><td>personnification</td><td>prêter des traits humains à une chose</td><td>Le vent hurle.</td></tr>
   <tr><td>hyperbole</td><td>exagération</td><td>Je meurs de faim.</td></tr>
   <tr><td>anaphore</td><td>répétition en début de vers ou de phrase</td><td>Paris outragé, Paris brisé…</td></tr>
