@@ -319,6 +319,7 @@ function metroItem() {
   document.getElementById("stop").onclick = metroFin;
 }
 function metroFin() {
+  if (M.partie) return partieFin();
   if (M.quiz) return quizFin();
   PROG = null;
   $app.innerHTML = `<div class="card"><h2>Série terminée</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
@@ -350,7 +351,8 @@ function vueQuiz() {
   $app.innerHTML = `<div class="card"><h2>🗂️ Quiz du jour</h2><p class="mute" style="margin:0">Un quiz par matière, au format de tes boîtes à questions : tu réponds dans ta tête (ou sur une feuille), tu regardes la réponse et l'exemple, puis « je savais » ou « à revoir ». 10 cartes chacun, dont 4 renouvelées au hasard.</p></div>
     ${QUIZ_MATS.map(([m, ico, nom]) => { const q = quizLire(m); return `<div class="card"><h2>${ico} ${nom}</h2>
       <p class="mute" style="margin:0 0 8px">${q && q.fait ? `✅ Fait aujourd'hui : ${q.ok} je savais · ${q.ko} à revoir` : q ? `En cours` : `10 cartes · 5 à 10 min`}</p>
-      <div class="row"><button class="btn ${q && q.fait ? "sec" : ""}" data-quiz="${m}">${q && q.fait ? "Refaire" : "Commencer"}</button></div></div>`; }).join("")}`;
+      <div class="row"><button class="btn ${q && q.fait ? "sec" : ""}" data-quiz="${m}">${q && q.fait ? "Refaire" : "Commencer"}</button></div></div>`; }).join("")}` + partiesHtml();
+  $app.querySelectorAll("[data-partie]").forEach((b) => (b.onclick = () => { const [m, k] = b.dataset.partie.split(":"); partieLancer(m, +k); }));
   $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
     const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
     const q = quizLire(m) || quizCreer(m, nom);
@@ -367,6 +369,98 @@ function quizFin() {
     <div class="row"><button class="btn" id="qz">Autre matière</button><button class="btn sec" id="prog">Ma progression</button></div></div>`;
   document.getElementById("qz").onclick = () => aller("quiz");
   document.getElementById("prog").onclick = () => aller("progres");
+}
+
+// ---------- Quiz par partie (demande du 14/12/2026) ----------
+// Un quiz pour chaque partie des fiches : toutes les cartes de la partie (à revoir et jamais vues
+// d'abord, 10 au plus) + des questions fabriquées au hasard sur les mêmes thèmes (generateurs.js),
+// pour qu'aucun quiz ne soit identique. Parties sans carte (stats-probas, didactique) : questions générées.
+const PARTIES = {
+  maths: [
+    ["RAN 1 — Géométrie plane", ["RAN 1"], ["c-m-geo-plane", "c-m-triangle"]],
+    ["RAN 2 — Symétries et polygones", ["RAN 2"], ["c-m-transfo", "c-m-geo-plane"]],
+    ["RAN 3 — Les quatre opérations", ["RAN 3"], ["c-m-operations", "c-m-numeration"]],
+    ["RAN 4 — Arithmétique", ["RAN 4"], ["c-m-arith"]],
+    ["RAN 5 — Fractions et rationnels", ["RAN 5"], ["c-m-fractions", "c-m-decimaux"]],
+    ["RAN 6 — Aires et périmètres", ["RAN 6"], ["c-m-grandeurs"]],
+    ["RAN 7 — Proportionnalité", ["RAN 7"], ["c-m-proportion"]],
+    ["RAN 8 — Calcul littéral", ["RAN 8"], ["c-m-litteral"]],
+    ["RAN 9 — Géométrie dans l'espace", ["RAN 9"], ["c-m-grandeurs"]],
+    ["RAN 10 — Équations et fonctions", ["RAN 10"], ["c-m-litteral", "c-m-fonctions"]],
+    ["RAN 11 — Pourcentages", ["RAN 11"], ["c-m-pourcentages"]],
+    ["RAN 12 — Tableur et algorithmique", ["RAN 12"], ["c-m-algo"]],
+    ["Pythagore, Thalès, trigonométrie", [], ["c-m-triangle"]],
+    ["Statistiques et probabilités", [], ["c-m-stats-probas"]],
+    ["Didactique des maths", [], ["c-m-didac"]],
+  ],
+  francais: [
+    ["Classes de mots", ["Classes de mots"], ["c-f-classes"]],
+    ["Fonctions dans la phrase", ["Fonctions"], ["c-f-fonctions"]],
+    ["Phrase simple et complexe", ["Phrase"], ["c-f-phrase"]],
+    ["Verbe : conjugaison et valeurs des temps", ["Verbe"], ["c-f-conjugaison", "c-f-valeurs"]],
+    ["Accords", ["Accords"], ["c-f-accords"]],
+    ["Lexique et figures de style", ["Lexique"], ["c-f-lexique", "c-f-figures"]],
+    ["Orthographe et homophones", ["Orthographe"], ["c-f-orthographe"]],
+    ["Didactique (lecture, didactique générale)", [], ["c-f-didac", "c-d-general"]],
+  ],
+  hgemc: [
+    ["Histoire — repères et périodes", ["Histoire — repères"], ["c-h-antiquite", "c-h-moderne", "c-h-contemp"]],
+    ["Histoire — démarche et didactique", ["Histoire — démarche"], ["c-h-didac"]],
+    ["Géographie", ["Géographie"], ["c-h-geo"]],
+    ["EMC", ["EMC"], ["c-h-emc"]],
+  ],
+};
+const GEN_CLE = { maths: "maths", francais: "francais", hgemc: "hg" };
+let GEN_THEMES = null; // générateur → thèmes qu'il produit (repéré par quelques tirages)
+function genParTheme(m, themes, n) {
+  const G = window.GEN_CRPE;
+  if (!G) return [];
+  if (!GEN_THEMES) {
+    GEN_THEMES = {};
+    for (const k of ["maths", "francais", "hg"]) GEN_THEMES[k] = G[k].map((g) => { const t = new Set(); for (let i = 0; i < 6; i++) { try { t.add(g().theme); } catch (e) {} } return t; });
+  }
+  const gens = G[GEN_CLE[m]].filter((g, i) => themes.some((t) => GEN_THEMES[GEN_CLE[m]][i].has(t)));
+  // didactique générale : rangée avec les générateurs de français
+  const out = [], vus = new Set();
+  for (let essais = 0; gens.length && out.length < n && essais < n * 30; essais++) {
+    let q; try { q = gens[Math.floor(Math.random() * gens.length)](); } catch (e) { q = null; }
+    if (!q || !themes.includes(q.theme) || vus.has(q.question)) continue;
+    vus.add(q.question);
+    out.push({ id: `g-${Date.now().toString(36)}-${out.length}`, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true });
+  }
+  return out;
+}
+function partieCreer(m, k) {
+  const [, groupes, themes] = PARTIES[m][k];
+  const cartes = CARTES.filter((c) => c.matiere === m && groupes.includes(c.groupe));
+  const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
+  const autres = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ));
+  const choix = [...dues, ...neuves, ...autres].slice(0, 10);
+  const gen = genParTheme(m, themes, Math.max(5, 15 - choix.length));
+  return shuffle([...choix, ...gen]);
+}
+function partiesHtml() {
+  return `<div class="card"><h2>🎯 Quiz par partie</h2><p class="mute" style="margin:0">Une partie de la matière à la fois : les cartes de la partie + des questions nouvelles à chaque quiz. Idéal juste après avoir recopié une fiche.</p></div>
+    ${QUIZ_MATS.map(([m, ico, nom]) => `<div class="card"><details><summary style="font-weight:600;cursor:pointer">${ico} ${nom} — ${PARTIES[m].length} parties</summary>
+      ${PARTIES[m].map(([titre, groupes], k) => {
+        const cs = CARTES.filter((c) => c.matiere === m && groupes.includes(c.groupe));
+        const sues = cs.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ).length;
+        return `<div class="row" style="align-items:center;justify-content:space-between;gap:8px;margin:8px 0">
+          <span>${esc(titre)}<br><small class="mute">${cs.length ? `${cs.length} cartes · ${sues} sues` : "questions générées"}</small></span>
+          <button class="btn sec" style="flex:0 0 auto;width:auto;padding:8px 16px" data-partie="${m}:${k}">Quiz</button></div>`;
+      }).join("")}</details></div>`).join("")}`;
+}
+function partieLancer(m, k) {
+  M = { items: partieCreer(m, k).map((c) => ({ type: "carte", c })), i: 0, ok: 0, ko: 0, partie: [m, k] };
+  metroItem();
+}
+function partieFin() {
+  const [m, k] = M.partie, titre = PARTIES[m][k][0];
+  $app.innerHTML = `<div class="card"><h2>🎯 ${esc(titre)}</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
+    <p class="mute">C'est enregistré : les cartes « à revoir » reviennent demain dans les boîtes.</p>
+    <div class="row"><button class="btn" id="re">Nouveau quiz sur cette partie</button><button class="btn sec" id="qz">Autre partie</button></div></div>`;
+  document.getElementById("re").onclick = () => partieLancer(m, k);
+  document.getElementById("qz").onclick = () => aller("quiz");
 }
 
 // ---------- Mode voiture (oral, mains libres) ----------
