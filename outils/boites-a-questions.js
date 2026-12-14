@@ -14,6 +14,7 @@ const fs = require("fs");
 const path = require("path");
 const { DEFINITIONS, PROPRIETES } = require("./ran-maths-contenu");
 const { QUESTIONS_MATHS, FRANCAIS, HGEMC } = require("./boites-contenu");
+const { COMPLEMENTS_MATHS, COMPLEMENTS_FRANCAIS, COMPLEMENTS_HGEMC } = require("./boites-complements");
 const { ILLUSTRATIONS_MATHS, ILLUSTRATIONS_QUESTIONS } = require("./illustrations");
 
 function loadPlaywright() {
@@ -47,9 +48,20 @@ DEFINITIONS.forEach((d) =>
 PROPRIETES.forEach(([ran, q, r, ex]) =>
   cartes.push({ id: `p${ran}-${slug(q)}`, matiere: "maths", groupe: `RAN ${ran}`, ran, type: "Propriété", q, r, ex })
 );
-cartes.sort((a, b) => a.ran - b.ran || (a.type === b.type ? 0 : a.type === "Définition" ? -1 : 1));
-FRANCAIS.forEach(([groupe, q, r, ex]) => cartes.push({ id: `f-${slug(q, 70)}`, matiere: "francais", groupe, type: groupe, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
-HGEMC.forEach(([groupe, q, r, ex]) => cartes.push({ id: `h-${slug(q, 70)}`, matiere: "hgemc", groupe, type: groupe, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
+// Compléments du 14/12/2026 (outils/boites-complements.js) : notions des fiches sans carte + une carte « Piège » par fiche.
+COMPLEMENTS_MATHS.forEach(([ran, type, q, r, ex]) =>
+  cartes.push({ id: `c${ran}-${slug(q)}`, matiere: "maths", groupe: `RAN ${ran}`, ran, type, q, r, ex })
+);
+const ORDRE_TYPES = ["Définition", "Propriété", "Méthode", "Piège"];
+cartes.sort((a, b) => a.ran - b.ran || ORDRE_TYPES.indexOf(a.type) - ORDRE_TYPES.indexOf(b.type));
+// Français et HG-EMC : cartes d'origine puis compléments, regroupés par groupe (ordre de première apparition).
+const parGroupe = (l) => {
+  const ordre = [...new Set(l.map((x) => x[0]))];
+  return l.map((x, i) => [x, i]).sort((a, b) => ordre.indexOf(a[0][0]) - ordre.indexOf(b[0][0]) || a[1] - b[1]).map(([x]) => x);
+};
+const avecType = (l) => l.map(([groupe, q, r, ex]) => [groupe, groupe, q, r, ex]);
+parGroupe([...avecType(FRANCAIS), ...COMPLEMENTS_FRANCAIS]).forEach(([groupe, type, q, r, ex]) => cartes.push({ id: `f-${slug(q, 70)}`, matiere: "francais", groupe, type, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
+parGroupe([...avecType(HGEMC), ...COMPLEMENTS_HGEMC]).forEach(([groupe, type, q, r, ex]) => cartes.push({ id: `h-${slug(q, 70)}`, matiere: "hgemc", groupe, type, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
 const ids = new Set();
 cartes.forEach((c) => {
   if (ids.has(c.id)) throw new Error(`Identifiant de carte en double : ${c.id}`);
@@ -87,7 +99,7 @@ function feuilles(liste) {
     const recto = lot
       .map((c) =>
         c
-          ? `<div class="carte"><div class="tag">${esc(c.groupe)}${c.matiere === "maths" ? ` · ${c.type}` : ""}</div><div class="q">${esc(c.q)}</div><div class="box">Revoir le : ………… · ………… · ………… · …………</div></div>`
+          ? `<div class="carte"><div class="tag">${esc(c.groupe)}${c.matiere === "maths" || c.type === "Piège" || c.type === "Méthode" ? ` · ${c.type}` : ""}</div><div class="q">${esc(c.q)}</div><div class="box">Revoir le : ………… · ………… · ………… · …………</div></div>`
           : `<div class="carte vide"></div>`
       )
       .join("");
