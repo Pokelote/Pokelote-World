@@ -154,7 +154,9 @@
       return M("fonctions", `Une droite passe par (${x1} ; ${a * x1 + b}) et (${x2} ; ${a * x2 + b}). Son coefficient directeur :`, String(a), [n(arr(1 / a, 2)), String(-a), String(b)], `a = (y₂ − y₁) ÷ (x₂ − x₁) = ${a * (x2 - x1)} ÷ ${x2 - x1}.`);
     },
     function pythagore() {
-      const [p, q, h] = P([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]]).map((x) => x * P([1, 1, 2]));
+      const k = P([1, 1, 2]), t = P([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]]);
+      // Un seul coefficient pour les trois côtés (sinon le triangle n'est plus rectangle) ; côté connu au hasard.
+      const [p, q] = Math.random() < 0.5 ? [t[0] * k, t[1] * k] : [t[1] * k, t[0] * k], h = t[2] * k;
       if (Math.random() < 0.5) return M("triangle", `Triangle rectangle : côtés de l'angle droit ${p} cm et ${q} cm. Hypoténuse :`, `${h} cm`, [`${p + q} cm`, `${p * p + q * q} cm`, `√${Math.abs(q * q - p * p)} cm`], `h² = ${p}² + ${q}² = ${p * p + q * q}, donc h = ${h}.`);
       return M("triangle", `Triangle rectangle d'hypoténuse ${h} cm, un côté mesure ${p} cm. L'autre côté :`, `${q} cm`, [`√${h * h + p * p} cm`, `${h - p} cm`, `${h + p} cm`], `${h}² − ${p}² = ${h * h - p * p} = ${q}². On soustrait car l'hypoténuse est le plus grand côté.`);
     },
@@ -237,7 +239,7 @@
       const it = P([
         () => { const c = R(3, 9); return [`Un élève trouve ${4 * c} cm² pour l'aire d'un carré de ${c} cm de côté. Son erreur :`, "il calcule le périmètre au lieu de l'aire", ["il oublie de mettre au carré l'unité", "il multiplie par 2 au lieu de 4", "il n'a pas fait d'erreur"], `Aire = ${c} × ${c} = ${c * c} cm² ; ${4 * c} cm est le périmètre. Faire paver le carré avec des carreaux d'1 cm² aide à distinguer les deux grandeurs.`]; },
         () => { const a = R(2, 8), b = R(11, 49); return [`Un élève affirme que ${a},${b} > ${a},${R(5, 9)}. Il :`, "compare les parties décimales comme des entiers", ["confond dizaines et dixièmes", "a raison", "arrondit au mauvais rang"], `Il pense « ${b} > 5 ». Remède : écrire ${a},50 ou utiliser le tableau de numération et la droite graduée.`]; },
-        () => { const a = R(2, 6) * 10 + R(1, 4), b = R(1, 2) * 10 + R(5, 9); const u = Math.abs((a % 10) - (b % 10)); return [`Un élève pose ${a + 0} − ${b} et écrit ${Math.floor(a / 10) - Math.floor(b / 10)}${u} au résultat. Il :`, "soustrait le plus petit chiffre du plus grand dans chaque colonne", ["oublie une retenue en addition", "a raison", "confond addition et soustraction"], `Erreur classique quand le chiffre des unités du haut est plus petit : il fait ${Math.max(a % 10, b % 10)} − ${Math.min(a % 10, b % 10)}. Résultat correct : ${a - b}. Revenir au sens (échange d'une dizaine contre 10 unités).`]; },
+        () => { const a = R(3, 7) * 10 + R(1, 4), b = R(1, 2) * 10 + R(5, 9); const u = Math.abs((a % 10) - (b % 10)); return [`Un élève pose ${a + 0} − ${b} et écrit ${Math.floor(a / 10) - Math.floor(b / 10)}${u} au résultat. Il :`, "soustrait le plus petit chiffre du plus grand dans chaque colonne", ["oublie une retenue en addition", "a raison", "confond addition et soustraction"], `Erreur classique quand le chiffre des unités du haut est plus petit : il fait ${Math.max(a % 10, b % 10)} − ${Math.min(a % 10, b % 10)}. Résultat correct : ${a - b}. Revenir au sens (échange d'une dizaine contre 10 unités).`]; },
         () => [`« Léa a 7 billes. Elle en a 3 de plus que Tom. Combien Tom a-t-il de billes ? » Un élève répond 10. Il :`, "se laisse guider par le mot « plus » et additionne", ["fait une erreur de calcul", "a raison", "confond billes et points"], `C'est un problème de comparaison : Tom a 7 − 3 = 4 billes. Le schéma en barres aide à ne pas réagir aux mots-inducteurs.`],
         () => { const n1 = R(1, 4), d1 = R(2, 5), n2 = R(1, 4), d2 = R(2, 5); return [`Un élève écrit ${n1}/${d1} + ${n2}/${d2} = ${n1 + n2}/${d1 + d2}. Il :`, "additionne numérateurs et dénominateurs comme des entiers", ["a simplifié trop tôt", "a raison", "s'est trompé de signe"], `Remède : bandes de fraction ou contre-exemple 1/2 + 1/2 = 2/4 = 1/2 ?! Il faut le même dénominateur.`]; },
       ])();
@@ -287,6 +289,8 @@
     function tempsReconnaitre() {
       const v = P([...Object.keys(IRREG), ...ER]), t = P(["pr", "im", "fu", "ps", "co"]), p = R(0, 5);
       const forme = conj(v, t, p);
+      // Forme ambiguë (ex. « je dis » : présent et passé simple) : on retire.
+      if (["pr", "im", "fu", "ps", "co"].some((x) => x !== t && conj(v, x, p) === forme)) return tempsReconnaitre();
       const NT = { pr: "au présent de l'indicatif", im: "à l'imparfait", fu: "au futur simple", ps: "au passé simple", co: "au conditionnel présent" };
       return F("conjugaison", `« ${elide(p, forme)}${forme} » (${v}) est conjugué :`, NT[t], Object.values(NT).filter((x) => x !== NT[t]), `Repères : futur = infinitif + -ai, -as… ; conditionnel = radical du futur + terminaisons de l'imparfait ; passé simple : -a, -it, -ut, -èrent, -irent…`);
     },
@@ -300,7 +304,7 @@
       const cod = P([["les pommes", "f", "p", "mangé"], ["la chanson", "f", "s", "chanté"], ["les gâteaux", "m", "p", "préparé"], ["la lettre", "f", "s", "écrit"], ["les fleurs", "f", "p", "cueilli"], ["le film", "m", "s", "vu"], ["les photos", "f", "p", "pris"], ["les exercices", "m", "p", "fini"], ["la porte", "f", "s", "ouvert"]]);
       const avant = Math.random() < 0.6, pp = cod[3];
       const bon = avant ? acc(pp, cod[1], cod[2]) : pp;
-      const phrase = avant ? `« ${cod[0][0].toUpperCase() + cod[0].slice(1)} que j'ai … étaient super. » (${pp.replace(/é$/, "er").replace(/it$/, "ire").replace(/is$/, "endre").replace(/vu$/, "voir").replace(/ert$/, "rir").replace(/i$/, "ir")})` : `« J'ai … ${cod[0]} hier. » (participe de ${pp})`;
+      const phrase = avant ? `« ${cod[0][0].toUpperCase() + cod[0].slice(1)} que j'ai … ${cod[2] === "p" ? "étaient" : "était"} super. » (${pp.replace(/é$/, "er").replace(/it$/, "ire").replace(/is$/, "endre").replace(/vu$/, "voir").replace(/ert$/, "rir").replace(/i$/, "ir")})` : `« J'ai … ${cod[0]} hier. » (participe de ${pp})`;
       return F("accords", `Complète : ${phrase}`, bon, [acc(pp, "f", "p"), acc(pp, "m", "p"), acc(pp, "f", "s"), pp], avant ? `Avec avoir, le participe s'accorde avec le COD placé AVANT le verbe : « que » reprend « ${cod[0]} ».` : `Avec avoir, pas d'accord avec le sujet, ni avec un COD placé après le verbe.`);
     },
     function homophones() {
@@ -329,7 +333,7 @@
         ["Le livre que je lis.", "que", "pronom relatif"], ["Je sais que tu viens.", "que", "conjonction de subordination"], ["Cette idée est bonne.", "Cette", "déterminant démonstratif"],
         ["Celle-ci est bonne.", "Celle-ci", "pronom démonstratif"], ["Plusieurs élèves rient.", "Plusieurs", "déterminant indéfini"], ["Personne n'est venu.", "Personne", "pronom indéfini"],
         ["Il est très gentil.", "très", "adverbe"], ["Quelle heure est-il ?", "Quelle", "déterminant interrogatif"], ["La course fut longue.", "course", "nom commun"],
-        ["Il court vite.", "court", "verbe"], ["Un pantalon court.", "court", "adjectif qualificatif"], ["Le mien est rouge.", "Le mien", "pronom possessif"], ["Il y en a deux.", "deux", "déterminant numéral"],
+        ["Il court vite.", "court", "verbe"], ["Un pantalon court.", "court", "adjectif qualificatif"], ["Le mien est rouge.", "Le mien", "pronom possessif"], ["Deux enfants jouent.", "Deux", "déterminant numéral"],
         ["Elle chante bien.", "bien", "adverbe"], ["Le bien et le mal.", "bien", "nom commun"], ["Il a lu ce livre.", "ce", "déterminant démonstratif"], ["Donne-le-moi.", "moi", "pronom personnel"],
       ]);
       const classesL = ["adverbe", "adjectif qualificatif", "déterminant possessif", "pronom personnel", "conjonction de coordination", "conjonction de subordination", "préposition", "pronom relatif", "déterminant démonstratif", "pronom démonstratif", "déterminant indéfini", "pronom indéfini", "nom commun", "verbe", "pronom possessif", "déterminant numéral", "déterminant interrogatif"];
