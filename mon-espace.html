@@ -362,16 +362,20 @@ const SPACE_AVATARS = {
 
 const HOME_LEAVE_MS = 420;
 
+// Raccourcis sous une carte de l'accueil (15/12/2026, demande explicite : « dès la première page, sous
+// l'espace personnel de Clément, je peux déjà cliquer sur Apprentissage »).
+const HOME_SHORTCUTS = { clement: [{ tab: "apprentissage", label: "📚 Apprentissage" }] };
+
 function HomeScreen({ onSelect }) {
   // Espace choisi pendant l'animation de sortie : on laisse l'accueil glisser avant de changer d'écran.
   const [leaving, setLeaving] = useState(null);
 
-  function handleSelect(key) {
+  function handleSelect(key, tab) {
     if (leaving) return;
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return onSelect(key);
+    if (reduceMotion) return onSelect(key, tab);
     setLeaving(key);
-    setTimeout(() => onSelect(key), HOME_LEAVE_MS);
+    setTimeout(() => onSelect(key, tab), HOME_LEAVE_MS);
   }
 
   return (
@@ -388,6 +392,8 @@ function HomeScreen({ onSelect }) {
         .home-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
         .home-card { transition: transform 0.15s, background 0.15s; }
         .home-card:hover, .home-card:focus-visible { transform: translateY(-2px); background: rgba(20, 31, 51, 0.72) !important; outline: none; }
+        .home-shortcut { transition: background 0.15s, transform 0.15s; }
+        .home-shortcut:hover, .home-shortcut:focus-visible { transform: translateY(-1px); background: rgba(20, 31, 51, 0.8) !important; outline: none; }
         @media (max-width: 640px) {
           .home-cards { gap: 10px !important; padding: 24px 12px 32px !important; }
           .home-card { padding: 16px 6px 14px !important; gap: 8px !important; border-radius: 14px !important; }
@@ -410,14 +416,14 @@ function HomeScreen({ onSelect }) {
       <header style={{ position: "relative", padding: "56px 16px 0", textAlign: "center" }}>
         <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(28px, 8vw, 44px)", letterSpacing: "0.04em", fontWeight: 600, color: COLORS.text, margin: 0, textShadow: "0 2px 16px rgba(0,0,0,0.45)" }}>CHATCHAT LAND</h1>
       </header>
-      <div className="home-cards" style={{ position: "relative", display: "flex", flexDirection: "row", gap: 14, width: "100%", maxWidth: 760, margin: "0 auto", padding: "32px 16px 40px", boxSizing: "border-box" }}>
+      <div className="home-cards" style={{ position: "relative", display: "flex", flexDirection: "row", alignItems: "flex-start", gap: 14, width: "100%", maxWidth: 760, margin: "0 auto", padding: "32px 16px 40px", boxSizing: "border-box" }}>
         {SPACES.map((space) => (
+          <div key={space.key} style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
           <button
-            key={space.key}
             className="home-card"
             onClick={() => handleSelect(space.key)}
             style={{
-              flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center", cursor: "pointer",
+              flex: "1 1 auto", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center", cursor: "pointer",
               background: "rgba(20, 31, 51, 0.5)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
               border: "1px solid rgba(255,255,255,0.14)", borderTop: `3px solid ${space.accent}`, borderRadius: 16, padding: "22px 14px 20px",
               fontFamily: FONT_BODY, color: COLORS.text, boxShadow: "0 8px 24px rgba(0,0,0,0.25)",
@@ -441,6 +447,21 @@ function HomeScreen({ onSelect }) {
             <span className="home-card-name" style={{ fontFamily: FONT_DISPLAY, fontSize: 20, fontWeight: 600, lineHeight: 1.2 }}>{space.label}</span>
             <span className="home-card-desc" style={{ color: COLORS.text, opacity: 0.7, fontSize: 13, lineHeight: 1.35 }}>{SPACE_DESCRIPTIONS[space.key]}</span>
           </button>
+          {(HOME_SHORTCUTS[space.key] || []).map((sc) => (
+            <button
+              key={sc.tab}
+              className="home-shortcut"
+              onClick={() => handleSelect(space.key, sc.tab)}
+              style={{
+                cursor: "pointer", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: COLORS.text,
+                background: "rgba(20, 31, 51, 0.55)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
+                border: `1px solid ${space.accent}`, borderRadius: 999, padding: "9px 8px", whiteSpace: "nowrap",
+              }}
+            >
+              {sc.label}
+            </button>
+          ))}
+          </div>
         ))}
       </div>
     </div>
@@ -1176,9 +1197,9 @@ function App() {
     [persist]
   );
 
-  function handleSpaceChange(key) {
+  function handleSpaceChange(key, tab) {
     setActiveSpace(key);
-    setActive(SPACE_DEFAULT_TAB[key]);
+    setActive(tab || SPACE_DEFAULT_TAB[key]);
   }
 
   if (!ready) {
@@ -1544,10 +1565,11 @@ function CarriereTab({ offerStatus, setOfferStatus }) {
 // dans le fichier, juste retirés de la navigation, pour pouvoir les réactiver facilement.
 // Entretien Acadomia (08/12/2026) : le quiz d'entraînement Acadomia/index.html, affiché ici dans un cadre.
 // Entraînement CRPE (08/12/2026) : l'appli entrainement/index.html (aujourd'hui, métro, voiture, progression).
+// Refonte du 15/12/2026 (demande explicite) : deux sous-onglets. L'entretien Acadomia est maintenant un
+// onglet de l'appli Entraînement (« ce sont deux choses qui me font réviser la même chose »).
 const APPRENTISSAGE_SECTIONS = [
-  { key: "entrainement", label: "Entraînement CRPE", accent: "#2E86DE" },
+  { key: "entrainement", label: "Entraînement CRPE & Acadomia", accent: "#2E86DE" },
   { key: "crpe", label: "Révisions CRPE", accent: "#7C99B8" },
-  { key: "acadomia", label: "Entretien Acadomia", accent: "#2E86DE" },
 ];
 
 // Quiz du site (Acadomia, diagnostic CRPE) affichés dans un cadre, avec un lien pour l'ouvrir en grand.
@@ -1571,17 +1593,10 @@ function ApprentissageTab() {
       {section === "crpe" && <EnseignementTab />}
       {section === "entrainement" && (
         <QuizFrame
-          src="./entrainement/index.html"
+          src="./entrainement/index.html?v=20261215"
           title="Entraînement CRPE"
           allow="microphone; screen-wake-lock; autoplay"
-          intro="Un peu chaque jour : à l'écrit (métro) ou à l'oral, mains libres (voiture). Pour la voiture ou pour l'installer sur ton téléphone, ouvre-le en plein écran."
-        />
-      )}
-      {section === "acadomia" && (
-        <QuizFrame
-          src="./Acadomia/index.html"
-          title="Entraînement Acadomia"
-          intro="Quiz d'entraînement à l'entretien Acadomia (soutien scolaire collège) : 10 QCM + 2 explications par séance, adaptés à tes erreurs."
+          intro="Quiz du jour (en QCM ou en réponse libre), métro, voiture, progression, et l'entretien Acadomia (dernier onglet). Pour la voiture ou pour l'installer sur ton téléphone, ouvre-le en plein écran."
         />
       )}
     </div>
@@ -1891,12 +1906,15 @@ function McuList({ checked, onToggle }) {
 
 const ENSEIGNEMENT_ACCENT = "#7C99B8";
 
+// Refonte du 15/12/2026 (demande explicite) : le diagnostic d'abord, avec la page « Où j'en suis » ;
+// « Inscription & Révision concours » fusionné dans « Suivi & planning », lui-même remis à zéro en
+// attendant de le retravailler (après l'entretien Acadomia du 16/12). L'ancien suivi (CrpeSuiviContent :
+// parcours numéroté + planning de la semaine) est MIS DE CÔTÉ, pas supprimé : code et données intacts.
 const ENSEIGNEMENT_SECTIONS = [
-  { key: "suivi", label: "Suivi & planning" },
-  { key: "pratique", label: "Inscription & Révision concours" },
-  { key: "lecons", label: "Fichiers de révision" },
+  { key: "diagnostic", label: "Diagnostic · où j'en suis" },
   { key: "boites", label: "Boîtes à questions" },
-  { key: "diagnostic", label: "Diagnostic" },
+  { key: "lecons", label: "Fichiers de révision" },
+  { key: "suivi", label: "Suivi & planning" },
 ];
 
 const CRPE_SESSIONS = [
@@ -5699,19 +5717,29 @@ function TerrainTab({ offerStatus, setOfferStatus, terrainArchive, setTerrainArc
 }
 
 function EnseignementTab() {
-  const [section, setSection] = useState("suivi");
+  const [section, setSection] = useState("diagnostic");
   return (
     <div>
       <PillTabs options={ENSEIGNEMENT_SECTIONS} activeKey={section} onSelect={setSection} accentOf={() => ENSEIGNEMENT_ACCENT} />
-      {section === "suivi" && <CrpeSuiviContent />}
-      {section === "pratique" && <InscriptionPratiquesContent />}
+      {section === "suivi" && (
+        <div>
+          <div style={{ background: COLORS.card, borderRadius: 10, padding: "14px 16px", borderLeft: `3px solid ${ENSEIGNEMENT_ACCENT}`, marginBottom: 28 }}>
+            <div style={{ fontSize: 15, fontWeight: 600, color: COLORS.text, marginBottom: 4 }}>Suivi & planning : à reconstruire</div>
+            <p style={{ fontSize: 13, color: COLORS.muted, lineHeight: 1.6, margin: 0 }}>
+              Remis à zéro le 15/12/2026, à retravailler après l'entretien Acadomia. En attendant, le programme du jour arrive chaque matin
+              dans l'agenda (créneaux « 📖 CRPE ») et tes résultats sont dans « Diagnostic · où j'en suis ».
+            </p>
+          </div>
+          <InscriptionPratiquesContent />
+        </div>
+      )}
       {section === "lecons" && <CrpeFichiersContent />}
       {section === "boites" && <CrpeBoitesContent />}
       {section === "diagnostic" && (
         <QuizFrame
-          src="./crpe/diagnostic/index.html"
+          src="./crpe/diagnostic/index.html?v=20261215"
           title="Diagnostic CRPE"
-          intro="Quiz diagnostic sur toutes les matières (57 QCM) : où tu en es, thème par thème."
+          intro="« Où j'en suis » : tous tes résultats (diagnostics, séries, QCM de l'appli), par matière et par thème, du plus fragile au plus solide. « Passer un test » pour un nouveau diagnostic ou une série."
         />
       )}
     </div>
