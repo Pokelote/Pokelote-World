@@ -206,7 +206,13 @@ function noter(item, juste, mode) {
     LOG.log.push({ d: new Date().toISOString(), src: "qcm", id: c.id, matiere: c.matiere, theme: c.theme, juste, mode });
   } else if (item.type === "carte") {
     const c = item.c;
-    if (juste !== null) {
+    // Mode QCM (15/12/2026) : reconnaître n'est pas restituer. Bonne réponse : la date de la carte ne
+    // change pas (il faudra la redire en réponse libre) ; erreur : elle revient dès demain.
+    if (item.choix && juste === false) {
+      const prev = ETAT[c.id] || { ok: 0, ko: 0 };
+      ETAT[c.id] = { next: plusJours(DELAI_KO), ok: prev.ok || 0, ko: (prev.ko || 0) + 1, last: AUJ };
+      ecrire("crpe-boites", ETAT);
+    } else if (juste !== null && !item.choix) {
       const prev = ETAT[c.id] || { ok: 0, ko: 0 };
       ETAT[c.id] = { next: plusJours(juste ? DELAI_OK : DELAI_KO), ok: (prev.ok || 0) + (juste ? 1 : 0), ko: (prev.ko || 0) + (juste ? 0 : 1), last: AUJ };
       ecrire("crpe-boites", ETAT);
@@ -283,7 +289,25 @@ function metroItem() {
   if (M.i >= M.items.length) return metroFin();
   const it = M.items[M.i];
   const entete = `<div class="bar"><i style="width:${(M.i / M.items.length) * 100}%"></i></div><span class="tag">${M.i + 1} / ${M.items.length}</span>`;
-  if (it.type === "carte") {
+  if (it.type === "carte" && it.choix) {
+    const c = it.c;
+    $app.innerHTML = `<div class="card">${entete}<span class="tag">${esc(MATIERES[c.matiere])}</span><span class="tag">${esc(c.groupe)}</span><span class="tag">🔤 QCM</span>
+      <div class="q">${esc(c.q)}</div>
+      ${it.choix.map((t, n) => `<button class="choix" data-k="${n}">${"ABCD"[n]}. ${esc(t)}</button>`).join("")}
+      <button class="choix" data-k="-1" style="color:var(--mute)">🤷 Je ne sais pas</button>
+      <div id="rep"></div>
+      <div class="row"><button class="btn sec" id="stop">Arrêter</button></div></div>`;
+    $app.querySelectorAll(".choix").forEach((b) => (b.onclick = () => {
+      const k = +b.dataset.k, juste = k === it.bonne;
+      $app.querySelectorAll(".choix").forEach((x) => { x.disabled = true; if (+x.dataset.k === it.bonne) x.classList.add("bon"); else if (+x.dataset.k === k) x.classList.add("faux"); });
+      noter(it, juste, "qcm"); juste ? M.ok++ : M.ko++;
+      document.getElementById("rep").innerHTML = `<p class="${juste ? "ok-t" : "ko-t"}" style="font-weight:600;margin:10px 0 0">${juste ? "✅ Bonne réponse" : k === -1 ? "📌 Voici la réponse :" : "❌ Pas tout à fait"}</p>
+        <div class="expl"><b>Réponse :</b> ${esc(it.choix[it.bonne])}${c.ex ? `<br><b>${c.gen ? "Explication" : "Exemple"} :</b> ${esc(c.ex)}` : ""}</div>${c.svg ? `<div style="max-width:220px;margin:6px auto;color:var(--ink)">${c.svg}</div>` : ""}
+        <p class="mute" style="margin:8px 0 0">Relis la réponse à voix haute : c'est elle qu'il faudra savoir redire sans les propositions.</p>
+        <div class="row"><button class="btn" id="next">Suivant</button></div>`;
+      document.getElementById("next").onclick = () => { M.i++; metroItem(); };
+    }));
+  } else if (it.type === "carte") {
     const c = it.c;
     $app.innerHTML = `<div class="card">${entete}<span class="tag">${esc(MATIERES[c.matiere])}</span><span class="tag">${esc(c.groupe)}</span>
       <div class="q">${esc(c.q)}</div>
@@ -342,33 +366,70 @@ function quizCreer(m, nom) {
   const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
   const autres = cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ).sort((a, b) => (ETAT[a.id].last || "").localeCompare(ETAT[b.id].last || ""));
   const choix = [...dues, ...neuves, ...autres].slice(0, 6);
-  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer([nom], 4).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true })) : [];
+  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer([nom], 4).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix })) : [];
   const q = { cartes: shuffle([...choix, ...gen]), fait: false, ok: 0, ko: 0 };
   quizEcrire(m, q);
   return q;
 }
+// Deux façons de faire les quiz (demande du 15/12/2026) : « réponse libre » (on répond de tête, puis
+// « je savais / à revoir ») et « QCM A-B-C-D » pour mémoriser avant de restituer à l'oral. Les fausses
+// propositions d'une carte sont les réponses d'autres cartes de la même partie (même type d'abord).
+function quizMode() { try { return localStorage.getItem("crpe-quiz-mode") === "qcm" ? "qcm" : "libre"; } catch (e) { return "libre"; } }
+function quizModeEcrire(v) { try { localStorage.setItem("crpe-quiz-mode", v); } catch (e) {} }
+function enQcm(c) {
+  if (c.choix && c.choix.length === 4) { const o = shuffle([0, 1, 2, 3]); return { type: "carte", c, choix: o.map((k) => String(c.choix[k])), bonne: o.indexOf(0) }; }
+  const vus = new Set([c.r]), faux = [];
+  const prendre = (l) => { for (const x of shuffle(l)) { if (faux.length >= 3) break; if (!vus.has(x.r)) { vus.add(x.r); faux.push(x.r); } } };
+  const memeMat = CARTES.filter((x) => x.matiere === c.matiere && x.id !== c.id && !x.gen);
+  prendre(memeMat.filter((x) => x.groupe === c.groupe && x.type === c.type));
+  prendre(memeMat.filter((x) => x.groupe === c.groupe));
+  prendre(memeMat.filter((x) => x.type === c.type));
+  prendre(memeMat);
+  const choix = shuffle([c.r, ...faux]);
+  return { type: "carte", c, choix, bonne: choix.indexOf(c.r) };
+}
+function preparer(cartes, mode = quizMode()) { return mode === "qcm" ? cartes.map(enQcm) : cartes.map((c) => ({ type: "carte", c })); }
+function modeHtml() {
+  const m = quizMode(), b = (v, t) => `<button class="btn ${m === v ? "" : "sec"}" data-mode="${v}">${t}</button>`;
+  return `<div class="card"><h2>Façon de répondre</h2><div class="row">${b("libre", "🗣️ Réponse libre")}${b("qcm", "🔤 QCM A-B-C-D")}</div>
+    <p class="mute" style="margin:8px 0 0">${m === "qcm" ? "QCM : 4 propositions, pour bien mémoriser. Une erreur fait revenir la carte demain ; une bonne réponse ne la met pas de côté : il faudra la redire en réponse libre." : "Réponse libre : tu réponds de tête ou à voix haute, puis tu compares avec la réponse attendue et tu dis honnêtement si tu savais."}</p></div>`;
+}
 function vueQuiz() {
-  $app.innerHTML = `<div class="card"><h2>🗂️ Quiz du jour</h2><p class="mute" style="margin:0">Un quiz par matière, au format de tes boîtes à questions : tu réponds dans ta tête (ou sur une feuille), tu regardes la réponse et l'exemple, puis « je savais » ou « à revoir ». 10 cartes chacun, dont 4 renouvelées au hasard.</p></div>
+  $app.innerHTML = `<div class="card"><h2>🗂️ Quiz du jour</h2><p class="mute" style="margin:0">Un quiz par matière, 10 cartes chacun dont 4 renouvelées au hasard. Deux façons de le faire : en QCM A-B-C-D pour bien retenir, puis en réponse libre pour savoir le redire à l'oral.</p></div>
+    ${modeHtml()}
     ${QUIZ_MATS.map(([m, ico, nom]) => { const q = quizLire(m); return `<div class="card"><h2>${ico} ${nom}</h2>
-      <p class="mute" style="margin:0 0 8px">${q && q.fait ? `✅ Fait aujourd'hui : ${q.ok} je savais · ${q.ko} à revoir` : q ? `En cours` : `10 cartes · 5 à 10 min`}</p>
-      <div class="row"><button class="btn ${q && q.fait ? "sec" : ""}" data-quiz="${m}">${q && q.fait ? "Refaire" : "Commencer"}</button></div></div>`; }).join("")}` + partiesHtml();
+      <p class="mute" style="margin:0 0 8px">${quizEtat(q)}</p>
+      <div class="row"><button class="btn ${q && q.res && q.res[quizMode()] ? "sec" : ""}" data-quiz="${m}">${q && q.res && q.res[quizMode()] ? "Refaire" : "Commencer"} ${quizMode() === "qcm" ? "en QCM" : "en réponse libre"}</button></div></div>`; }).join("")}` + partiesHtml();
+  $app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { quizModeEcrire(b.dataset.mode); vueQuiz(); }));
   $app.querySelectorAll("[data-partie]").forEach((b) => (b.onclick = () => { const [m, k] = b.dataset.partie.split(":"); partieLancer(m, +k); }));
   $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
     const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
     const q = quizLire(m) || quizCreer(m, nom);
-    M = { items: q.cartes.map((c) => ({ type: "carte", c })), i: 0, ok: 0, ko: 0, quiz: m };
+    M = { items: preparer(q.cartes), i: 0, ok: 0, ko: 0, quiz: m, mode: quizMode() };
     metroItem();
   }));
 }
+function quizEtat(q) {
+  if (!q) return "10 cartes · 5 à 10 min";
+  const r = q.res || (q.fait ? { libre: { ok: q.ok, ko: q.ko } } : {});
+  const t = [];
+  if (r.qcm) t.push(`🔤 QCM : ${r.qcm.ok} justes · ${r.qcm.ko} ratées`);
+  if (r.libre) t.push(`🗣️ Réponse libre : ${r.libre.ok} je savais · ${r.libre.ko} à revoir`);
+  return t.length ? "✅ Fait aujourd'hui — " + t.join(" · ") : "En cours";
+}
 function quizFin() {
   const q = quizLire(M.quiz) || { cartes: [] };
-  q.fait = true; q.ok = M.ok; q.ko = M.ko; quizEcrire(M.quiz, q);
+  q.res = q.res || (q.fait ? { libre: { ok: q.ok, ko: q.ko } } : {});
+  if (M.ok + M.ko > 0) { q.res[M.mode || "libre"] = { ok: M.ok, ko: M.ko }; q.fait = true; q.ok = M.ok; q.ko = M.ko; }
+  quizEcrire(M.quiz, q);
   const nom = QUIZ_MATS.find((x) => x[0] === M.quiz)[2];
   $app.innerHTML = `<div class="card"><h2>🗂️ Quiz ${nom} terminé</h2><p class="big" style="font-size:28px;margin:4px 0">✅ ${M.ok} · ❌ ${M.ko}</p>
-    <p class="mute">C'est enregistré : les cartes « à revoir » reviennent demain dans les boîtes.</p>
-    <div class="row"><button class="btn" id="qz">Autre matière</button><button class="btn sec" id="prog">Ma progression</button></div></div>`;
+    <p class="mute">${M.mode === "qcm" ? "C'est enregistré : les cartes ratées reviennent demain. Prochaine étape : le même quiz en réponse libre, pour le redire sans les propositions." : "C'est enregistré : les cartes « à revoir » reviennent demain dans les boîtes."}</p>
+    <div class="row">${M.mode === "qcm" ? `<button class="btn" id="oral">🗣️ Le refaire en réponse libre</button>` : ""}<button class="btn ${M.mode === "qcm" ? "sec" : ""}" id="qz">Autre matière</button><button class="btn sec" id="prog">Ma progression</button></div></div>`;
   document.getElementById("qz").onclick = () => aller("quiz");
   document.getElementById("prog").onclick = () => aller("progres");
+  const oral = document.getElementById("oral");
+  if (oral) oral.onclick = () => { M = { items: preparer(q.cartes, "libre"), i: 0, ok: 0, ko: 0, quiz: M.quiz, mode: "libre" }; metroItem(); };
 }
 
 // ---------- Quiz par partie (demande du 14/12/2026) ----------
@@ -426,7 +487,7 @@ function genParTheme(m, themes, n) {
     let q; try { q = gens[Math.floor(Math.random() * gens.length)](); } catch (e) { q = null; }
     if (!q || !themes.includes(q.theme) || vus.has(q.question)) continue;
     vus.add(q.question);
-    out.push({ id: `g-${Date.now().toString(36)}-${out.length}`, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true });
+    out.push({ id: `g-${Date.now().toString(36)}-${out.length}`, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix });
   }
   return out;
 }
@@ -440,7 +501,7 @@ function partieCreer(m, k) {
   return shuffle([...choix, ...gen]);
 }
 function partiesHtml() {
-  return `<div class="card"><h2>🎯 Quiz par partie</h2><p class="mute" style="margin:0">Une partie de la matière à la fois : les cartes de la partie + des questions nouvelles à chaque quiz. Idéal juste après avoir recopié une fiche.</p></div>
+  return `<div class="card"><h2>🎯 Quiz par partie</h2><p class="mute" style="margin:0">Une partie de la matière à la fois : les cartes de la partie + des questions nouvelles à chaque quiz. Idéal juste après avoir recopié une fiche. Même façon de répondre que ci-dessus (${quizMode() === "qcm" ? "QCM" : "réponse libre"}).</p></div>
     ${QUIZ_MATS.map(([m, ico, nom]) => `<div class="card"><details><summary style="font-weight:600;cursor:pointer">${ico} ${nom} — ${PARTIES[m].length} parties</summary>
       ${PARTIES[m].map(([titre, groupes], k) => {
         const cs = CARTES.filter((c) => c.matiere === m && groupes.includes(c.groupe));
@@ -451,7 +512,7 @@ function partiesHtml() {
       }).join("")}</details></div>`).join("")}`;
 }
 function partieLancer(m, k) {
-  M = { items: partieCreer(m, k).map((c) => ({ type: "carte", c })), i: 0, ok: 0, ko: 0, partie: [m, k] };
+  M = { items: preparer(partieCreer(m, k)), i: 0, ok: 0, ko: 0, partie: [m, k], mode: quizMode() };
   metroItem();
 }
 function partieFin() {
