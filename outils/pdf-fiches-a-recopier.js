@@ -1,5 +1,5 @@
 // Fiches à recopier à la main (demande de Clément du 14/12/2026) : toutes les notions des fiches de
-// maths (12 RAN), de français (8 fiches) et d'histoire-géo-EMC (5 fiches), chacune au format
+// maths (12 RAN), de français (8 fiches) et d'histoire-géo-EMC (14 fiches), chacune au format
 //   🔵 À retenir → 🟢 Exemple → 🔴 Piège → 👧 Pour un élève,
 // avec, à la fin de chaque fiche, les pièges classiques et un auto-test (réponses en bas de page).
 // Contenu : fiches existantes (outils/*-contenu.js) + compléments outils/fiches-a-recopier-ajouts.js.
@@ -11,7 +11,10 @@ const { RAN, DEFINITIONS } = require("./ran-maths-contenu");
 const { FICHES_FRANCAIS } = require("./fiches-francais-contenu");
 const { FICHES_HGEMC } = require("./fiches-hgemc-contenu");
 const { QUESTIONS_MATHS, FRANCAIS, HGEMC } = require("./boites-contenu");
-const { AJOUTS } = require("./fiches-a-recopier-ajouts");
+const { AJOUTS: AJOUTS_BASE } = require("./fiches-a-recopier-ajouts");
+const { ELEVE_HG_THEMES, CARTES_HG_THEMES } = require("./fiches-hg-themes-contenu");
+const AJOUTS = { ...AJOUTS_BASE };
+for (const [k, eleve] of Object.entries(ELEVE_HG_THEMES)) AJOUTS[k] = { ...(AJOUTS[k] || {}), eleve };
 const { CSS, insecables } = require("./fiches-style");
 
 function loadPlaywright() {
@@ -77,6 +80,8 @@ function questions(cle, f) {
     const d = DEFINITIONS.find((x) => x.n === f.n);
     return d ? trois(d.items.filter(([t]) => QUESTIONS_MATHS[t])).map(([t, def]) => ({ q: QUESTIONS_MATHS[t], r: def })) : [];
   }
+  // Fiches des thèmes d'histoire (HG-EMC 6 à 14) : auto-test tiré des cartes du thème.
+  if (cle === "h" && f.groupe) return trois(CARTES_HG_THEMES.filter(([g]) => g === f.groupe)).map(([, , q, r]) => ({ q, r }));
   const groupes = cle === "f"
     ? { 1: ["Classes de mots"], 2: ["Fonctions"], 3: ["Phrase"], 4: ["Verbe"], 5: ["Verbe"], 6: ["Accords"], 7: ["Lexique"], 8: ["Orthographe"] }
     : { 1: ["Histoire — démarche"], 2: ["Histoire — repères"], 3: ["Géographie"], 4: ["EMC"], 5: ["Histoire — démarche", "Histoire — repères"] };

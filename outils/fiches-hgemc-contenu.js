@@ -301,4 +301,7 @@ const FICHES_HGEMC = [
   },
 ];
 
+// Fiches 6 à 14 : une fiche de cours par thème d'histoire du cycle 3 (15/12/2026).
+FICHES_HGEMC.push(...require("./fiches-hg-themes-contenu").FICHES_HG_THEMES);
+
 module.exports = { FICHES_HGEMC };

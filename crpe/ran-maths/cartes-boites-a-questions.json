@@ -2645,5 +2645,662 @@
   "q": "La laïcité interdit-elle les religions ?",
   "r": "Non : elle garantit la liberté de croire ou de ne pas croire et la neutralité de l'État. Autre piège : réduire l'EMC à un cours sur les institutions (elle se vit aussi par des débats et des conseils).",
   "ex": "Loi de 1905 : séparation des Églises et de l'État."
+ },
+ {
+  "id": "h-qu-est-ce-qui-distingue-le-paleolithique-du-neolithique",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Notion",
+  "q": "Qu'est-ce qui distingue le Paléolithique du Néolithique ?",
+  "r": "Paléolithique : hommes nomades, chasseurs-cueilleurs, pierre taillée. Néolithique : agriculture, élevage, sédentarité (villages), poterie, pierre polie.",
+  "ex": "Lascaux (Paléolithique) ; menhirs de Carnac (Néolithique)."
+ },
+ {
+  "id": "h-quand-le-neolithique-arrive-t-il-sur-le-territoire-de-la-france-actuel",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Repère",
+  "q": "Quand le Néolithique arrive-t-il sur le territoire de la France actuelle ?",
+  "r": "Vers 6000 à 5000 av. J.-C., par des migrations de paysans venus du Proche-Orient par la Méditerranée et le Danube.",
+  "ex": "Les alignements de Carnac (Bretagne) datent du Néolithique."
+ },
+ {
+  "id": "h-qui-sont-les-gaulois",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Notion",
+  "q": "Qui sont les Gaulois ?",
+  "r": "Nom donné par les Romains aux peuples celtes de la Gaule : une soixantaine de peuples (Arvernes, Éduens, Parisii…), agriculteurs et artisans habiles, vivant parfois dans des villes fortifiées (oppida), avec des druides.",
+  "ex": "Vercingétorix est un chef arverne."
+ },
+ {
+  "id": "h-quand-et-par-qui-marseille-est-elle-fondee",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Repère",
+  "q": "Quand et par qui Marseille est-elle fondée ?",
+  "r": "Vers 600 av. J.-C., par des Grecs venus de Phocée (Asie Mineure) : c'est Massalia, comptoir de commerce.",
+  "ex": "Les Gaulois y achètent du vin et de l'huile."
+ },
+ {
+  "id": "h-quelles-sont-les-dates-de-la-conquete-de-la-gaule-par-cesar",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Repère",
+  "q": "Quelles sont les dates de la conquête de la Gaule par César ?",
+  "r": "De 58 à 51 av. J.-C. ; victoire décisive à Alésia en 52 av. J.-C. contre Vercingétorix.",
+  "ex": "Source : la <i>Guerre des Gaules</i>, écrite par César lui-même."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-romanisation-de-la-gaule",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Notion",
+  "q": "Qu'est-ce que la romanisation de la Gaule ?",
+  "r": "Adoption progressive par les Gaulois du mode de vie romain : villes, routes, aqueducs, latin, lois, dieux romains ; on parle alors de Gallo-Romains.",
+  "ex": "Pont du Gard, arènes de Nîmes, Lugdunum (Lyon) capitale des Gaules."
+ },
+ {
+  "id": "h-qui-est-charlemagne-et-que-se-passe-t-il-en-800",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Repère",
+  "q": "Qui est Charlemagne et que se passe-t-il en 800 ?",
+  "r": "Roi des Francs (dynastie carolingienne) depuis 768, il est couronné empereur à Rome par le pape le 25 décembre 800.",
+  "ex": "Il administre son empire grâce aux comtes et aux <i>missi dominici</i>."
+ },
+ {
+  "id": "h-pourquoi-eviter-nos-ancetres-les-gaulois-en-classe",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Avant la France",
+  "type": "Piège",
+  "q": "Pourquoi éviter « nos ancêtres les Gaulois » en classe ?",
+  "r": "C'est une formule du roman national du XIXe siècle : la population de la France est issue de nombreux peuples et migrations (Celtes, Grecs, Romains, Francs, etc.).",
+  "ex": "Préférer : « des peuples successifs ont vécu sur ce territoire »."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-societe-d-ordres",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Notion",
+  "q": "Qu'est-ce que la société d'ordres ?",
+  "r": "Organisation de la société en trois ordres : clergé (ceux qui prient), noblesse (ceux qui combattent), tiers état (ceux qui travaillent). Clergé et noblesse ont des privilèges.",
+  "ex": "Le tiers état représente plus de 95 % de la population."
+ },
+ {
+  "id": "h-qu-est-ce-qu-une-monarchie-de-droit-divin",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Notion",
+  "q": "Qu'est-ce qu'une monarchie de droit divin ?",
+  "r": "Le roi tient son pouvoir de Dieu ; il est sacré à Reims ; le pouvoir se transmet par héritage.",
+  "ex": "Le sacre de Louis XIV à Reims en 1654."
+ },
+ {
+  "id": "h-pourquoi-louis-ix-est-il-appele-le-roi-chretien",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Repère",
+  "q": "Pourquoi Louis IX est-il appelé « le roi chrétien » ?",
+  "r": "Roi très pieux (1226-1270) : il rend la justice, fait bâtir la Sainte-Chapelle, part deux fois en croisade et est canonisé en 1297 (Saint Louis).",
+  "ex": "Récit de Joinville : la justice sous le chêne de Vincennes."
+ },
+ {
+  "id": "h-pourquoi-francois-ier-est-il-associe-a-la-renaissance",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Repère",
+  "q": "Pourquoi François Ier est-il associé à la Renaissance ?",
+  "r": "Roi de 1515 à 1547, il protège les artistes (Léonard de Vinci), fait bâtir Chambord et impose le français dans les actes officiels (Villers-Cotterêts, 1539).",
+  "ex": "La <i>Joconde</i> est au Louvre parce qu'il l'a achetée."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-saint-barthelemy",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Repère",
+  "q": "Qu'est-ce que la Saint-Barthélemy ?",
+  "r": "Massacre de protestants à Paris le 24 août 1572, puis en province, pendant les guerres de Religion (1562-1598).",
+  "ex": "Ces guerres prennent fin avec l'édit de Nantes (1598)."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-monarchie-absolue",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Notion",
+  "q": "Qu'est-ce que la monarchie absolue ?",
+  "r": "Le roi concentre tous les pouvoirs (lois, gouvernement, justice, impôts, guerre) sans les partager ; il reste soumis à Dieu et aux lois fondamentales du royaume.",
+  "ex": "Louis XIV gouverne seul à partir de 1661."
+ },
+ {
+  "id": "h-que-montre-le-portrait-de-louis-xiv-par-rigaud-1701",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Document",
+  "q": "Que montre le portrait de Louis XIV par Rigaud (1701) ?",
+  "r": "Le roi en costume de sacre avec ses attributs (couronne, sceptre, main de justice, épée, manteau fleurdelisé) : une image de propagande qui affiche la monarchie absolue.",
+  "ex": "On le fait décrire aux élèves avant de l'interpréter."
+ },
+ {
+  "id": "h-que-se-passe-t-il-en-1682-et-en-1685-sous-louis-xiv",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Repère",
+  "q": "Que se passe-t-il en 1682 et en 1685 sous Louis XIV ?",
+  "r": "1682 : la cour s'installe à Versailles. 1685 : révocation de l'édit de Nantes (le protestantisme est interdit) et promulgation du Code noir.",
+  "ex": "Des milliers de protestants s'exilent après 1685."
+ },
+ {
+  "id": "h-louis-xiv-a-t-il-dit-l-etat-c-est-moi",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Temps des rois",
+  "type": "Piège",
+  "q": "Louis XIV a-t-il dit « L'État, c'est moi » ?",
+  "r": "Rien ne le prouve : c'est une phrase attribuée, comme « Paris vaut bien une messe » (Henri IV). On ne la présente pas comme une citation authentique.",
+  "ex": "Préférer des sources sûres : les <i>Mémoires</i> de Louis XIV, le portrait de Rigaud."
+ },
+ {
+  "id": "h-qui-sont-les-philosophes-des-lumieres-et-que-defendent-ils",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Notion",
+  "q": "Qui sont les philosophes des Lumières et que défendent-ils ?",
+  "r": "Montesquieu (séparation des pouvoirs), Voltaire (tolérance), Rousseau (souveraineté du peuple), Diderot (<i>Encyclopédie</i>) : ils défendent la raison, la liberté, l'égalité, et critiquent l'absolutisme.",
+  "ex": "Leurs idées inspirent la DDHC de 1789."
+ },
+ {
+  "id": "h-que-sont-les-cahiers-de-doleances",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Notion",
+  "q": "Que sont les cahiers de doléances ?",
+  "r": "Cahiers rédigés en 1789 dans tout le royaume, où les Français écrivent leurs plaintes et leurs vœux avant la réunion des États généraux.",
+  "ex": "« Que le tiers état ne paie plus seul la taille »."
+ },
+ {
+  "id": "h-que-se-passe-t-il-le-20-juin-1789",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Repère",
+  "q": "Que se passe-t-il le 20 juin 1789 ?",
+  "r": "Serment du Jeu de paume : les députés du tiers état jurent de ne pas se séparer avant d'avoir donné une constitution à la France.",
+  "ex": "Tableau (inachevé) de Jacques-Louis David."
+ },
+ {
+  "id": "h-que-se-passe-t-il-la-nuit-du-4-aout-1789",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Repère",
+  "q": "Que se passe-t-il la nuit du 4 août 1789 ?",
+  "r": "L'Assemblée nationale abolit les privilèges (droits seigneuriaux, privilèges fiscaux) : fin de la société d'ordres.",
+  "ex": "Tous les Français deviennent égaux devant l'impôt."
+ },
+ {
+  "id": "h-quand-louis-xvi-est-il-execute",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Repère",
+  "q": "Quand Louis XVI est-il exécuté ?",
+  "r": "Le 21 janvier 1793, guillotiné place de la Révolution (actuelle place de la Concorde), après un procès devant la Convention.",
+  "ex": "La République avait été proclamée en septembre 1792."
+ },
+ {
+  "id": "h-quelles-reformes-durables-napoleon-bonaparte-met-il-en-place",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Repère",
+  "q": "Quelles réformes durables Napoléon Bonaparte met-il en place ?",
+  "r": "Préfets (1800), Banque de France (1800), Concordat (1801), lycées et Légion d'honneur (1802), Code civil (1804).",
+  "ex": "Le Code civil garantit l'égalité devant la loi mais soumet la femme à son mari."
+ },
+ {
+  "id": "h-que-montre-i-le-sacre-de-napoleon-i-de-david",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Document",
+  "q": "Que montre <i>Le Sacre de Napoléon</i> de David ?",
+  "r": "Le 2 décembre 1804 à Notre-Dame, Napoléon couronne lui-même Joséphine devant le pape : il montre qu'il ne doit pas son pouvoir à l'Église.",
+  "ex": "Tableau de propagande commandé par Napoléon."
+ },
+ {
+  "id": "h-la-france-devient-elle-une-republique-en-1789",
+  "matiere": "hgemc",
+  "groupe": "CM1 · Révolution et Empire",
+  "type": "Piège",
+  "q": "La France devient-elle une République en 1789 ?",
+  "r": "Non : de 1789 à 1792 elle reste une monarchie (constitutionnelle à partir de 1791). La République est proclamée les 21-22 septembre 1792.",
+  "ex": "Louis XVI reste roi jusqu'au 10 août 1792."
+ },
+ {
+  "id": "h-que-se-passe-t-il-en-1848",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Que se passe-t-il en 1848 ?",
+  "r": "Révolution de février et IIe République : suffrage universel masculin ; abolition définitive de l'esclavage (décret du 27 avril 1848, Victor Schœlcher).",
+  "ex": "Fin de la monarchie de Juillet (Louis-Philippe)."
+ },
+ {
+  "id": "h-quand-et-dans-quelles-circonstances-la-iiie-republique-est-elle-procla",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Quand et dans quelles circonstances la IIIe République est-elle proclamée ?",
+  "r": "Le 4 septembre 1870, après la défaite de Sedan contre la Prusse et la capture de Napoléon III.",
+  "ex": "Gambetta la proclame à l'Hôtel de Ville de Paris."
+ },
+ {
+  "id": "h-quelles-sont-les-consequences-de-la-defaite-de-1870-1871",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Quelles sont les conséquences de la défaite de 1870-1871 ?",
+  "r": "Fin du Second Empire, Commune de Paris (mars-mai 1871) réprimée, annexion de l'Alsace et de la Moselle par l'Allemagne.",
+  "ex": "Sur les cartes de classe vers 1900, l'Alsace-Moselle est en violet."
+ },
+ {
+  "id": "h-quand-la-marseillaise-et-le-14-juillet-deviennent-ils-des-symboles-off",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Quand la Marseillaise et le 14 Juillet deviennent-ils des symboles officiels ?",
+  "r": "La Marseillaise devient hymne national en 1879, le 14 Juillet fête nationale en 1880.",
+  "ex": "1892 : la République fête ses cent ans."
+ },
+ {
+  "id": "h-pourquoi-appelle-t-on-les-instituteurs-les-hussards-noirs-de-la-republ",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Notion",
+  "q": "Pourquoi appelle-t-on les instituteurs les « hussards noirs de la République » ?",
+  "r": "Formés dans les écoles normales et vêtus de noir, ils diffusent les valeurs républicaines dans toute la France (expression de Charles Péguy).",
+  "ex": "Ils enseignent la morale et l'instruction civique."
+ },
+ {
+  "id": "h-quelles-grandes-libertes-la-iiie-republique-accorde-t-elle",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Quelles grandes libertés la IIIe République accorde-t-elle ?",
+  "r": "Liberté de réunion et de la presse (1881), liberté syndicale (1884), liberté d'association (1901), séparation des Églises et de l'État (1905).",
+  "ex": "La loi sur la presse du 29 juillet 1881 est toujours en vigueur."
+ },
+ {
+  "id": "h-quand-les-femmes-votent-elles-pour-la-premiere-fois-en-france",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Repère",
+  "q": "Quand les femmes votent-elles pour la première fois en France ?",
+  "r": "Droit accordé par l'ordonnance du 21 avril 1944 ; premier vote aux municipales du 29 avril 1945.",
+  "ex": "Hubertine Auclert militait pour ce droit dès la fin du XIXe siècle."
+ },
+ {
+  "id": "h-le-suffrage-de-1848-est-il-vraiment-universel",
+  "matiere": "hgemc",
+  "groupe": "CM2 · République",
+  "type": "Piège",
+  "q": "Le suffrage de 1848 est-il vraiment universel ?",
+  "r": "Non : il est seulement masculin. Le suffrage ne devient réellement universel qu'avec le vote des femmes (1944).",
+  "ex": "On dit « suffrage universel masculin »."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-revolution-industrielle",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Notion",
+  "q": "Qu'est-ce que la révolution industrielle ?",
+  "r": "Passage d'une économie agricole et artisanale à une économie dominée par l'industrie (usines, machines, production de masse), grâce à de nouvelles énergies.",
+  "ex": "En France, surtout à partir des années 1830-1850."
+ },
+ {
+  "id": "h-quelles-energies-et-machines-caracterisent-les-deux-ages-de-l-industri",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Notion",
+  "q": "Quelles énergies et machines caractérisent les deux âges de l'industrie ?",
+  "r": "Première industrialisation : charbon et machine à vapeur (textile, métallurgie, chemin de fer). Seconde (fin XIXe) : électricité, pétrole, moteur à explosion.",
+  "ex": "Le Creusot (charbon, acier) ; l'automobile au début du XXe s."
+ },
+ {
+  "id": "h-que-dit-la-loi-de-1841",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Repère",
+  "q": "Que dit la loi de 1841 ?",
+  "r": "Elle interdit le travail des enfants de moins de 8 ans dans les manufactures (et limite la durée de travail des 8-12 ans).",
+  "ex": "Les lois de 1874 et 1892 relèvent l'âge à 12 puis 13 ans."
+ },
+ {
+  "id": "h-quelles-lois-ameliorent-la-condition-ouvriere-entre-1864-et-1919",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Repère",
+  "q": "Quelles lois améliorent la condition ouvrière entre 1864 et 1919 ?",
+  "r": "Droit de grève (1864), syndicats autorisés (1884), repos hebdomadaire (1906), journée de 8 heures (1919).",
+  "ex": "La loi Waldeck-Rousseau de 1884 autorise les syndicats."
+ },
+ {
+  "id": "h-qu-est-ce-que-l-exode-rural",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Notion",
+  "q": "Qu'est-ce que l'exode rural ?",
+  "r": "Départ des habitants des campagnes vers les villes pour y trouver du travail, notamment dans l'industrie.",
+  "ex": "Il fait grandir les villes industrielles (urbanisation)."
+ },
+ {
+  "id": "h-qu-est-ce-qu-un-grand-magasin-et-pourquoi-est-ce-un-symbole-de-l-age-i",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Notion",
+  "q": "Qu'est-ce qu'un grand magasin et pourquoi est-ce un symbole de l'âge industriel ?",
+  "r": "Magasin de grande taille qui vend en masse des produits fabriqués en série, à prix affichés, avec de nombreux employés.",
+  "ex": "Le Bon Marché (Boucicaut, 1852) ; <i>Au Bonheur des Dames</i> de Zola (1883)."
+ },
+ {
+  "id": "h-quand-la-population-urbaine-depasse-t-elle-la-population-rurale-en-fra",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Repère",
+  "q": "Quand la population urbaine dépasse-t-elle la population rurale en France ?",
+  "r": "En 1931 : la France est restée longtemps un pays majoritairement rural.",
+  "ex": "Le monde rural fait partie du thème au programme."
+ },
+ {
+  "id": "h-au-xixe-siecle-la-plupart-des-francais-travaillent-ils-a-l-usine",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Âge industriel",
+  "type": "Piège",
+  "q": "Au XIXe siècle, la plupart des Français travaillent-ils à l'usine ?",
+  "r": "Non : la France reste longtemps rurale et l'artisanat (ateliers) reste très important ; l'industrialisation française est plus lente que celle de l'Angleterre.",
+  "ex": "Population urbaine majoritaire seulement en 1931."
+ },
+ {
+  "id": "h-qu-est-ce-qu-une-guerre-totale",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Notion",
+  "q": "Qu'est-ce qu'une guerre totale ?",
+  "r": "Guerre qui mobilise toute la société : soldats, économie (usines d'armement), femmes, enfants, colonies, propagande.",
+  "ex": "Les « munitionnettes » fabriquent des obus en 1914-1918."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-bataille-de-verdun",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Repère",
+  "q": "Qu'est-ce que la bataille de Verdun ?",
+  "r": "Bataille de février à décembre 1916 entre Français et Allemands, symbole de la violence de la Première Guerre mondiale (environ 300 000 morts).",
+  "ex": "Mitterrand et Kohl s'y donnent la main en 1984."
+ },
+ {
+  "id": "h-que-se-passe-t-il-le-11-novembre-1918",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Repère",
+  "q": "Que se passe-t-il le 11 novembre 1918 ?",
+  "r": "Signature de l'armistice : fin des combats de la Première Guerre mondiale. La paix est signée au traité de Versailles (28 juin 1919).",
+  "ex": "Environ 1,4 million de soldats français sont morts."
+ },
+ {
+  "id": "h-qu-est-ce-que-le-regime-de-vichy",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Notion",
+  "q": "Qu'est-ce que le régime de Vichy ?",
+  "r": "Régime autoritaire dirigé par le maréchal Pétain après la défaite de 1940 ; il collabore avec l'Allemagne nazie et participe à la persécution des Juifs.",
+  "ex": "Rafle du Vél' d'Hiv (16-17 juillet 1942)."
+ },
+ {
+  "id": "h-qu-est-ce-que-l-appel-du-18-juin-1940",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Repère",
+  "q": "Qu'est-ce que l'appel du 18 juin 1940 ?",
+  "r": "Appel lancé par le général de Gaulle depuis Londres, à la BBC, pour continuer le combat contre l'Allemagne : début de la France libre.",
+  "ex": "« La France a perdu une bataille ! Mais la France n'a pas perdu la guerre ! » (affiche)."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-shoah",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Notion",
+  "q": "Qu'est-ce que la Shoah ?",
+  "r": "Génocide des Juifs d'Europe organisé par les nazis pendant la Seconde Guerre mondiale : environ 6 millions de morts.",
+  "ex": "Les enfants d'Izieu, déportés le 6 avril 1944."
+ },
+ {
+  "id": "h-quelles-sont-les-grandes-etapes-de-la-construction-europeenne",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Repère",
+  "q": "Quelles sont les grandes étapes de la construction européenne ?",
+  "r": "Déclaration Schuman (1950), CECA (1951), traités de Rome (1957, CEE à 6), Parlement élu (1979), Maastricht (1992, UE), euro (1999-2002).",
+  "ex": "27 États membres aujourd'hui."
+ },
+ {
+  "id": "h-union-europeenne-zone-euro-et-espace-schengen-est-ce-la-meme-chose",
+  "matiere": "hgemc",
+  "groupe": "CM2 · Guerres mondiales et UE",
+  "type": "Piège",
+  "q": "Union européenne, zone euro et espace Schengen, est-ce la même chose ?",
+  "r": "Non : l'UE compte 27 États ; la zone euro 21 (Bulgarie en 2026) ; l'espace Schengen inclut aussi des pays hors UE (Suisse, Norvège).",
+  "ex": "La Suisse est dans Schengen mais pas dans l'UE."
+ },
+ {
+  "id": "h-ou-et-quand-apparait-homo-sapiens",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Repère",
+  "q": "Où et quand apparaît Homo sapiens ?",
+  "r": "En Afrique, il y a environ 300 000 ans (fossiles de Jebel Irhoud, au Maroc) ; il peuple ensuite tous les continents.",
+  "ex": "Arrivée en Europe il y a environ 45 000 ans."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-revolution-neolithique",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Notion",
+  "q": "Qu'est-ce que la « révolution » néolithique ?",
+  "r": "Passage de la chasse-cueillette à l'agriculture et à l'élevage, qui rend les hommes sédentaires ; elle commence vers -10 000 / -9000 dans le Croissant fertile.",
+  "ex": "Çatal Höyük (Turquie), village néolithique."
+ },
+ {
+  "id": "h-pourquoi-le-programme-met-il-revolution-neolithique-entre-guillemets",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Notion",
+  "q": "Pourquoi le programme met-il « révolution » néolithique entre guillemets ?",
+  "r": "Parce que ce changement ne fut pas brutal : il s'est étalé sur des millénaires et s'est produit dans plusieurs foyers indépendants.",
+  "ex": "Chine, Amérique, Afrique, Nouvelle-Guinée."
+ },
+ {
+  "id": "h-qu-est-ce-que-le-croissant-fertile",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Notion",
+  "q": "Qu'est-ce que le Croissant fertile ?",
+  "r": "Région du Proche-Orient en forme d'arc (de l'Égypte à la Mésopotamie) où apparaissent très tôt l'agriculture, l'élevage, les villes et l'écriture.",
+  "ex": "Blé et orge y sont domestiqués."
+ },
+ {
+  "id": "h-ou-et-quand-apparaissent-les-premieres-ecritures",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Repère",
+  "q": "Où et quand apparaissent les premières écritures ?",
+  "r": "En Mésopotamie (cunéiforme, sur tablettes d'argile, vers -3300) et en Égypte (hiéroglyphes, vers -3200).",
+  "ex": "Uruk, cité-État de Sumer."
+ },
+ {
+  "id": "h-qu-est-ce-qu-un-etat-dans-l-antiquite",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Notion",
+  "q": "Qu'est-ce qu'un État dans l'Antiquité ?",
+  "r": "Organisation politique qui exerce son autorité sur un territoire et une population : un roi, des fonctionnaires (scribes), des lois, des impôts, une armée.",
+  "ex": "L'Égypte unifiée sous un pharaon vers -3100."
+ },
+ {
+  "id": "h-qu-est-ce-que-le-code-de-hammurabi",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Document",
+  "q": "Qu'est-ce que le code de Hammurabi ?",
+  "r": "Recueil de lois gravé sur une stèle par le roi de Babylone Hammurabi, vers -1750 : l'un des plus anciens textes de lois connus.",
+  "ex": "Conservé au Louvre."
+ },
+ {
+  "id": "h-l-homme-descend-il-du-singe",
+  "matiere": "hgemc",
+  "groupe": "6e · Humanité et migrations",
+  "type": "Piège",
+  "q": "L'homme descend-il du singe ?",
+  "r": "Non : l'homme et les grands singes actuels (chimpanzés) ont un ancêtre commun ; ce sont des cousins, pas des ancêtres.",
+  "ex": "Lucy (australopithèque) est une cousine éloignée."
+ },
+ {
+  "id": "h-qu-est-ce-qu-une-cite-grecque",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Notion",
+  "q": "Qu'est-ce qu'une cité grecque ?",
+  "r": "Communauté de citoyens indépendante (polis), avec une ville, un territoire, ses lois et ses dieux protecteurs.",
+  "ex": "Athènes, Sparte, Corinthe."
+ },
+ {
+  "id": "h-qu-est-ce-qui-unit-les-grecs-malgre-leurs-cites-independantes",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Notion",
+  "q": "Qu'est-ce qui unit les Grecs malgré leurs cités indépendantes ?",
+  "r": "La langue, les dieux (polythéisme), les sanctuaires (Delphes, Olympie), les Jeux olympiques et les récits d'Homère.",
+  "ex": "Les premiers Jeux olympiques datent de -776."
+ },
+ {
+  "id": "h-qui-est-citoyen-dans-la-democratie-athenienne",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Notion",
+  "q": "Qui est citoyen dans la démocratie athénienne ?",
+  "r": "Les hommes libres nés de parents athéniens. Sont exclus : les femmes, les métèques (étrangers) et les esclaves.",
+  "ex": "Ils votent les lois à l'Ecclésia, sur la Pnyx."
+ },
+ {
+  "id": "h-qui-sont-clisthene-et-pericles",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Repère",
+  "q": "Qui sont Clisthène et Périclès ?",
+  "r": "Clisthène fonde la démocratie athénienne par ses réformes (-508/-507) ; Périclès la dirige à son apogée au Ve siècle av. J.-C.",
+  "ex": "Construction du Parthénon sous Périclès."
+ },
+ {
+  "id": "h-que-raconte-le-mythe-de-la-fondation-de-rome",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Notion",
+  "q": "Que raconte le mythe de la fondation de Rome ?",
+  "r": "Les jumeaux Romulus et Rémus, nourris par une louve, fondent Rome ; Romulus tue Rémus et devient le premier roi, en 753 av. J.-C. selon la tradition.",
+  "ex": "L'archéologie montre des villages sur le Palatin au VIIIe s. av. J.-C."
+ },
+ {
+  "id": "h-quelle-difference-entre-polytheisme-et-monotheisme",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Notion",
+  "q": "Quelle différence entre polythéisme et monothéisme ?",
+  "r": "Polythéisme : croyance en plusieurs dieux (Grecs, Romains). Monothéisme : croyance en un dieu unique (Hébreux, puis chrétiens et musulmans).",
+  "ex": "Zeus et Athéna (polythéisme) ; Yahvé (monothéisme)."
+ },
+ {
+  "id": "h-que-se-passe-t-il-en-587-586-pour-les-hebreux",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Repère",
+  "q": "Que se passe-t-il en -587/-586 pour les Hébreux ?",
+  "r": "Le roi de Babylone Nabuchodonosor détruit le Temple de Jérusalem et déporte une partie des habitants : c'est l'Exil à Babylone.",
+  "ex": "Le monothéisme juif s'affirme dans ce contexte."
+ },
+ {
+  "id": "h-peut-on-ecrire-rome-a-ete-fondee-par-romulus",
+  "matiere": "hgemc",
+  "groupe": "6e · Méditerranée antique",
+  "type": "Piège",
+  "q": "Peut-on écrire « Rome a été fondée par Romulus » ?",
+  "r": "Non, pas comme un fait : c'est un mythe. On écrit « selon la légende » et on le confronte aux sources archéologiques.",
+  "ex": "Tableau « légende / ce que montrent les fouilles »."
+ },
+ {
+  "id": "h-qui-est-le-premier-empereur-romain-et-quand",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Repère",
+  "q": "Qui est le premier empereur romain et quand ?",
+  "r": "Auguste, en 27 av. J.-C. : il concentre les pouvoirs tout en conservant les apparences de la République.",
+  "ex": "Statue d'Auguste de Prima Porta."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-paix-romaine-pax-romana",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Notion",
+  "q": "Qu'est-ce que la paix romaine (pax romana) ?",
+  "r": "Longue période de paix relative à l'intérieur de l'Empire (Ier-IIe s.), protégée aux frontières par le limes.",
+  "ex": "Le mur d'Hadrien en Bretagne (Grande-Bretagne actuelle)."
+ },
+ {
+  "id": "h-qu-est-ce-que-le-limes",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Notion",
+  "q": "Qu'est-ce que le limes ?",
+  "r": "Ensemble des fortifications, camps et routes qui protègent les frontières de l'Empire romain.",
+  "ex": "Mur d'Hadrien ; camps de légions sur le Rhin."
+ },
+ {
+  "id": "h-qu-est-ce-que-l-edit-de-caracalla-212",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Repère",
+  "q": "Qu'est-ce que l'édit de Caracalla (212) ?",
+  "r": "Décision de l'empereur Caracalla d'accorder la citoyenneté romaine à tous les hommes libres de l'Empire.",
+  "ex": "Avant 212, beaucoup d'habitants des provinces n'étaient pas citoyens."
+ },
+ {
+  "id": "h-quels-batiments-trouve-t-on-dans-une-ville-romaine",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Notion",
+  "q": "Quels bâtiments trouve-t-on dans une ville romaine ?",
+  "r": "Forum (place publique), temples, thermes (bains), amphithéâtre (combats), théâtre, aqueduc, rues en damier.",
+  "ex": "Nîmes : Maison carrée, arènes, pont du Gard."
+ },
+ {
+  "id": "h-que-decident-l-edit-de-milan-313-et-l-annee-380-pour-les-chretiens",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Repère",
+  "q": "Que décident l'édit de Milan (313) et l'année 380 pour les chrétiens ?",
+  "r": "313 : Constantin accorde la liberté de culte aux chrétiens. 380 : Théodose fait du christianisme la religion officielle de l'Empire.",
+  "ex": "Avant, persécutions ponctuelles (Néron en 64, Blandine à Lyon en 177)."
+ },
+ {
+  "id": "h-qu-est-ce-que-la-route-de-la-soie",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Notion",
+  "q": "Qu'est-ce que la route de la soie ?",
+  "r": "Ensemble de routes reliant la Chine des Han à la Méditerranée, par lesquelles circulent soie, épices et idées, d'intermédiaire en intermédiaire.",
+  "ex": "Une ambassade « romaine » est mentionnée en Chine en 166."
+ },
+ {
+  "id": "h-la-paix-romaine-signifie-t-elle-qu-il-n-y-a-plus-de-guerre",
+  "matiere": "hgemc",
+  "groupe": "6e · Empire romain",
+  "type": "Piège",
+  "q": "La paix romaine signifie-t-elle qu'il n'y a plus de guerre ?",
+  "r": "Non : c'est la paix à l'intérieur de l'Empire ; les frontières sont défendues et il y a des révoltes.",
+  "ex": "Grande révolte de Judée (66-73), Temple de Jérusalem détruit en 70."
  }
 ]
