@@ -312,6 +312,7 @@ function metroItem() {
     const c = it.c;
     $app.innerHTML = `<div class="card">${entete}<span class="tag">${esc(MATIERES[c.matiere])}</span><span class="tag">${esc(c.groupe)}</span>
       <div class="q">${esc(c.q)}</div>
+      ${propositions(it) ? `<ol type="A" style="margin:6px 0 0;padding-left:28px">${propositions(it).map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
       <p class="mute">Réponds dans ta tête (ou à voix haute), puis regarde.</p>
       <div id="rep"></div>
       <div class="row" id="act"><button class="btn" id="voir">Voir la réponse</button></div>
@@ -388,6 +389,16 @@ function enQcm(c) {
   prendre(memeMat);
   const choix = shuffle([c.r, ...faux]);
   return { type: "carte", c, choix, bonne: choix.indexOf(c.r) };
+}
+// Réponse libre et mode voiture : une question qui renvoie à une liste (« Lequel est un nombre premier ? »,
+// « Quelle fraction est la plus grande ? »…) n'a pas de sens sans ses propositions : on les montre (et on les lit),
+// sans boutons, avant de répondre de tête (signalé par Clément le 15/12/2026).
+const BESOIN_LISTE = /\blequel|\blaquelle|\blesquel|\bde ces\b|\bparmi\b|quelle (fraction|phrase|proposition|affirmation|écriture)|le plus (petit|grand)|la plus (petite|grande)|plus ancien|plus récent|ci-dessous|suivant(e)?s\b/i;
+function propositions(it) {
+  const c = it.c;
+  if (!c || !Array.isArray(c.choix) || c.choix.length < 2 || !BESOIN_LISTE.test(c.q)) return null;
+  if (!it.props) it.props = shuffle([...c.choix]);
+  return it.props;
 }
 function preparer(cartes, mode = quizMode()) { return mode === "qcm" ? cartes.map(enQcm) : cartes.map((c) => ({ type: "carte", c })); }
 function modeHtml() {
@@ -665,11 +676,13 @@ async function lancerVoiture(c) {
     const aff = (t) => { const e = document.getElementById("vt"); if (e) e.innerHTML = t; };
     if (it.type === "carte") {
       const k = it.c;
-      aff(`<b>${esc(k.q)}</b>`);
+      const props = propositions(it), qAff = `<b>${esc(k.q)}</b>${props ? `<ol type="A" style="margin:6px 0 0;padding-left:28px;text-align:left">${props.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}`;
+      aff(qAff);
       await dire("Question. " + k.q);
-      if (!s.saut) { aff(`<b>${esc(k.q)}</b><p class="mute">🎙️ Réponds à voix haute…</p>`); await attendre(s.pause * 1000); }
+      for (let n = 0; props && n < props.length && !s.saut; n++) await dire(`${"ABCD"[n]} : ${props[n]}.`);
+      if (!s.saut) { aff(`${qAff}<p class="mute">🎙️ Réponds à voix haute…</p>`); await attendre(s.pause * 1000); }
       if (!s.actif) break;
-      aff(`<b>${esc(k.q)}</b><div class="expl">${esc(k.r)}${k.ex ? `<br><b>Exemple :</b> ${esc(k.ex)}` : ""}</div>`);
+      aff(`${qAff}<div class="expl">${esc(k.r)}${k.ex ? `<br><b>Exemple :</b> ${esc(k.ex)}` : ""}</div>`);
       if (!s.saut) { await dire("Réponse. " + k.r); if (k.ex && !s.saut) await dire("Exemple. " + k.ex); }
       let juste = null;
       if (s.micro && SR && !s.saut) { await dire("Tu savais ? Dis je savais, ou à revoir."); juste = ouiNon(await ecouter(5000)); if (juste !== null) await dire(juste ? "Noté, dans 7 jours." : "Noté, à revoir demain."); }
