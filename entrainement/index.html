@@ -62,6 +62,7 @@ details summary{cursor:pointer;color:var(--acc2)}
     <button data-v="metro">🚇 Métro (écrit)</button>
     <button data-v="voiture">🚗 Voiture (oral)</button>
     <button data-v="progres">📊 Progression</button>
+    <button data-v="acadomia">🎓 Acadomia</button>
   </nav>
   <div id="app"><p class="mute">Chargement…</p></div>
 </main>
@@ -391,7 +392,7 @@ function enQcm(c) {
 function preparer(cartes, mode = quizMode()) { return mode === "qcm" ? cartes.map(enQcm) : cartes.map((c) => ({ type: "carte", c })); }
 function modeHtml() {
   const m = quizMode(), b = (v, t) => `<button class="btn ${m === v ? "" : "sec"}" data-mode="${v}">${t}</button>`;
-  return `<div class="card"><h2>Façon de répondre</h2><div class="row">${b("libre", "🗣️ Réponse libre")}${b("qcm", "🔤 QCM A-B-C-D")}</div>
+  return `<div class="card"><h2>Façon de répondre <small class="mute" style="font-weight:400">(par défaut, et pour les quiz par partie)</small></h2><div class="row">${b("libre", "🗣️ Réponse libre")}${b("qcm", "🔤 QCM A-B-C-D")}</div>
     <p class="mute" style="margin:8px 0 0">${m === "qcm" ? "QCM : 4 propositions, pour bien mémoriser. Une erreur fait revenir la carte demain ; une bonne réponse ne la met pas de côté : il faudra la redire en réponse libre." : "Réponse libre : tu réponds de tête ou à voix haute, puis tu compares avec la réponse attendue et tu dis honnêtement si tu savais."}</p></div>`;
 }
 function vueQuiz() {
@@ -399,11 +400,12 @@ function vueQuiz() {
     ${modeHtml()}
     ${QUIZ_MATS.map(([m, ico, nom]) => { const q = quizLire(m); return `<div class="card"><h2>${ico} ${nom}</h2>
       <p class="mute" style="margin:0 0 8px">${quizEtat(q)}</p>
-      <div class="row"><button class="btn ${q && q.res && q.res[quizMode()] ? "sec" : ""}" data-quiz="${m}">${q && q.res && q.res[quizMode()] ? "Refaire" : "Commencer"} ${quizMode() === "qcm" ? "en QCM" : "en réponse libre"}</button></div></div>`; }).join("")}` + partiesHtml();
+      <div class="row"><button class="btn ${quizMode() === "qcm" ? "" : "sec"}" data-quiz="${m}" data-qm="qcm">🔤 ${q && q.res && q.res.qcm ? "Refaire en QCM" : "En QCM"}</button><button class="btn ${quizMode() === "libre" ? "" : "sec"}" data-quiz="${m}" data-qm="libre">🗣️ ${q && q.res && q.res.libre ? "Refaire en libre" : "En réponse libre"}</button></div></div>`; }).join("")}` + partiesHtml();
   $app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { quizModeEcrire(b.dataset.mode); vueQuiz(); }));
   $app.querySelectorAll("[data-partie]").forEach((b) => (b.onclick = () => { const [m, k] = b.dataset.partie.split(":"); partieLancer(m, +k); }));
   $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
     const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
+    if (b.dataset.qm) quizModeEcrire(b.dataset.qm);
     const q = quizLire(m) || quizCreer(m, nom);
     M = { items: preparer(q.cartes), i: 0, ok: 0, ko: 0, quiz: m, mode: quizMode() };
     metroItem();
@@ -738,11 +740,17 @@ function vueProgres() {
     ${DIAG.passages.length > 1 ? `<div class="card"><h2>Diagnostics</h2>${DIAG.passages.map((p) => `<div class="stat"><span>${new Date(p.date).toLocaleDateString("fr-FR")}</span><span>${p.score}/${p.total}</span></div>`).join("")}</div>` : ""}`;
 }
 
+// ---------- Entretien Acadomia (déplacé ici le 15/12/2026 : « c'est la même chose qu'on révise ») ----------
+function vueAcadomia() {
+  $app.innerHTML = `<p class="mute" style="margin:0 0 8px">Entretien Acadomia · <a href="../Acadomia/index.html" target="_blank" style="color:var(--acc2)">ouvrir en plein écran ↗</a></p>
+    <iframe src="../Acadomia/index.html" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
+}
+
 // ---------- Navigation ----------
 function aller(v) {
   if (V && v !== "voiture") stopVoiture();
   document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-  ({ jour: vueJour, quiz: vueQuiz, metro: vueMetro, voiture: vueVoiture, progres: vueProgres })[v]();
+  ({ jour: vueJour, quiz: vueQuiz, metro: vueMetro, voiture: vueVoiture, progres: vueProgres, acadomia: vueAcadomia })[v]();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => aller(b.dataset.v)));
@@ -761,7 +769,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
     RANS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     const v = new URLSearchParams(location.search).get("vue");
     enAttenteHorsLigne(null, false).forEach(pousser);
-    aller(["jour", "metro", "voiture", "progres"].includes(v) ? v : "jour");
+    aller(["jour", "quiz", "metro", "voiture", "progres", "acadomia"].includes(v) ? v : "jour");
   } catch (e) { $app.innerHTML = `<p class="ko-t">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
 })();
 </script>

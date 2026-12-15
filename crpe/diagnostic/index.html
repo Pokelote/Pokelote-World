@@ -125,6 +125,54 @@ function aide(q, juste) {
     : `<div class="expl"><b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>${esc(q.explication)}</div>${blocs}`;
 }
 
+// « Où j'en suis » (demande du 15/12/2026 : « j'ai fait mes diagnostics mais je n'arrive pas à trouver
+// où voir où j'en suis ») : bilan cumulé de tous les diagnostics et séries (sauf passages ignorés) et des
+// QCM de l'appli Entraînement, par matière puis par thème, du plus fragile au plus solide, + l'historique.
+let LOGE = { log: [] };
+const ONGLETS = `<div class="row" style="margin:0 0 14px"><button class="btn" data-ong="bilan">📊 Où j'en suis</button><button class="btn sec" data-ong="tests">📝 Passer un test</button></div>`;
+function brancherOnglets(actif) {
+  $app.querySelectorAll("[data-ong]").forEach((b) => { b.classList.toggle("sec", b.dataset.ong !== actif); b.onclick = () => (b.dataset.ong === "bilan" ? bilan() : accueil()); });
+}
+function niv(p) { return p >= 0.8 ? ["🟢", "Acquis", "ok"] : p >= 0.5 ? ["🟠", "À consolider", ""] : ["🔴", "À reprendre", "ko"]; }
+function jaugeD(p) { const c = p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--warn)" : "var(--ko)"; return `<span style="display:inline-block;width:70px;height:8px;background:#0f1828;border-radius:4px;overflow:hidden;vertical-align:middle"><i style="display:block;height:100%;width:${Math.round(p * 100)}%;background:${c}"></i></span>`; }
+function bilan() {
+  const th = {}, add = (t, vus, justes, d) => { if (!B.themes[t]) return; const x = (th[t] = th[t] || { vus: 0, justes: 0, der: "" }); x.vus += vus; x.justes += justes; if (d > x.der) x.der = d; };
+  const passages = D.passages.filter((p) => !p.ignore);
+  passages.forEach((p) => Object.entries(p.parTheme || {}).forEach(([t, v]) => add(t, v.vus, v.justes, p.date)));
+  const qcm = (LOGE.log || []).filter((l) => l.src === "qcm" && l.juste !== null && l.juste !== undefined);
+  qcm.forEach((l) => add(l.theme, 1, l.juste ? 1 : 0, l.d));
+  const parM = {};
+  Object.entries(th).forEach(([t, v]) => { const m = B.themes[t].matiere || "Autre"; const x = (parM[m] = parM[m] || { vus: 0, justes: 0, themes: [] }); x.vus += v.vus; x.justes += v.justes; x.themes.push([t, v]); });
+  const tot = Object.values(parM).reduce((a, m) => [a[0] + m.justes, a[1] + m.vus], [0, 0]);
+  const fragiles = Object.entries(th).filter(([, v]) => v.vus >= 2).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus || b[1].vus - a[1].vus).filter(([, v]) => v.justes / v.vus < 0.8).slice(0, 6);
+  const ligne = ([t, v]) => { const p = v.justes / v.vus, [ico, lab, c] = niv(p); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)">
+      <span>${ico} ${esc(B.themes[t].label)}<br><small class="mute">${lab} · vu le ${new Date(v.der).toLocaleDateString("fr-FR")}</small></span>
+      <span style="white-space:nowrap">${jaugeD(p)} <b class="${c}">${v.justes}/${v.vus}</b></span></div>`; };
+  const noms = { complet: "Diagnostic complet", express: "Diagnostic express" };
+  $app.innerHTML = `
+    <h1>🩺 Diagnostic CRPE</h1>
+    <p class="sub">Maths, français, histoire-géo-EMC, didactique</p>
+    ${ONGLETS}
+    ${!tot[1] ? `<div class="card"><p style="margin:0">Pas encore de résultat. Lance un diagnostic dans « Passer un test ».</p></div>` : `
+    <div class="card" style="text-align:center"><p class="mute" style="margin:0">Toutes tes réponses : ${passages.length} diagnostic${passages.length > 1 ? "s" : ""} et séries + ${qcm.length} QCM de l'appli Entraînement</p>
+      <div class="big">${Math.round((tot[0] / tot[1]) * 100)} %</div><p class="mute" style="margin:0">${tot[0]} bonnes réponses sur ${tot[1]}</p></div>
+    <div class="card"><h2>🎯 À reprendre en priorité</h2>
+      ${fragiles.length ? fragiles.map(ligne).join("") : `<p class="mute" style="margin:0">Aucun thème sous 80 % : bravo !</p>`}
+      <p class="mute" style="margin:10px 0 0">Recopie la partie de fiche correspondante, fais des exemples (<a href="../exemples/" target="_blank" style="color:var(--acc)">page Exemples</a>), puis le quiz de la partie (appli Entraînement → Quiz du jour → Quiz par partie).</p></div>
+    <div class="card"><h2>Par matière</h2>
+      ${ORDRE.filter((m) => parM[m]).map((m) => { const x = parM[m], p = x.justes / x.vus; return `<details style="border-bottom:1px solid var(--line);padding:8px 0">
+        <summary style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(m)}</b><span style="white-space:nowrap">${jaugeD(p)} ${Math.round(p * 100)} % <small class="mute">(${x.justes}/${x.vus})</small></span></summary>
+        ${x.themes.sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(ligne).join("")}</details>`; }).join("")}
+      <p class="mute" style="margin:10px 0 0">🔴 moins de 50 % · 🟠 50 à 79 % · 🟢 80 % et plus. Touche une matière pour voir ses thèmes.</p></div>
+    <div class="card"><h2>Historique</h2>
+      ${[...passages].reverse().map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)">
+        <span>${(TESTS[p.test || "express"] || {}).ico || ""} ${esc((TESTS[p.test || "express"] || {}).nom || noms[p.test] || p.test)}<br><small class="mute">${new Date(p.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} · ${p.score}/${p.total} (${Math.round((p.score / p.total) * 100)} %)</small></span>
+        <button class="btn sec" style="padding:6px 12px" data-hist="${D.passages.indexOf(p)}">Voir</button></div>`).join("")}</div>`}`;
+  brancherOnglets("bilan");
+  $app.querySelectorAll("[data-hist]").forEach((b) => (b.onclick = () => resultat(D.passages[+b.dataset.hist], null, bilan)));
+  window.scrollTo(0, 0);
+}
+
 function accueil() {
   const derDe = (t) => [...D.passages].reverse().find((p) => (p.test || "express") === t && !p.ignore);
   const nb = (t) => (TESTS[t].mats ? 15 : B.questions.filter((q) => testDe(q.id) === t).length);
@@ -140,6 +188,7 @@ function accueil() {
   $app.innerHTML = `
     <h1>🩺 Diagnostic CRPE</h1>
     <p class="sub">Maths, français, histoire-géo-EMC, didactique</p>
+    ${ONGLETS}
     <div class="card" style="padding:12px 16px">
       <p style="margin:0">Le but n'est pas la note mais de savoir <b>où reprendre</b>. Si tu ne sais pas, touche <b>« Je ne sais pas »</b> plutôt que de deviner. Tu peux faire une pause à tout moment : ta progression est gardée.</p>
     </div>
@@ -153,6 +202,7 @@ function accueil() {
   $app.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { P = nouveau(b.dataset.go); ecrire(CLE_EC, P); question(); }));
   $app.querySelectorAll("[data-rep]").forEach((b) => (b.onclick = question));
   $app.querySelectorAll("[data-voir]").forEach((b) => (b.onclick = () => resultat(derDe(b.dataset.voir), null)));
+  brancherOnglets("tests");
 }
 
 function question() {
@@ -197,9 +247,9 @@ async function terminer() {
 }
 
 function niveau(t) { const p = t.justes / t.vus; return p >= 0.8 ? ["✅ Acquis", "ok"] : p >= 0.5 ? ["🟠 À consolider", ""] : ["🔴 À reprendre", "ko"]; }
-function resultat(passage, ok) {
+function resultat(passage, ok, retour) {
   const parM = {};
-  Object.entries(passage.parTheme).forEach(([t, v]) => { const m = B.themes[t].matiere; (parM[m] = parM[m] || { vus: 0, justes: 0, themes: [] }); parM[m].vus += v.vus; parM[m].justes += v.justes; parM[m].themes.push([t, v]); });
+  Object.entries(passage.parTheme).forEach(([t, v]) => { if (!B.themes[t]) return; const m = B.themes[t].matiere; (parM[m] = parM[m] || { vus: 0, justes: 0, themes: [] }); parM[m].vus += v.vus; parM[m].justes += v.justes; parM[m].themes.push([t, v]); });
   $app.innerHTML = `
     <div class="card" style="text-align:center"><p class="mute" style="margin:0">${TESTS[passage.test || "express"].nom} du ${new Date(passage.date).toLocaleDateString("fr-FR")}</p><div class="big">${passage.score} / ${passage.total}</div></div>
     ${ORDRE.filter((m) => parM[m]).map((m) => `<div class="card"><h2>${esc(m)} · ${parM[m].justes}/${parM[m].vus}</h2>
@@ -208,7 +258,7 @@ function resultat(passage, ok) {
       ${TESTS[passage.test] && TESTS[passage.test].mats ? `<p>Enchaîne une autre série : elle prendra des questions que tu n'as pas encore vues. Ce soir, écris à Claude <b>« bilan »</b>.</p><div class="row"><button class="btn" id="encore">▶️ Nouvelle série</button></div>` : `<p>Écris à Claude : <b>« diagnostic fini »</b>. Il lira tes résultats et remplira tes sessions CRPE de la semaine en commençant par les thèmes 🔴, puis 🟠.</p>`}
       ${ok === false ? `<p class="ko">⚠️ Enregistrement en ligne impossible : le résultat est gardé sur cet appareil.</p>` : ""}
       <div class="row"><button class="btn sec" id="acc">Retour</button></div></div>`;
-  document.getElementById("acc").onclick = accueil;
+  document.getElementById("acc").onclick = retour || accueil;
   const enc = document.getElementById("encore");
   if (enc) enc.onclick = () => { P = nouveau(passage.test); ecrire(CLE_EC, P); question(); };
 }
@@ -220,7 +270,7 @@ function resultat(passage, ok) {
     B = { themes: { ...b1.themes, ...b2.themes }, questions: [...bm.questions, ...bf.questions, ...bh.questions, ...b2.questions, ...b1.questions, ...bs.questions] };
     D = (await lire(CLE, null)) || { passages: [] };
     // Questions déjà vues : diagnostics (ids, ratées) + appli Entraînement
-    const LOGE = (await lire("crpe-entrainement", null)) || { log: [] };
+    LOGE = (await lire("crpe-entrainement", null)) || { log: [] };
     D.passages.forEach((p) => [...(p.ids || []), ...(p.ratees || []).map((r) => r.id)].forEach((i) => VUS.add(i)));
     (LOGE.log || []).forEach((l) => VUS.add(l.id));
     P = await lire(CLE_EC, null);
@@ -228,7 +278,7 @@ function resultat(passage, ok) {
     if (P && !P.test) P.test = "express";
     if (P) P.qs.forEach((x) => x.g && (GEN[x.id] = x.g));
     const sv = new URLSearchParams(location.search).get("survol");
-    if (sv && TESTS["survol-" + sv]) { if (!P || P.test !== "survol-" + sv) { P = nouveau("survol-" + sv); ecrire(CLE_EC, P); } question(); } else accueil();
+    if (sv && TESTS["survol-" + sv]) { if (!P || P.test !== "survol-" + sv) { P = nouveau("survol-" + sv); ecrire(CLE_EC, P); } question(); } else bilan();
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger le diagnostic : ${esc(e.message)}</p>`; }
 })();
 </script>
