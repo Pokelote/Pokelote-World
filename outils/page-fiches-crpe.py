@@ -66,7 +66,7 @@ FICHES_GROUPES = [
     ("✍️ Fiches à recopier à la main (toutes les notions : à retenir, exemple, piège, pour un élève)", [
         ("fiches-a-recopier/maths.pdf", "Fiches à recopier — maths (12 RAN)", "vocabulaire + une carte par notion + pièges + auto-test"),
         ("fiches-a-recopier/francais.pdf", "Fiches à recopier — français (8 fiches)", "une carte par notion + pièges + auto-test"),
-        ("fiches-a-recopier/hg-emc.pdf", "Fiches à recopier — histoire-géo-EMC (5 fiches)", "une carte par notion + pièges + auto-test"),
+        ("fiches-a-recopier/hg-emc.pdf", "Fiches à recopier — histoire-géo-EMC (14 fiches)", "une carte par notion + pièges + auto-test"),
     ]),
     ("Mathématiques — les 12 RAN", FICHES_MATHS),
     ("Français", fiches_dossier("francais", "fiche-revision-francais.pdf", "de français", "Français")),
@@ -205,7 +205,7 @@ liste = page("Polycopiés CRPE à imprimer", f"""
 <h2>Fiches de Claude (facultatif, à recopier plutôt qu'imprimer)</h2>
 <ul>{poly_li("Maths : toutes les fiches en un seul PDF (révision, définitions, 12 RAN)", "Site — Mes fiches CRPE", "ran-maths/fiches-tout-en-un.pdf", True)}
 {poly_li("Français : toutes les fiches en un seul PDF (révision + 8 fiches)", "Site — Mes fiches CRPE", "francais/fiches-tout-en-un.pdf", True)}
-{poly_li("Histoire-géo-EMC : toutes les fiches en un seul PDF (révision + 5 fiches)", "Site — Mes fiches CRPE", "histoire-geo/fiches-tout-en-un.pdf", True)}</ul>
+{poly_li("Histoire-géo-EMC : toutes les fiches en un seul PDF (révision + 14 fiches)", "Site — Mes fiches CRPE", "histoire-geo/fiches-tout-en-un.pdf", True)}</ul>
 """)
 open(os.path.join(CRPE, "index.html"), "w").write(index)
 open(os.path.join(CRPE, "polycopies-a-imprimer.html"), "w").write(liste)

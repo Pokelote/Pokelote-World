@@ -15,6 +15,7 @@ const path = require("path");
 const { DEFINITIONS, PROPRIETES } = require("./ran-maths-contenu");
 const { QUESTIONS_MATHS, FRANCAIS, HGEMC } = require("./boites-contenu");
 const { COMPLEMENTS_MATHS, COMPLEMENTS_FRANCAIS, COMPLEMENTS_HGEMC } = require("./boites-complements");
+const { CARTES_HG_THEMES } = require("./fiches-hg-themes-contenu");
 const { ILLUSTRATIONS_MATHS, ILLUSTRATIONS_QUESTIONS } = require("./illustrations");
 
 function loadPlaywright() {
@@ -61,7 +62,7 @@ const parGroupe = (l) => {
 };
 const avecType = (l) => l.map(([groupe, q, r, ex]) => [groupe, groupe, q, r, ex]);
 parGroupe([...avecType(FRANCAIS), ...COMPLEMENTS_FRANCAIS]).forEach(([groupe, type, q, r, ex]) => cartes.push({ id: `f-${slug(q, 70)}`, matiere: "francais", groupe, type, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
-parGroupe([...avecType(HGEMC), ...COMPLEMENTS_HGEMC]).forEach(([groupe, type, q, r, ex]) => cartes.push({ id: `h-${slug(q, 70)}`, matiere: "hgemc", groupe, type, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
+parGroupe([...avecType(HGEMC), ...COMPLEMENTS_HGEMC, ...CARTES_HG_THEMES]).forEach(([groupe, type, q, r, ex]) => cartes.push({ id: `h-${slug(q, 70)}`, matiere: "hgemc", groupe, type, q, r, ex, svg: ILLUSTRATIONS_QUESTIONS[q] }));
 const ids = new Set();
 cartes.forEach((c) => {
   if (ids.has(c.id)) throw new Error(`Identifiant de carte en double : ${c.id}`);

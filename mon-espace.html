@@ -1593,7 +1593,7 @@ function ApprentissageTab() {
       {section === "crpe" && <EnseignementTab />}
       {section === "entrainement" && (
         <QuizFrame
-          src="./entrainement/index.html?v=20261215"
+          src="./entrainement/index.html?v=20261215b"
           title="Entraînement CRPE"
           allow="microphone; screen-wake-lock; autoplay"
           intro="Quiz du jour (en QCM ou en réponse libre), métro, voiture, progression, et l'entretien Acadomia (dernier onglet). Pour la voiture ou pour l'installer sur ton téléphone, ouvre-le en plein écran."
@@ -5942,7 +5942,7 @@ const CRPE_PARCOURS = [
   { id: "p-a-hg-emc", bloc: "application", domaine: "hg", m: "application", title: "L'EMC aux cycles 2 et 3", h: 8,
     oc: ["oc-m2-3eme-episode-se-reperer-dans-lespace", "oc-m2-4eme-episode-emc-au-cycle-3"] },
   { id: "p-a-hg-themes", bloc: "application", domaine: "hg", m: "application", title: "Les thèmes d'histoire et de géographie du cycle 3", h: 8,
-    oc: ["oc-sapproprier-les-themes-en-histoire-au-cycle-3-copie-2", "oc-sapproprier-les-themes-en-geographie-au-cycle-3-copie-2", "oc-fondamentaux-notionnels-copie-7"] },
+    oc: ["oc-sapproprier-les-themes-en-histoire-au-cycle-3-copie-2", "oc-sapproprier-les-themes-en-geographie-au-cycle-3-copie-2", "oc-fondamentaux-notionnels-copie-7", "oc-l3-le-monde-mediterraneen-empreintes-de-lantiquite-et-du-moyen-age-1", "oc-l3-xve-xvies-un-nouveau-rapport-au-monde", "oc-l3-le-xviiie-siecle-expansions-lumieres-et-revolutions", "oc-l3-leurope-et-le-monde-au-xixe-siecle-1", "oc-l3-le-xxe-siecle-et-notre-epoque-1"] },
   { id: "p-a-hg-sujet0", bloc: "application", domaine: "hg", m: "application", title: "Traiter un sujet zéro d'histoire-géo-EMC", h: 5, pdf: ["sujet-zero-hg-emc-1"] },
 
   { id: "p-a-sc-intro", bloc: "application", domaine: "sciences", m: "application", title: "Sciences : l'épreuve et la méthode", h: 5,
@@ -6819,7 +6819,7 @@ function CrpeBoitesContent() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("./crpe/ran-maths/cartes-boites-a-questions.json?v=3")
+    fetch("./crpe/ran-maths/cartes-boites-a-questions.json?v=4")
       .then((r) => r.json())
       .then((c) => !cancelled && setCartes(c))
       .catch(() => !cancelled && setCartes([]));
@@ -8229,7 +8229,7 @@ const CRPE_FICHIERS = [
     id: "histoire-geo-fiches-tout-en-un",
     matiere: "Histoire-géo-EMC — fiches de cours",
     title: "📚 Toutes les fiches d'histoire-géo-EMC en un PDF",
-    meta: "Fiche de révision + les 5 fiches de cours à recopier",
+    meta: "Fiche de révision + les 14 fiches de cours à recopier",
     file: "./crpe/histoire-geo/fiches-tout-en-un.pdf",
     topic: "a-histoire",
   },
@@ -8279,6 +8279,78 @@ const CRPE_FICHIERS = [
     title: "HG-EMC 5 — Les thèmes d'histoire et de géographie du cycle 3",
     meta: "Fiche de cours à recopier : définitions, règles, méthodes, exemples, pièges",
     file: "./crpe/histoire-geo/fiche-05-themes-du-cycle-3.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-06-cm1-et-avant-la-france",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 6 — CM1 · Thème 1 — Et avant la France ?",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-06-cm1-et-avant-la-france.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-07-cm1-le-temps-des-rois",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 7 — CM1 · Thème 2 — Le temps des rois",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-07-cm1-le-temps-des-rois.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-08-cm1-revolution-et-empire",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 8 — CM1 · Thème 3 — Le temps de la Révolution et de l'Empire",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-08-cm1-revolution-et-empire.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-09-cm2-le-temps-de-la-republique",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 9 — CM2 · Thème 1 — Le temps de la République",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-09-cm2-le-temps-de-la-republique.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-10-cm2-l-age-industriel",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 10 — CM2 · Thème 2 — L'âge industriel en France",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-10-cm2-l-age-industriel.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-11-cm2-guerres-mondiales-et-union-europeenne",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 11 — CM2 · Thème 3 — La France, des guerres mondiales à l'Union européenne",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-11-cm2-guerres-mondiales-et-union-europeenne.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-12-6e-histoire-de-l-humanite-et-migrations",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 12 — 6e · Thème 1 — La longue histoire de l'humanité et des migrations",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-12-6e-histoire-de-l-humanite-et-migrations.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-13-6e-recits-fondateurs-mediterranee-antique",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 13 — 6e · Thème 2 — Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-13-6e-recits-fondateurs-mediterranee-antique.pdf",
+    topic: "a-histoire",
+  },
+  {
+    id: "histoire-geo-fiche-14-6e-l-empire-romain",
+    matiere: "Histoire-géo-EMC — fiches de cours",
+    title: "HG-EMC 14 — 6e · Thème 3 — L'Empire romain dans le monde antique",
+    meta: "Cours du thème : repères, notions, documents, séance type, pièges",
+    file: "./crpe/histoire-geo/fiche-14-6e-l-empire-romain.pdf",
     topic: "a-histoire",
   },
   {

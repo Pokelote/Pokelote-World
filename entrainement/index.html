@@ -471,6 +471,16 @@ const PARTIES = {
     ["Histoire — démarche et didactique", ["Histoire — démarche"], ["c-h-didac"]],
     ["Géographie", ["Géographie"], ["c-h-geo"]],
     ["EMC", ["EMC"], ["c-h-emc"]],
+    // Une partie par thème d'histoire du cycle 3 (fiches HG-EMC 6 à 14, 15/12/2026) : cartes du thème seulement.
+    ["CM1 · Et avant la France ?", ["CM1 · Avant la France"], []],
+    ["CM1 · Le temps des rois", ["CM1 · Temps des rois"], []],
+    ["CM1 · Révolution et Empire", ["CM1 · Révolution et Empire"], []],
+    ["CM2 · Le temps de la République", ["CM2 · République"], []],
+    ["CM2 · L'âge industriel", ["CM2 · Âge industriel"], []],
+    ["CM2 · Guerres mondiales et Union européenne", ["CM2 · Guerres mondiales et UE"], []],
+    ["6e · Humanité et migrations", ["6e · Humanité et migrations"], []],
+    ["6e · Méditerranée antique", ["6e · Méditerranée antique"], []],
+    ["6e · L'Empire romain", ["6e · Empire romain"], []],
   ],
 };
 const GEN_CLE = { maths: "maths", francais: "francais", hgemc: "hg" };
@@ -758,7 +768,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
 (async () => {
   try {
-    const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=3").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=2").then((r) => r.json())]);
+    const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=4").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=2").then((r) => r.json())]);
     // + banques des diagnostics par matière (10/12/2026) ; facultatives si absentes du cache hors ligne
     const extra = await Promise.all(["maths", "francais", "hg", "series"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=2").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
     CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions, ...extra.flat()] };
