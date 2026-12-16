@@ -425,7 +425,7 @@ function vueQuiz() {
       <div class="row"><button class="btn ${quizMode() === "qcm" ? "" : "sec"}" data-quiz="${m}" data-qm="qcm">🔤 ${q && q.res && q.res.qcm ? "Refaire en QCM" : "En QCM"}</button><button class="btn ${quizMode() === "libre" ? "" : "sec"}" data-quiz="${m}" data-qm="libre">🗣️ ${q && q.res && q.res.libre ? "Refaire en libre" : "En réponse libre"}</button></div></div>`; }).join("")}
     <div class="card"><h2>🔥 Questions difficiles</h2><p class="mute" style="margin:0 0 8px">15 questions pièges ou en plusieurs étapes, niveau concours (calculs, analyse grammaticale fine, didactique, repères). Même façon de répondre que ci-dessus.</p>
       <div class="row">${QUIZ_MATS.map(([m, ico, nom]) => `<button class="btn sec" data-dur="${m}">${ico} ${nom}</button>`).join("")}</div></div>
-    <div class="card"><h2>🧑‍🏫 Mode prof : corriger des copies d'élèves</h2><p class="mute" style="margin:0 0 8px">De vraies erreurs d'élèves, du CP à la 3e. Pour chacune : trouver la cause de l'erreur, choisir la remédiation, puis écrire en 3 phrases ce que tu dirais à l'élève et comparer avec une version modèle. C'est ce que vérifient l'oral du CRPE et l'entretien.</p>
+    <div class="card"><h2>🧑‍🏫 Mode prof : corriger des copies d'élèves</h2><p class="mute" style="margin:0 0 8px">De vraies erreurs d'élèves (47 copies, du CP à la 3e, en maths, français, anglais, histoire-géo-EMC et sciences). Pour chacune : trouver la cause de l'erreur, choisir la remédiation, puis écrire en 3 phrases ce que tu dirais à l'élève et comparer avec une version modèle. C'est ce que vérifient l'oral du CRPE et l'entretien.</p>
       <div class="row"><button class="btn" data-prof="Primaire">Copies du primaire</button><button class="btn sec" data-prof="Tous">Primaire + collège</button></div></div>` + partiesHtml();
   $app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { quizModeEcrire(b.dataset.mode); vueQuiz(); }));
   $app.querySelectorAll("[data-prof]").forEach((b) => (b.onclick = () => { document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === "acadomia")); vueAcadomia("&prof=1&niv=" + b.dataset.prof); window.scrollTo(0, 0); }));
@@ -784,7 +784,7 @@ function vueProgres() {
 // ---------- Entretien Acadomia (déplacé ici le 15/12/2026 : « c'est la même chose qu'on révise ») ----------
 function vueAcadomia(extra) {
   $app.innerHTML = `<p class="mute" style="margin:0 0 8px">Entretien Acadomia · <a href="../Acadomia/index.html" target="_blank" style="color:var(--acc2)">ouvrir en plein écran ↗</a></p>
-    <iframe src="../Acadomia/index.html?v=20261216c${typeof extra === "string" ? extra : ""}" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
+    <iframe src="../Acadomia/index.html?v=20261216d${typeof extra === "string" ? extra : ""}" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
 }
 
 // ---------- Navigation ----------
