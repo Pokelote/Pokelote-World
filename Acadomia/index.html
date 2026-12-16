@@ -205,17 +205,20 @@ async function finSerie() {
 // ---------- Mode prof (demande de Clément du 16/12/2026 : « j'ai trop l'impression d'être un élève ») ----------
 // Une production d'élève fausse → 1) diagnostiquer l'erreur et sa cause ; 2) choisir la remédiation ;
 // 3) rédiger l'explication à l'élève en 3 phrases, puis la comparer à une version modèle (auto-évaluation).
-let P = null, prof = null, nivProf = "Tous";
+let P = null, prof = null, nivProf = "Tous", matProf = "Toutes";
+const MATS_PROF = ["Toutes", "Maths", "Français", "Anglais", "Histoire-géo", "Sciences"];
 const NIVS_PROF = ["Tous", "Primaire", "Collège"];
 const NIV_PRIM = ["CP-CE1", "CE2", "CM1", "CM2"];
 const nivProfOk = (n) => nivProf === "Tous" || (nivProf === "Primaire") === NIV_PRIM.includes(n);
+const profOk = (x) => nivProfOk(x.niveau) && (matProf === "Toutes" || x.matiere === matProf);
 function profHtml() {
   if (!P) return "";
-  const k = P.items.filter((x) => nivProfOk(x.niveau)).length;
+  const k = P.items.filter(profOk).length;
   const der = S.prof.slice(-1)[0];
   return `<div class="card prio" id="carteProf">
     <h2>🧑‍🏫 Mode prof : corriger une copie d'élève</h2>
     <p class="mute" style="margin:0 0 8px">Une vraie erreur d'élève. Tu dois 1) trouver l'erreur et sa cause, 2) choisir la bonne remédiation, 3) écrire en 3 phrases ce que tu dirais à l'élève, puis comparer avec une version modèle. C'est ce qu'on attend d'un prof en entretien ou à l'oral du CRPE.</p>
+    <b>Matière</b><div class="chips">${MATS_PROF.map((v) => `<button class="chip ${matProf === v ? "on" : ""}" data-mp="${v}">${v}</button>`).join("")}</div>
     <b>Niveau</b><div class="chips">${NIVS_PROF.map((v) => `<button class="chip ${nivProf === v ? "on" : ""}" data-np="${v}">${v}</button>`).join("")}</div>
     <p class="mute" style="margin:-4px 0 6px">${k} copie${k > 1 ? "s" : ""} d'élève pour ce choix.</p>
     <div class="row"><button class="btn" id="profGo" data-pn="5">Corriger 5 copies</button><button class="btn sec" data-pn="10">10 copies</button></div>
@@ -224,12 +227,13 @@ function profHtml() {
 }
 function brancherProf() {
   document.querySelectorAll("[data-np]").forEach((b) => (b.onclick = () => { nivProf = b.dataset.np; accueil(); document.getElementById("carteProf")?.scrollIntoView(); }));
+  document.querySelectorAll("[data-mp]").forEach((b) => (b.onclick = () => { matProf = b.dataset.mp; accueil(); document.getElementById("carteProf")?.scrollIntoView(); }));
   document.querySelectorAll("[data-pn]").forEach((b) => (b.onclick = () => lancerProf(+b.dataset.pn)));
 }
 function lancerProf(n) {
   const vu = S.profVu || {};
-  const l = shuffle(P.items.filter((x) => nivProfOk(x.niveau))).sort((a, b) => (vu[a.id] || 0) - (vu[b.id] || 0)).slice(0, n);
-  if (!l.length) { alert("Pas de copie pour ce niveau."); return; }
+  const l = shuffle(P.items.filter(profOk)).sort((a, b) => (vu[a.id] || 0) - (vu[b.id] || 0)).slice(0, n);
+  if (!l.length) { alert("Pas de copie pour ce choix : change de matière ou de niveau."); return; }
   prof = { items: l.map((x) => ({ ...x, oD: shuffle([0, 1, 2, 3]), oR: shuffle([0, 1, 2, 3]) })), i: 0, res: [] };
   etapeProf(1);
 }
@@ -285,11 +289,11 @@ async function finProf() {
   const c = (k) => res.filter((r) => r[k]).length, tot = res.length;
   S.profVu = S.profVu || {};
   res.forEach((r) => (S.profVu[r.id] = (S.profVu[r.id] || 0) + 1));
-  S.prof.push({ date: new Date().toISOString(), niveau: nivProf, total: tot, diag: c("diag"), rem: c("rem"), auto: c("auto"), items: res.map((r) => ({ id: r.id, diag: !!r.diag, rem: !!r.rem, auto: !!r.auto, texte: r.texte || "" })) });
+  S.prof.push({ date: new Date().toISOString(), niveau: nivProf, matiere: matProf, total: tot, diag: c("diag"), rem: c("rem"), auto: c("auto"), items: res.map((r) => ({ id: r.id, diag: !!r.diag, rem: !!r.rem, auto: !!r.auto, texte: r.texte || "" })) });
   const ok = await sauverSuivi();
   const byId = Object.fromEntries(P.items.map((x) => [x.id, x]));
   const aRevoir = res.filter((r) => !r.diag || !r.rem || !r.auto);
-  $app.innerHTML = `<div class="card" style="text-align:center"><p class="mute" style="margin:0">Mode prof · ${esc(nivProf)}</p>
+  $app.innerHTML = `<div class="card" style="text-align:center"><p class="mute" style="margin:0">Mode prof · ${esc(matProf)} · ${esc(nivProf)}</p>
       <p style="font-size:18px;margin:8px 0">🔎 Diagnostic <b>${c("diag")}/${tot}</b> · 🛠️ Remédiation <b>${c("rem")}/${tot}</b> · ✍️ Explication <b>${c("auto")}/${tot}</b></p>
       <p style="margin:0">${c("diag") + c("rem") + c("auto") === 3 * tot ? "Posture de prof acquise sur ces copies !" : "Relis les analyses ci-dessous, puis redis à voix haute les explications modèles."}</p></div>
     ${aRevoir.length ? `<div class="card"><h2>À retravailler</h2><ul>${aRevoir.map((r) => { const it = byId[r.id]; return `<li style="margin-bottom:10px"><b>${esc(it.production)}</b><br>
@@ -524,6 +528,7 @@ async function terminer(sc, ratees) {
     try { P = await (await fetch("./banque_prof.json?v=" + Date.now())).json(); } catch (e) { P = null; }
     const u = new URLSearchParams(location.search);
     if (u.get("niv") && NIVS_PROF.includes(u.get("niv"))) nivProf = u.get("niv");
+    if (u.get("mat") && MATS_PROF.includes(u.get("mat"))) matProf = u.get("mat");
     accueil();
     if (u.get("prof") && P) lancerProf(5);
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }

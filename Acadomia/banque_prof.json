@@ -595,6 +595,446 @@
    ],
    "remEx": "La critique du document (qui, pour qui, pourquoi) est la compétence visée au cycle 3.",
    "modele": "Ce tableau a été commandé par le roi lui-même pour montrer sa puissance. Le peintre l'a représenté comme le roi voulait être vu : majestueux, avec la couronne, l'épée, le manteau royal. C'est une image pour impressionner, pas une photo."
+  },
+  {
+   "id": "p28",
+   "niveau": "CE2",
+   "matiere": "Anglais",
+   "chapitre": "Phonologie",
+   "production": "Lina lit « house » en prononçant [uz], comme en français.",
+   "diag": [
+    "Elle applique les correspondances graphie-son du français à l'anglais",
+    "Elle ne connaît pas le mot",
+    "Elle a un trouble de l'audition",
+    "Elle a raison"
+   ],
+   "diagEx": "Transfert des règles de lecture du français : en anglais, « ou » dans house se prononce [aʊ] et le e final est muet.",
+   "rem": [
+    "Faire d'abord entendre et répéter le mot (oral avant l'écrit), puis montrer l'écrit en comparant avec d'autres mots du même son (mouse, mouth)",
+    "Lui faire épeler le mot",
+    "Lui dire que l'anglais ne se lit pas",
+    "Lui interdire de lire"
+   ],
+   "remEx": "Au primaire, l'oral précède l'écrit ; on regroupe ensuite les mots qui ont le même son pour fixer la graphie.",
+   "modele": "En anglais, les lettres ne font pas toujours le même son qu'en français. Écoute : « house », ça fait [aʊ], comme quand on dit « aïe » en ouvrant la bouche. Mouse, mouth, house : ces trois mots ont le même son."
+  },
+  {
+   "id": "p29",
+   "niveau": "CM1",
+   "matiere": "Anglais",
+   "chapitre": "Adjectifs",
+   "production": "Rayan écrit : « a dog black ».",
+   "diag": [
+    "Il place l'adjectif après le nom, comme en français",
+    "Il ne connaît pas le mot black",
+    "Il a oublié le pluriel",
+    "C'est juste"
+   ],
+   "diagEx": "En anglais, l'adjectif se place avant le nom : a black dog.",
+   "rem": [
+    "Comparer les deux langues avec des étiquettes à déplacer (un chien noir / a black dog) et faire produire d'autres exemples",
+    "Lui faire réciter les couleurs",
+    "Corriger sans explication",
+    "Lui dire de traduire mot à mot"
+   ],
+   "remEx": "La comparaison explicite des deux langues rend la différence visible et mémorisable.",
+   "modele": "En français on dit « un chien noir », mais en anglais l'ordre change. La couleur, et tous les adjectifs, se mettent avant le nom. On dit donc « a black dog », comme « a red car »."
+  },
+  {
+   "id": "p30",
+   "niveau": "CM2",
+   "matiere": "Anglais",
+   "chapitre": "Pluriel des adjectifs",
+   "production": "Zoé écrit : « two bigs cats ».",
+   "diag": [
+    "Elle accorde l'adjectif au pluriel, comme en français",
+    "Elle ne sait pas compter en anglais",
+    "Elle a oublié le s de cats",
+    "C'est juste"
+   ],
+   "diagEx": "En anglais, l'adjectif est invariable : two big cats.",
+   "rem": [
+    "Rappeler la règle en contraste avec le français et faire repérer dans un texte anglais que les adjectifs ne prennent jamais de s",
+    "Lui faire écrire 10 fois « big »",
+    "Lui dire d'enlever tous les s",
+    "Lui faire traduire le texte"
+   ],
+   "remEx": "La recherche dans un texte authentique permet à l'élève de constater lui-même la règle.",
+   "modele": "En français, l'adjectif prend un s au pluriel : de gros chats. En anglais, l'adjectif ne change jamais. Seul le nom prend le s : two big cats."
+  },
+  {
+   "id": "p31",
+   "niveau": "6e",
+   "matiere": "Anglais",
+   "chapitre": "Questions",
+   "production": "Ilyes écrit : « You like pizza? » et à l'oral « Like you pizza? ».",
+   "diag": [
+    "Il ne connaît pas la construction de la question avec l'auxiliaire do",
+    "Il ne connaît pas le mot pizza",
+    "Il confond like et love",
+    "C'est juste"
+   ],
+   "diagEx": "Question fermée au présent simple : Do you like pizza?",
+   "rem": [
+    "Faire manipuler des étiquettes (Do / you / like / pizza / ?) à partir de la phrase affirmative, puis réemployer à l'oral en jeu de questions",
+    "Lui donner la liste des verbes irréguliers",
+    "Lui dire de mettre un point d'interrogation",
+    "Lui faire apprendre la règle par cœur"
+   ],
+   "remEx": "La manipulation montre que do s'ajoute en tête et que le reste ne bouge pas ; le jeu oral automatise.",
+   "modele": "Pour poser une question en anglais, on ajoute un petit mot au début : do. La phrase « You like pizza » ne change pas, on met juste Do devant. Do you like pizza? Et on répond : Yes, I do."
+  },
+  {
+   "id": "p32",
+   "niveau": "4e",
+   "matiere": "Anglais",
+   "chapitre": "Prétérit",
+   "production": "Lucas écrit : « Yesterday I goed to the cinema. »",
+   "diag": [
+    "Il applique la règle -ed à un verbe irrégulier (surgénéralisation)",
+    "Il ne connaît pas yesterday",
+    "Il aurait dû utiliser le présent",
+    "C'est juste"
+   ],
+   "diagEx": "Go est irrégulier : I went. L'erreur montre qu'il a compris la règle du prétérit, mais pas l'exception.",
+   "rem": [
+    "Valoriser la règle bien appliquée, puis faire apprendre les irréguliers les plus fréquents par petits groupes et en contexte",
+    "Lui dire qu'il ne connaît pas le prétérit",
+    "Lui faire recopier toute la liste des irréguliers",
+    "Ignorer l'erreur"
+   ],
+   "remEx": "C'est une erreur « intelligente » (développementale) : on part de ce qui est acquis.",
+   "modele": "Tu as bien compris que le passé se fait souvent avec -ed : play, played. Mais certains verbes très courants sont irréguliers, et go en fait partie. Au passé, go devient went : yesterday I went to the cinema."
+  },
+  {
+   "id": "p33",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Faux amis",
+   "production": "Clara traduit « He is sensible » par « Il est sensible ».",
+   "diag": [
+    "Elle se laisse piéger par un faux ami (sensible = raisonnable)",
+    "Elle ne connaît pas le verbe be",
+    "Elle a mal conjugué",
+    "C'est juste"
+   ],
+   "diagEx": "Sensible signifie raisonnable ; sensible (émotif) se dit sensitive.",
+   "rem": [
+    "Faire déduire le sens du contexte, puis constituer avec la classe une liste de faux amis courants (actually, library, eventually)",
+    "Lui interdire de traduire",
+    "Lui donner un dictionnaire sans explication",
+    "Corriger sans commentaire"
+   ],
+   "remEx": "Apprendre à vérifier avec le contexte est une stratégie réutilisable ; la liste collective aide à mémoriser.",
+   "modele": "Certains mots anglais ressemblent au français mais ne veulent pas dire la même chose : ce sont des faux amis. Sensible veut dire raisonnable, sensé. Pour dire « sensible » au sens d'émotif, on dit sensitive."
+  },
+  {
+   "id": "p34",
+   "niveau": "CE2",
+   "matiere": "Histoire-géo",
+   "chapitre": "Se repérer dans le temps",
+   "production": "Adam dit que sa grand-mère a connu les dinosaures « parce qu'elle est très vieille ».",
+   "diag": [
+    "Il n'a pas encore construit l'ordre de grandeur des durées historiques",
+    "Il ne sait pas ce qu'est un dinosaure",
+    "Il ment",
+    "Il a raison"
+   ],
+   "diagEx": "Au cycle 2, les durées longues (millions d'années) ne sont pas représentables sans outil : tout le « très ancien » se confond.",
+   "rem": [
+    "Construire une frise à l'échelle (une ficelle dans la cour : la vie de mamie fait quelques millimètres, les dinosaures sont très loin)",
+    "Lui donner la date de disparition des dinosaures à apprendre",
+    "Lui dire qu'il dit des bêtises",
+    "Passer à autre chose"
+   ],
+   "remEx": "Une représentation concrète et à l'échelle rend sensible l'écart entre les durées.",
+   "modele": "Ta mamie a peut-être 70 ans, c'est long pour une vie. Les dinosaures ont disparu il y a 66 millions d'années, un million de fois plus loin. Sur notre ficelle, la vie de mamie tiendrait sur un petit bout tout au début, et les dinosaures seraient au bout de la cour."
+  },
+  {
+   "id": "p35",
+   "niveau": "CM1",
+   "matiere": "Histoire-géo",
+   "chapitre": "Préhistoire",
+   "production": "Jade dessine des hommes préhistoriques qui chassent des dinosaures.",
+   "diag": [
+    "Elle confond deux périodes séparées de dizaines de millions d'années (influence des dessins animés)",
+    "Elle ne sait pas dessiner",
+    "Elle confond Préhistoire et Moyen Âge",
+    "Elle a raison"
+   ],
+   "diagEx": "Les dinosaures non aviens ont disparu il y a 66 millions d'années ; les premiers humains apparaissent il y a environ 3 millions d'années.",
+   "rem": [
+    "Situer les deux sur une frise à l'échelle et confronter avec des documents (peintures de Lascaux : chevaux, aurochs, mammouths)",
+    "Lui interdire les dessins animés",
+    "Lui demander de recommencer le dessin",
+    "Lui donner la date à apprendre"
+   ],
+   "remEx": "Le document source (Lascaux) montre ce que chassaient réellement les humains ; la frise montre l'écart.",
+   "modele": "Les dinosaures avaient disparu bien avant l'arrivée des premiers hommes, il y a des dizaines de millions d'années. Les hommes préhistoriques chassaient des mammouths, des chevaux, des rennes. Regarde la grotte de Lascaux : ce sont eux qui ont peint ces animaux."
+  },
+  {
+   "id": "p36",
+   "niveau": "CM1",
+   "matiere": "Histoire-géo",
+   "chapitre": "Lire une carte",
+   "production": "Hugo dit que le Groenland est plus grand que l'Afrique « parce qu'on le voit sur la carte ».",
+   "diag": [
+    "Il ignore les déformations de la projection de Mercator",
+    "Il ne sait pas lire une légende",
+    "Il confond pays et continent",
+    "Il a raison"
+   ],
+   "diagEx": "La projection de Mercator agrandit les zones proches des pôles. L'Afrique est en réalité environ 14 fois plus grande que le Groenland.",
+   "rem": [
+    "Comparer la carte avec un globe et découper les deux formes pour les superposer (ou un site de comparaison des tailles réelles)",
+    "Lui donner les superficies à apprendre",
+    "Lui dire que la carte est fausse",
+    "Supprimer la carte"
+   ],
+   "remEx": "Toute carte est une représentation ; le globe sert de référence pour comprendre la déformation.",
+   "modele": "La Terre est ronde, et pour la mettre à plat sur une carte on doit l'étirer, surtout près des pôles. Sur cette carte, le Groenland paraît énorme parce qu'il est près du pôle Nord. Sur le globe, tu vois que l'Afrique est en réalité environ 14 fois plus grande."
+  },
+  {
+   "id": "p37",
+   "niveau": "CM2",
+   "matiere": "Histoire-géo",
+   "chapitre": "Révolution française",
+   "production": "Emma écrit : « Le 14 juillet 1789, les révolutionnaires ont coupé la tête du roi. »",
+   "diag": [
+    "Elle confond deux événements (prise de la Bastille et exécution de Louis XVI en 1793)",
+    "Elle ne connaît pas le 14 juillet",
+    "Elle confond avec 1515",
+    "Elle a raison"
+   ],
+   "diagEx": "Le 14 juillet 1789 : prise de la Bastille. Louis XVI est exécuté le 21 janvier 1793, après la proclamation de la République (1792).",
+   "rem": [
+    "Construire une petite frise 1789-1793 avec les étapes (Bastille, Déclaration des droits, fuite à Varennes, République, exécution) et raconter l'enchaînement",
+    "Lui faire recopier la date",
+    "Lui dire de réviser",
+    "Corriger sans explication"
+   ],
+   "remEx": "Mettre les événements en récit et en ordre aide à ne plus les confondre.",
+   "modele": "Le 14 juillet 1789, le peuple de Paris prend la Bastille, une prison qui symbolise le pouvoir du roi. Le roi reste roi encore trois ans. C'est seulement en 1793, après la naissance de la République, que Louis XVI est guillotiné."
+  },
+  {
+   "id": "p38",
+   "niveau": "6e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Habiter une métropole",
+   "production": "À « Pourquoi les gens viennent-ils habiter dans les grandes villes ? », Inès répond : « Parce que c'est joli. »",
+   "diag": [
+    "Elle répond avec un avis personnel au lieu de mobiliser les notions et les documents",
+    "Elle ne sait pas ce qu'est une ville",
+    "Elle n'a pas lu la question",
+    "Elle a raison"
+   ],
+   "diagEx": "On attend des facteurs d'attraction : emplois, services (hôpitaux, universités), transports, culture.",
+   "rem": [
+    "Faire relever dans les documents ce que la ville offre (emplois, écoles…) et construire une réponse avec « parce que » + exemple",
+    "Lui dire que ce n'est pas joli",
+    "Lui donner la réponse à recopier",
+    "Lui retirer des points"
+   ],
+   "remEx": "On apprend à justifier à partir de documents, compétence centrale en histoire-géographie.",
+   "modele": "Ton avis compte, mais en géographie on doit prouver avec les documents. Regarde : la ville offre du travail, des hôpitaux, des universités et des transports. Les gens viennent surtout parce qu'ils y trouvent un emploi et des services."
+  },
+  {
+   "id": "p39",
+   "niveau": "4e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Industrialisation",
+   "production": "Noé écrit : « Au XIXe siècle, tout le monde vivait mieux grâce aux usines. »",
+   "diag": [
+    "Il généralise sans distinguer les groupes sociaux (ouvriers, bourgeoisie)",
+    "Il confond XIXe et XXe siècle",
+    "Il ne sait pas ce qu'est une usine",
+    "Il a raison"
+   ],
+   "diagEx": "L'industrialisation enrichit la bourgeoisie mais les ouvriers subissent de longues journées, le travail des enfants, des logements insalubres.",
+   "rem": [
+    "Confronter deux documents (un patron, un témoignage d'ouvrier ou d'enfant au travail) et faire nuancer : « pour certains… mais pour d'autres… »",
+    "Lui dire qu'il a tort",
+    "Lui faire apprendre les dates de l'industrialisation",
+    "Supprimer la question"
+   ],
+   "remEx": "La confrontation de points de vue apprend à nuancer, attendu du collège.",
+   "modele": "Les usines ont enrichi les patrons et produit beaucoup plus de marchandises. Mais les ouvriers, et même des enfants, travaillaient 12 heures par jour pour un petit salaire. Donc on ne peut pas dire « tout le monde » : il faut dire pour qui."
+  },
+  {
+   "id": "p40",
+   "niveau": "CM1",
+   "matiere": "Histoire-géo",
+   "chapitre": "EMC",
+   "production": "Lucas dit : « La laïcité, ça veut dire qu'on n'a pas le droit d'avoir une religion. »",
+   "diag": [
+    "Il confond laïcité et interdiction des religions",
+    "Il ne connaît pas le mot religion",
+    "Il confond avec la démocratie",
+    "Il a raison"
+   ],
+   "diagEx": "La laïcité garantit la liberté de croire ou de ne pas croire, et la neutralité de l'État et de l'école publique (loi de 1905).",
+   "rem": [
+    "Partir de situations concrètes (peut-on croire ? un enseignant peut-il montrer sa religion en classe ?) et lire un article de la Charte de la laïcité à l'école",
+    "Lui faire apprendre la définition par cœur",
+    "Éviter le sujet",
+    "Lui dire qu'il se trompe sans expliquer"
+   ],
+   "remEx": "Le débat réglé à partir de situations concrètes est la démarche de l'EMC.",
+   "modele": "La laïcité ne t'interdit pas d'avoir une religion : chacun est libre de croire ou de ne pas croire. Ce qu'elle demande, c'est que l'école et l'État restent neutres. Comme ça, tous les élèves sont accueillis pareil, quelle que soit leur religion."
+  },
+  {
+   "id": "p41",
+   "niveau": "CM2",
+   "matiere": "Histoire-géo",
+   "chapitre": "EMC",
+   "production": "Sarah dit : « En démocratie, la majorité a toujours raison et peut tout décider. »",
+   "diag": [
+    "Elle ignore que la démocratie protège aussi les droits des minorités (droits fondamentaux, Constitution)",
+    "Elle ne sait pas ce qu'est un vote",
+    "Elle confond avec la monarchie",
+    "Elle a raison"
+   ],
+   "diagEx": "Le vote majoritaire décide, mais dans le respect des droits garantis par la Constitution et la Déclaration des droits de l'homme.",
+   "rem": [
+    "Partir d'un cas en classe (la majorité peut-elle décider qu'un élève n'aura jamais la parole ?) puis faire le lien avec les droits garantis",
+    "Lui faire apprendre la définition de démocratie",
+    "Organiser un vote sans discussion",
+    "Lui dire qu'elle a tort"
+   ],
+   "remEx": "Un cas proche des élèves fait comprendre la limite du principe majoritaire.",
+   "modele": "En démocratie, on vote et c'est la majorité qui décide, c'est vrai. Mais elle ne peut pas tout faire : elle doit respecter les droits de chacun, écrits dans la Constitution. Si la classe votait pour qu'un élève n'ait jamais le droit de parler, ce serait injuste, même avec une majorité."
+  },
+  {
+   "id": "p42",
+   "niveau": "CP-CE1",
+   "matiere": "Sciences",
+   "chapitre": "Le vivant",
+   "production": "Léo dit que la voiture est vivante « parce qu'elle bouge ».",
+   "diag": [
+    "Il utilise le mouvement comme seul critère du vivant",
+    "Il ne sait pas ce qu'est une voiture",
+    "Il confond les mots",
+    "Il a raison"
+   ],
+   "diagEx": "Critères du vivant : naître, se nourrir, grandir, se reproduire, mourir. Une plante ne bouge pas mais elle est vivante.",
+   "rem": [
+    "Faire trier des images (voiture, arbre, chat, nuage) et chercher ensemble des critères, en testant le critère « bouger » sur la plante",
+    "Lui donner la définition à recopier",
+    "Lui dire non sans expliquer",
+    "Supprimer l'exemple"
+   ],
+   "remEx": "L'élève confronte son critère à des contre-exemples ; la classe construit la bonne définition.",
+   "modele": "Une voiture bouge, mais elle ne mange pas, elle ne grandit pas et elle n'a pas de bébés. Un arbre ne se déplace pas, pourtant il est vivant : il grandit, il fait des graines et un jour il meurt. Pour être vivant, il faut naître, se nourrir, grandir, se reproduire et mourir."
+  },
+  {
+   "id": "p43",
+   "niveau": "CE2",
+   "matiere": "Sciences",
+   "chapitre": "Matière",
+   "production": "Inès dit : « Quand le sucre fond dans l'eau, il disparaît. »",
+   "diag": [
+    "Elle confond dissolution et disparition (et emploie « fondre » au lieu de « se dissoudre »)",
+    "Elle ne sait pas ce qu'est le sucre",
+    "Elle confond solide et liquide",
+    "Elle a raison"
+   ],
+   "diagEx": "Le sucre se dissout : il est toujours là (goût sucré, masse conservée). Fondre, c'est passer de solide à liquide sous l'effet de la chaleur.",
+   "rem": [
+    "Faire goûter l'eau et peser avant/après dissolution (la masse ne change pas), puis faire évaporer l'eau pour retrouver le sucre",
+    "Lui donner le mot « dissoudre » à apprendre",
+    "Lui dire de ne pas boire l'eau sucrée",
+    "Lui montrer une vidéo sans discussion"
+   ],
+   "remEx": "La démarche d'investigation (goûter, peser, évaporer) fournit des preuves.",
+   "modele": "On ne voit plus le sucre, mais il est toujours dans l'eau : goûte, c'est sucré. Si on pèse le verre avant et après, la masse est la même. On dit que le sucre s'est dissous ; « fondre », c'est quand la glace devient de l'eau avec la chaleur."
+  },
+  {
+   "id": "p44",
+   "niveau": "CM1",
+   "matiere": "Sciences",
+   "chapitre": "Astronomie",
+   "production": "Tom dit : « Il fait plus chaud en été parce que la Terre est plus près du Soleil. »",
+   "diag": [
+    "Il attribue les saisons à la distance Terre-Soleil au lieu de l'inclinaison de l'axe",
+    "Il ne connaît pas les saisons",
+    "Il confond jour et nuit",
+    "Il a raison"
+   ],
+   "diagEx": "Les saisons viennent de l'inclinaison de l'axe de la Terre : en été, les rayons arrivent plus verticalement et les jours sont plus longs. La Terre est même au plus près du Soleil début janvier.",
+   "rem": [
+    "Modéliser avec une lampe et un globe incliné, puis montrer que l'été dans l'hémisphère Nord correspond à l'hiver en Australie (impossible avec l'explication par la distance)",
+    "Lui faire apprendre la phrase de la leçon",
+    "Lui dire que c'est compliqué",
+    "Corriger sans explication"
+   ],
+   "remEx": "L'argument de l'Australie réfute l'idée de distance ; la maquette donne la bonne explication.",
+   "modele": "Si c'était la distance, il ferait chaud partout sur Terre en même temps. Or quand c'est l'été en France, c'est l'hiver en Australie. C'est parce que la Terre est penchée : en été, notre moitié reçoit les rayons du Soleil plus droit et plus longtemps."
+  },
+  {
+   "id": "p45",
+   "niveau": "CM2",
+   "matiere": "Sciences",
+   "chapitre": "Énergie / électricité",
+   "production": "Dans son schéma, Nina relie une ampoule à la pile avec un seul fil.",
+   "diag": [
+    "Elle n'a pas compris qu'il faut un circuit fermé (deux fils, une boucle)",
+    "Elle ne sait pas dessiner une pile",
+    "Elle a oublié l'interrupteur",
+    "Elle a raison"
+   ],
+   "diagEx": "Conception unifilaire classique : le courant ne circule que dans une boucle fermée reliant les deux bornes de la pile.",
+   "rem": [
+    "La laisser tester son montage (l'ampoule ne s'allume pas), puis chercher comment faire une boucle, et schématiser le circuit qui marche",
+    "Lui donner le schéma juste à recopier",
+    "Lui expliquer les électrons",
+    "Lui interdire le matériel"
+   ],
+   "remEx": "L'essai-erreur avec le matériel réel fait tomber la conception ; on formalise après.",
+   "modele": "Essaie ton montage : l'ampoule ne s'allume pas. L'électricité doit faire un tour complet, comme une boucle : partir d'une borne de la pile, passer par l'ampoule et revenir à l'autre borne. Il faut donc deux fils pour fermer le circuit."
+  },
+  {
+   "id": "p46",
+   "niveau": "6e",
+   "matiere": "Sciences",
+   "chapitre": "Le vivant",
+   "production": "Yanis écrit : « La plante se nourrit de terre, c'est pour ça qu'elle grandit. »",
+   "diag": [
+    "Il ignore la photosynthèse (la plante fabrique sa matière avec la lumière, l'eau, le CO₂ et des sels minéraux)",
+    "Il ne sait pas ce qu'est une plante",
+    "Il confond racine et tige",
+    "Il a raison"
+   ],
+   "diagEx": "La masse de la plante vient surtout du CO₂ de l'air et de l'eau ; la terre apporte seulement des sels minéraux.",
+   "rem": [
+    "Présenter l'expérience de Van Helmont (le saule a pris 74 kg, la terre n'a perdu que 57 g) et faire des cultures avec/sans lumière",
+    "Lui faire recopier le mot photosynthèse",
+    "Lui dire que les plantes ne mangent pas",
+    "Ignorer l'erreur"
+   ],
+   "remEx": "Une expérience historique et des cultures comparées confrontent l'idée à des faits.",
+   "modele": "Si la plante mangeait la terre, le pot se viderait peu à peu, mais ce n'est pas ce qu'on observe. Elle fabrique sa propre matière dans ses feuilles avec la lumière, l'eau et un gaz de l'air, le dioxyde de carbone. La terre lui donne seulement quelques sels minéraux, comme des vitamines."
+  },
+  {
+   "id": "p47",
+   "niveau": "5e",
+   "matiere": "Sciences",
+   "chapitre": "Corps humain",
+   "production": "Léa dit : « Quand on respire, on inspire de l'oxygène et on rejette seulement du dioxyde de carbone. »",
+   "diag": [
+    "Elle croit que l'air expiré ne contient plus d'oxygène",
+    "Elle ne connaît pas les poumons",
+    "Elle confond inspiration et expiration",
+    "Elle a raison"
+   ],
+   "diagEx": "L'air expiré contient encore environ 16 % d'O₂ (21 % dans l'air inspiré) et environ 4 % de CO₂ (0,04 % inspiré).",
+   "rem": [
+    "Comparer les compositions de l'air inspiré et expiré dans un tableau et rappeler que le bouche-à-bouche fonctionne justement grâce à cet oxygène restant",
+    "Lui faire apprendre les pourcentages",
+    "Lui dire qu'elle se trompe",
+    "Lui faire dessiner les poumons"
+   ],
+   "remEx": "Les données chiffrées et un exemple concret (bouche-à-bouche) corrigent la conception du « tout ou rien ».",
+   "modele": "On ne garde qu'une partie de l'oxygène qu'on respire : l'air qu'on rejette en contient encore beaucoup. Il passe d'environ 21 % à 16 %, et le dioxyde de carbone augmente. C'est pour ça que le bouche-à-bouche peut sauver quelqu'un."
   }
  ]
 }
