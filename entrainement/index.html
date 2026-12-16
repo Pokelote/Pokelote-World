@@ -44,6 +44,9 @@ nav button.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
 .stat{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .jauge{height:8px;border-radius:4px;background:#0f1828;overflow:hidden;width:110px;flex-shrink:0}
 .jauge i{display:block;height:100%}
+.prio{border-color:var(--warn)}
+.stat b{white-space:nowrap}
+details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc2);padding:6px 0}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tile{background:#0f1828;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .tile b{display:block;font-size:24px}
@@ -61,12 +64,12 @@ details summary{cursor:pointer;color:var(--acc2)}
     <button data-v="quiz">🗂️ Quiz du jour</button>
     <button data-v="metro">🚇 Métro (écrit)</button>
     <button data-v="voiture">🚗 Voiture (oral)</button>
-    <button data-v="progres">📊 Progression</button>
+    <button data-v="progres">📊 Bilan</button>
     <button data-v="acadomia">🎓 Acadomia</button>
   </nav>
   <div id="app"><p class="mute">Chargement…</p></div>
 </main>
-<script src="../crpe/diagnostic/generateurs.js?v=3"></script>
+<script src="../crpe/diagnostic/generateurs.js?v=4"></script>
 <script>
 const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
@@ -118,7 +121,7 @@ function ecrire(cle, obj) {
   clearTimeout(enAttente[cle]);
   enAttente[cle] = setTimeout(() => pousser(cle), 400);
 }
-let CARTES, BANQUE, ETAT, RANS, MATS, DIAG, LOG;
+let CARTES, BANQUE, ETAT, RANS, MATS, DIAG, LOG, ACA;
 
 // ---------- Ce qu'il faut apprendre aujourd'hui ----------
 // Cartes à revoir (date arrivée) + quelques nouvelles cartes (matières alternées) + QCM sur les thèmes
@@ -144,6 +147,8 @@ function programmeDuJour() {
   const nbNouv = leger ? 4 : NOUVELLES;
   const fragiles = themesFragiles();
   const dejaFaitAuj = new Set(LOG.log.filter((l) => l.d.slice(0, 10) === AUJ).map((l) => l.id));
+  const libreQ = (x) => !dejaFaitAuj.has(x.id) && !maitrisee(x.id);
+  const variante = (t) => { const g = window.GEN_CRPE ? window.GEN_CRPE.parTheme([t], 1)[0] : null; return g ? etiqueter(g) : null; };
   const qcm = [];
   const nbQcm = leger ? 3 : 6;
   // QCM : la moitié sur les thèmes fragiles, le reste en rotation sur tout le programme.
@@ -152,7 +157,7 @@ function programmeDuJour() {
   for (let tour = 0; qcm.length < nbFragiles && tour < 4; tour++) {
     pool.forEach((t) => {
       if (qcm.length >= nbFragiles) return;
-      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && !dejaFaitAuj.has(x.id) && !qcm.includes(x)))[0];
+      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && libreQ(x) && !qcm.includes(x)))[0] || variante(t);
       if (q) qcm.push(q);
     });
   }
@@ -160,7 +165,7 @@ function programmeDuJour() {
   for (let tour = 0; qcm.length < nbQcm && tour < 4; tour++) {
     tous.forEach((t) => {
       if (qcm.length >= nbQcm) return;
-      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && !dejaFaitAuj.has(x.id) && !qcm.includes(x)))[0];
+      const q = shuffle(BANQUE.questions.filter((x) => x.theme === t && libreQ(x) && !qcm.includes(x)))[0] || variante(t);
       if (q) qcm.push(q);
     });
   }
@@ -179,7 +184,7 @@ const SOURCE_MAT = { maths: ["Maths"], francais: ["Français"], hg: ["Histoire-g
 function source() { try { const v = localStorage.getItem("crpe-source"); return SOURCES[v] ? v : "jour"; } catch (e) { return "jour"; } }
 function survol(src, n) {
   const vus = new Set(LOG.log.map((l) => l.id));
-  const pool = BANQUE.questions.filter((q) => SOURCE_MAT[src].includes(q.matiere));
+  const pool = BANQUE.questions.filter((q) => SOURCE_MAT[src].includes(q.matiere) && !maitrisee(q.id) && !faiteAujourdhui(q.id));
   const parTheme = {};
   pool.forEach((q) => (parTheme[q.theme] = parTheme[q.theme] || []).push(q));
   const rang = (q) => (vus.has(q.id) ? 2 : q.id.startsWith("s") ? 0 : 1);
@@ -199,6 +204,26 @@ function brancherSource(vue) {
   const e = document.getElementById("src");
   if (e) e.onchange = () => { try { localStorage.setItem("crpe-source", e.value); } catch (x) {} PROG = null; vue(); };
 }
+
+// ---------- Mémoire anti-répétition (demande de Clément du 16/12/2026) ----------
+// « Trop de répétitions de la même question exactement : je connais la réponse par cœur, pas la méthode. »
+// - une question de banque réussie la dernière fois n'est plus reposée pendant 60 jours (on prend une
+//   variante fabriquée sur le même thème) ; ratée, elle revient, mais plus le jour même ;
+// - les questions fabriquées déjà vues (signature énoncé + réponse) ne sont plus reproduites.
+let DERNIER = {}; // id → { juste, d }
+function memoriser(l) {
+  if (l.id && l.juste !== null && l.juste !== undefined) DERNIER[l.id] = { juste: l.juste, d: l.d };
+  if (l.k && window.GEN_CRPE) window.GEN_CRPE.dejaVus.add(l.k);
+}
+function maitrisee(id) { const v = DERNIER[id]; return !!(v && v.juste && v.d >= plusJours(-60)); }
+function faiteAujourdhui(id) { const v = DERNIER[id]; return !!(v && v.d.slice(0, 10) === AUJ); }
+function sig(item) {
+  if (!window.GEN_CRPE) return null;
+  if (item.type === "carte" && item.c.gen) return window.GEN_CRPE.signature({ question: item.c.q, choix: [item.c.r], bonne: 0 });
+  if (item.type === "qcm" && item.q.genere) return window.GEN_CRPE.signature(item.q);
+  return null;
+}
+const MAT_THEME = (t) => (/^(c-)?m-/.test(t) ? "maths" : /^(c-)?h-/.test(t) ? "hgemc" : "francais");
 
 // ---------- Enregistrement d'une réponse ----------
 function noter(item, juste, mode) {
@@ -223,6 +248,9 @@ function noter(item, juste, mode) {
     const q = item.q;
     LOG.log.push({ d: new Date().toISOString(), src: "qcm", id: q.id, matiere: MAT_QCM[q.matiere], theme: q.theme, juste, mode });
   }
+  const der = LOG.log[LOG.log.length - 1], k = sig(item);
+  if (k) der.k = k;
+  memoriser(der);
   if (LOG.log.length > 4000) LOG.log = LOG.log.slice(-4000);
   ecrire("crpe-entrainement", LOG);
 }
@@ -278,7 +306,7 @@ function vueMetro() {
   $app.insertAdjacentHTML("afterbegin", choixSource()); brancherSource(vueMetro);
 }
 function libre(n) {
-  const qs = shuffle(BANQUE.questions).slice(0, Math.ceil(n / 2)).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
+  const qs = shuffle(BANQUE.questions.filter((q) => !maitrisee(q.id))).slice(0, Math.ceil(n / 2)).map((q) => ({ type: "qcm", q, ordre: shuffle([0, 1, 2, 3]) }));
   const cs = shuffle(CARTES.filter((c) => MATS.includes(c.matiere))).slice(0, Math.floor(n / 2)).map((c) => ({ type: "carte", c }));
   return shuffle([...qs, ...cs]);
 }
@@ -367,7 +395,8 @@ function quizEcrire(m, q) { try { localStorage.setItem(quizCle(m), JSON.stringif
 // premier), utilisables en QCM comme en réponse libre.
 const MAT_BANQUE = { maths: "Maths", francais: "Français", hgemc: "Histoire-géo-EMC" };
 function difficiles(m, themes, n) {
-  return shuffle(BANQUE.questions.filter((q) => q.difficile && q.matiere === MAT_BANQUE[m] && (!themes || themes.includes(q.theme)))).slice(0, n)
+  const rang = (q) => (maitrisee(q.id) ? 3 : faiteAujourdhui(q.id) ? 2 : DERNIER[q.id] ? 1 : 0);
+  return shuffle(BANQUE.questions.filter((q) => q.difficile && q.matiere === MAT_BANQUE[m] && (!themes || themes.includes(q.theme)))).sort((a, b) => rang(a) - rang(b)).slice(0, n)
     .map((q) => ({ id: q.id, matiere: m, groupe: "🔥 " + ((BANQUE.themes[q.theme] || {}).label || q.themeLabel), theme: q.theme, type: "Difficile", q: q.question, r: q.choix[q.bonne], ex: q.explication, gen: true, choix: [q.choix[q.bonne], ...q.choix.filter((_, k) => k !== q.bonne)] }));
 }
 function difficileLancer(m) {
@@ -378,9 +407,9 @@ function quizCreer(m, nom) {
   const cartes = CARTES.filter((c) => c.matiere === m);
   const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
   const autres = cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ).sort((a, b) => (ETAT[a.id].last || "").localeCompare(ETAT[b.id].last || ""));
-  const choix = [...dues, ...neuves, ...autres].slice(0, 6);
-  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer([nom], 4).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix })) : [];
-  const q = { cartes: shuffle([...choix, ...gen]), fait: false, ok: 0, ko: 0 };
+  const choix = [...dues, ...neuves].slice(0, 6);
+  const gen = window.GEN_CRPE ? window.GEN_CRPE.generer([nom], 10 - choix.length).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix })) : [];
+  const q = { cartes: shuffle([...choix, ...gen, ...autres].slice(0, 10)), fait: false, ok: 0, ko: 0 };
   quizEcrire(m, q);
   return q;
 }
@@ -434,7 +463,9 @@ function vueQuiz() {
   $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
     const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
     if (b.dataset.qm) quizModeEcrire(b.dataset.qm);
-    const q = quizLire(m) || quizCreer(m, nom);
+    let q = quizLire(m);
+    if (q && q.res && Object.keys(q.res).length) { q.cartes = variantes(q.cartes); quizEcrire(m, q); }
+    q = q || quizCreer(m, nom);
     M = { items: preparer(q.cartes), i: 0, ok: 0, ko: 0, quiz: m, mode: quizMode() };
     metroItem();
   }));
@@ -459,7 +490,7 @@ function quizFin() {
   document.getElementById("qz").onclick = () => aller("quiz");
   document.getElementById("prog").onclick = () => aller("progres");
   const oral = document.getElementById("oral");
-  if (oral) oral.onclick = () => { M = { items: preparer(q.cartes, "libre"), i: 0, ok: 0, ko: 0, quiz: M.quiz, mode: "libre" }; metroItem(); };
+  if (oral) oral.onclick = () => { q.cartes = variantes(q.cartes); quizEcrire(M.quiz, q); M = { items: preparer(q.cartes, "libre"), i: 0, ok: 0, ko: 0, quiz: M.quiz, mode: "libre" }; metroItem(); };
 }
 
 // ---------- Quiz par partie (demande du 14/12/2026) ----------
@@ -512,34 +543,24 @@ const PARTIES = {
   ],
 };
 const GEN_CLE = { maths: "maths", francais: "francais", hgemc: "hg" };
-let GEN_THEMES = null; // générateur → thèmes qu'il produit (repéré par quelques tirages)
 function genParTheme(m, themes, n) {
   const G = window.GEN_CRPE;
-  if (!G) return [];
-  if (!GEN_THEMES) {
-    GEN_THEMES = {};
-    for (const k of ["maths", "francais", "hg"]) GEN_THEMES[k] = G[k].map((g) => { const t = new Set(); for (let i = 0; i < 6; i++) { try { t.add(g().theme); } catch (e) {} } return t; });
-  }
-  const gens = G[GEN_CLE[m]].filter((g, i) => themes.some((t) => GEN_THEMES[GEN_CLE[m]][i].has(t)));
-  // didactique générale : rangée avec les générateurs de français
-  const out = [], vus = new Set();
-  for (let essais = 0; gens.length && out.length < n && essais < n * 30; essais++) {
-    let q; try { q = gens[Math.floor(Math.random() * gens.length)](); } catch (e) { q = null; }
-    if (!q || !themes.includes(q.theme) || vus.has(q.question)) continue;
-    vus.add(q.question);
-    out.push({ id: `g-${Date.now().toString(36)}-${out.length}`, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix });
-  }
-  return out;
+  if (!G || !themes.length) return [];
+  return G.parTheme(themes, n).map((q) => ({ id: q.id, matiere: m, groupe: (BANQUE.themes[q.theme] || {}).label || q.theme, theme: q.theme, type: "Exemple", q: q.question, r: q.choix[0], ex: q.explication, gen: true, choix: q.choix }));
+}
+// Refaire un quiz déjà fait : les cartes du cours restent, les exemples sont remplacés par des variantes.
+function variantes(cartes) {
+  return cartes.map((c) => (c.gen && c.type === "Exemple" ? genParTheme(c.matiere, [c.theme], 1)[0] || c : c));
 }
 function partieCreer(m, k) {
   const [, groupes, themes] = PARTIES[m][k];
   const cartes = CARTES.filter((c) => c.matiere === m && groupes.includes(c.groupe));
   const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
   const autres = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ));
-  const choix = [...dues, ...neuves, ...autres].slice(0, 10);
-  const dur = difficiles(m, themes, 4);
+  const choix = [...dues, ...neuves].slice(0, 10);
+  const dur = difficiles(m, themes, 4).filter((c) => !maitrisee(c.id));
   const gen = genParTheme(m, themes, Math.max(5, 15 - choix.length - dur.length));
-  return shuffle([...choix, ...dur, ...gen]);
+  return shuffle([...choix, ...dur, ...gen, ...autres].slice(0, Math.max(15, choix.length + dur.length + gen.length)));
 }
 function partiesHtml() {
   return `<div class="card"><h2>🎯 Quiz par partie</h2><p class="mute" style="margin:0">Une partie de la matière à la fois : les cartes de la partie + des questions nouvelles à chaque quiz. Idéal juste après avoir recopié une fiche. Même façon de répondre que ci-dessus (${quizMode() === "qcm" ? "QCM" : "réponse libre"}).</p></div>
@@ -745,6 +766,169 @@ function finVoiture() {
 // ---------- Progression ----------
 function couleur(p) { return p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--or)" : "var(--ko)"; }
 function jauge(p) { return `<div class="jauge"><i style="width:${Math.round(p * 100)}%;background:${couleur(p)}"></i></div>`; }
+// ---------- Bilan concours (demande de Clément du 16/12/2026) ----------
+// « Tout ce que je fais en rapport avec l'apprentissage pour devenir prof doit être pris en compte pour faire
+// mon bilan régulier, mettre en avant mes forces et mes faiblesses. » Sources : réponses de l'entraînement
+// (quiz, métro, voiture, boîtes, quiz CRPE), diagnostics, exercices mixtes, Acadomia (séances, révision
+// intensive, mode prof), fiches recopiées, parcours, planning. Un point est gardé chaque semaine.
+let EXTRA = {};
+const EPREUVES = {
+  "Français": ["Grammaire (classes, fonctions, phrase)", "Conjugaison et valeurs des temps", "Orthographe et accords", "Lexique et figures de style", "Lecture et analyse de texte", "Didactique du français"],
+  "Maths": ["Nombres et calcul", "Grandeurs et mesures", "Géométrie", "Proportionnalité et pourcentages", "Algèbre et fonctions", "Données et probabilités", "Algorithmique", "Problèmes", "Didactique des maths"],
+  "Histoire-géo-EMC": ["Histoire", "Géographie", "EMC", "Didactique de l'histoire-géo"],
+  "Posture d'enseignant": ["Analyser une erreur d'élève", "Choisir une remédiation", "Expliquer à un élève", "Didactique générale et système éducatif"],
+  "Autres matières (programme élève)": ["Anglais", "Sciences"],
+};
+const ICONES = { "Français": "📖", "Maths": "📐", "Histoire-géo-EMC": "🌍", "Posture d'enseignant": "🧑‍🏫", "Autres matières (programme élève)": "🎒" };
+// matière + clé (thème, groupe de cartes ou chapitre) → [épreuve, sous-domaine]
+function domaine(mat, cle) {
+  const k = String(cle || "").toLowerCase(), m = String(mat || "").toLowerCase();
+  if (/^(c-d-|d-)|didactique générale|système/.test(k) || m === "didac" || m === "didactique") return ["Posture d'enseignant", "Didactique générale et système éducatif"];
+  if (/anglais/.test(m) || /^an-/.test(k)) return ["Autres matières (programme élève)", "Anglais"];
+  if (/sciences/.test(m)) return ["Autres matières (programme élève)", "Sciences"];
+  if (/^(c-)?m-|^ran |maths/.test(k) || /^(maths|mathématiques)$/.test(m) || /^ma-/.test(k)) {
+    const D = "Maths";
+    if (/didac/.test(k)) return [D, "Didactique des maths"];
+    if (/ran (1|2|9)$|geo|géom|triangle|pythag|thalès|transfo|symétr|angle|cours/.test(k)) return [D, "Géométrie"];
+    if (/ran (6)$|grandeur|aire|périm|volume|mesure|durée/.test(k)) return [D, "Grandeurs et mesures"];
+    if (/ran (7|11)$|proportion|pourcent|échelle|vitesse/.test(k)) return [D, "Proportionnalité et pourcentages"];
+    if (/ran (8|10)$|littéral|litteral|équation|equation|fonction|identit/.test(k)) return [D, "Algèbre et fonctions"];
+    if (/stat|proba/.test(k)) return [D, "Données et probabilités"];
+    if (/ran 12$|algo|tableur|scratch/.test(k)) return [D, "Algorithmique"];
+    if (/problème|mixte/.test(k)) return [D, "Problèmes"];
+    return [D, "Nombres et calcul"];
+  }
+  if (/^(c-)?h-|^hi-|histoire|géographie|emc|^cm1 ·|^cm2 ·|^6e ·|frise/.test(k) || /hgemc|histoire/.test(m)) {
+    const D = "Histoire-géo-EMC";
+    if (/didac|démarche/.test(k)) return [D, "Didactique de l'histoire-géo"];
+    if (/geo|géo/.test(k) && !/histoire/.test(k.replace("histoire-géo · ", ""))) return [D, "Géographie"];
+    if (/emc|citoyen|laïc/.test(k)) return [D, "EMC"];
+    return [D, "Histoire"];
+  }
+  const D = "Français";
+  if (/didac/.test(k)) return [D, "Didactique du français"];
+  if (/conjug|valeur|verbe|temps|subjonctif|conditionnel|passé|imparfait|futur|pc-imp/.test(k)) return [D, "Conjugaison et valeurs des temps"];
+  if (/accord|orthographe|homophone|a \/ à|on \/ ont|s'est|pp-cod|^fr-(a|on|ses)$/.test(k)) return [D, "Orthographe et accords"];
+  if (/lexique|figure|vocabulaire/.test(k)) return [D, "Lexique et figures de style"];
+  if (/texte|lecture|compréhension|discours|énonciation|code/.test(k)) return [D, "Lecture et analyse de texte"];
+  return [D, "Grammaire (classes, fonctions, phrase)"];
+}
+function bilanCalcul() {
+  const ev = []; // { ep, sd, cle, label, juste (0..1), d, w, src }
+  const now = Date.now();
+  const push = (mat, cle, label, juste, d, w, src) => { const [ep, sd] = domaine(mat, cle); ev.push({ ep, sd, raw: cle, cle: ep + "|" + (label || cle), label: label || cle, juste: +juste, d: d || new Date().toISOString(), w: w || 1, src }); };
+  const lab = (t) => (BANQUE.themes[t] || {}).label || t;
+  // 1. Entraînement CRPE : chaque réponse (QCM, cartes, quiz CRPE)
+  LOG.log.forEach((l) => { if (l.juste === null || l.juste === undefined) return; push(l.matiere, l.theme, l.src === "carte" ? `Cartes · ${l.theme}` : lab(l.theme), l.juste, l.d, 1, "entraînement"); });
+  // 2. Diagnostics (le dernier passage de chaque test compte)
+  DIAG.passages.filter((p) => !p.ignore && p.parTheme).forEach((p) => Object.entries(p.parTheme).forEach(([t, v]) => { for (let i = 0; i < v.vus; i++) push("", t, lab(t), i < v.justes, p.date, 1, "diagnostic"); }));
+  // 3. Exercices mixtes (maths, sur feuille)
+  Object.entries(EXTRA.mixtes || {}).forEach(([j, r]) => Object.values(r || {}).forEach((v) => push("maths", "problème mixte", "Exercices mixtes (problèmes)", v === "ok" ? 1 : v === "partiel" ? 0.5 : 0, j.slice(0, 10) + "T12:00:00", 1.5, "exercices mixtes")));
+  // 4. Acadomia : séances (par thème), révision intensive (par chapitre), mode prof, explications rédigées
+  const A = ACA || {};
+  Object.entries(A.statsThemes || {}).forEach(([t, v]) => { for (let i = 0; i < (v.vus || 0); i++) push(/^an-/.test(t) ? "anglais" : "", t, `Acadomia · ${t}`, i < (v.justes || 0), v.dernier, 0.7, "Acadomia"); });
+  const derInt = ((A.intensif || []).slice(-1)[0] || {}).date;
+  Object.entries((A.college || {}).chap || {}).forEach(([k, v]) => { const [mat, chap] = k.split(" · "); for (let i = 0; i < v.vus; i++) push(mat, `${mat} · ${chap}`, `Acadomia · ${k}`, i < v.justes, derInt, 0.7, "Acadomia"); });
+  (A.prof || []).forEach((s) => (s.items || []).forEach((it) => {
+    push("prof", "", "Mode prof · diagnostic", it.diag, s.date, 1, "mode prof"); ev[ev.length - 1].ep = "Posture d'enseignant"; ev[ev.length - 1].sd = "Analyser une erreur d'élève";
+    push("prof", "", "Mode prof · remédiation", it.rem, s.date, 1, "mode prof"); ev[ev.length - 1].ep = "Posture d'enseignant"; ev[ev.length - 1].sd = "Choisir une remédiation";
+    push("prof", "", "Mode prof · explication", it.auto, s.date, 1, "mode prof"); ev[ev.length - 1].ep = "Posture d'enseignant"; ev[ev.length - 1].sd = "Expliquer à un élève";
+  }));
+  // Score : moyenne pondérée, les réponses récentes comptent plus (poids divisé par 2 tous les 30 jours).
+  const poids = (e) => e.w * Math.pow(0.5, Math.max(0, now - new Date(e.d).getTime()) / (30 * 864e5));
+  const agr = (l) => { let a = 0, b = 0; l.forEach((e) => { const p = poids(e); a += p * e.juste; b += p; }); return { n: l.length, p: b ? a / b : null }; };
+  const recent = (l, de, a) => l.filter((e) => { const t = now - new Date(e.d).getTime(); return t >= de * 864e5 && t < a * 864e5; });
+  const sd = {}, th = {};
+  ev.forEach((e) => { (sd[e.ep + "|" + e.sd] = sd[e.ep + "|" + e.sd] || []).push(e); (th[e.cle] = th[e.cle] || []).push(e); });
+  const eps = Object.entries(EPREUVES).map(([ep, sds]) => {
+    const lignes = sds.map((s) => { const l = sd[ep + "|" + s] || [], r = agr(l), r14 = agr(recent(l, 0, 14)), avant = agr(recent(l, 14, 60)); return { s, ...r, tend: r14.n >= 3 && avant.n >= 3 ? r14.p - avant.p : null }; });
+    const trav = lignes.filter((x) => x.n >= 5);
+    const p = trav.length ? trav.reduce((a, x) => a + x.p, 0) / trav.length : null;
+    const tous = sds.flatMap((s) => sd[ep + "|" + s] || []), r14 = agr(recent(tous, 0, 14)), avant = agr(recent(tous, 14, 60));
+    return { ep, p, couverture: trav.length / sds.length, n: tous.length, lignes, tend: r14.n >= 5 && avant.n >= 5 ? r14.p - avant.p : null };
+  });
+  const themes = Object.entries(th).map(([k, l]) => ({ k, label: l[0].label, ep: l[0].ep, sd: l[0].sd, raw: l[0].raw, ...agr(l) })).filter((t) => t.n >= 4);
+  const forces = themes.filter((t) => t.p >= 0.8).sort((a, b) => b.p * Math.sqrt(b.n) - a.p * Math.sqrt(a.n)).slice(0, 6);
+  const faiblesses = themes.filter((t) => t.p < 0.7).sort((a, b) => a.p - b.p || b.n - a.n).slice(0, 6);
+  const nonTravailles = eps.flatMap((e) => e.lignes.filter((x) => x.n < 5).map((x) => ({ ep: e.ep, s: x.s, n: x.n })));
+  // Régularité et activité
+  const jours = new Set([...LOG.log.map((l) => l.d.slice(0, 10)), ...(A.seances || []).map((s) => s.date.slice(0, 10)), ...(A.intensif || []).map((s) => s.date.slice(0, 10)), ...(A.prof || []).map((s) => s.date.slice(0, 10))]);
+  const actifs14 = [...Array(14)].filter((_, i) => jours.has(plusJours(-i))).length;
+  // réponses datées une par une (entraînement, diagnostics, mixtes, mode prof) + séries Acadomia à leur date
+  const dans = (d, de, a) => { const t = now - new Date(d).getTime(); return t >= de * 864e5 && t < a * 864e5; };
+  const repSemaine = (de, a) => ev.filter((e) => e.src !== "Acadomia" && dans(e.d, de, a)).length + [...(A.seances || []), ...(A.intensif || [])].filter((x) => dans(x.date, de, a)).reduce((n, x) => n + (x.total || (x.questions || []).length || 0), 0);
+  const act = {
+    actifs14, cette: repSemaine(0, 7), precedente: repSemaine(7, 14), total: ev.length,
+    fiches: Object.values(EXTRA.fichiers || {}).filter((v) => v === "termine").length, fichesEnCours: Object.values(EXTRA.fichiers || {}).filter((v) => v === "en-cours").length,
+    parcours: Object.values(EXTRA.parcours || {}).filter((v) => v === "fait").length, explications: (A.seances || []).reduce((a, s) => a + (s.pedago || []).filter((p) => p.reponse && !/^\s*je ne sais pas/i.test(p.reponse)).length, 0), seances: (A.seances || []).length, intensif: (A.intensif || []).length, prof: (A.prof || []).length,
+    cartesSues: Object.values(ETAT).filter((e) => e.next > AUJ && (e.ok || 0) > 0).length, diagnostics: DIAG.passages.length,
+  };
+  return { eps, forces, faiblesses, nonTravailles, act };
+}
+function semaineIso(d = new Date()) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const j = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - j); const a = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return `${t.getUTCFullYear()}-S${String(Math.ceil(((t - a) / 864e5 + 1) / 7)).padStart(2, "0")}`; }
+function bilanHtml() {
+  const B = bilanCalcul(), pc = (p) => (p === null ? "—" : Math.round(p * 100) + " %"), coul = (p) => (p === null ? "var(--mute)" : p >= 0.8 ? "var(--ok)" : p >= 0.6 ? "var(--or)" : "var(--ko)");
+  const fleche = (t) => (t === null ? "" : t > 0.04 ? ` <span class="ok-t">↗ +${Math.round(t * 100)}</span>` : t < -0.04 ? ` <span class="ko-t">↘ ${Math.round(t * 100)}</span>` : ` <span class="mute">→ stable</span>`);
+  // point de la semaine (gardé en ligne pour suivre l'évolution)
+  const sem = semaineIso(), H = (EXTRA.historique = EXTRA.historique || {});
+  H[sem] = { date: new Date().toISOString(), ...Object.fromEntries(B.eps.map((e) => [e.ep, e.p === null ? null : Math.round(e.p * 100)])), reponses: B.act.cette };
+  ecrire("crpe-bilan-historique", H);
+  const semaines = Object.keys(H).sort().slice(-8);
+  const conseil = [];
+  if (B.faiblesses[0]) conseil.push(`Reprends en priorité « ${B.faiblesses[0].label} » (${pc(B.faiblesses[0].p)}) : relis la fiche, puis fais le quiz ciblé ci-dessous.`);
+  if (B.faiblesses[1]) conseil.push(`Ensuite « ${B.faiblesses[1].label} » (${pc(B.faiblesses[1].p)}).`);
+  const trou = B.nonTravailles.find((x) => x.ep !== "Autres matières (programme élève)");
+  if (trou) conseil.push(`Partie encore peu travaillée : ${trou.ep} · ${trou.s}. Une première série dessus cette semaine.`);
+  if (B.act.actifs14 < 8) conseil.push(`Régularité : ${B.act.actifs14} jours actifs sur 14. Vise un peu chaque jour plutôt qu'une grosse séance.`);
+  const ligneTheme = (t, i, fai) => `<div class="stat"><span>${esc(t.label)}<br><small class="mute">${esc(t.ep)} · ${esc(t.sd)} · ${t.n} réponses</small></span><span style="display:flex;gap:8px;align-items:center"><b style="color:${coul(t.p)}">${pc(t.p)}</b>${fai ? `<button class="btn sec" style="padding:6px 12px" data-cible="${i}">S'entraîner</button>` : ""}</span></div>`;
+  return `
+    <div class="card"><h2>📊 Bilan concours</h2>
+      <p class="mute" style="margin:0 0 10px">Calculé en direct sur tout ce que tu fais : quiz, métro, voiture, boîtes, diagnostics, exercices mixtes, Acadomia (séances, révision intensive, mode prof) et ton parcours. Les réponses récentes comptent plus que les anciennes.</p>
+      ${B.eps.map((e) => `<div class="stat"><span>${ICONES[e.ep]} <b>${esc(e.ep)}</b><br><small class="mute">${e.n} réponses · ${Math.round(e.couverture * 100)} % des parties travaillées</small></span><span style="display:flex;gap:8px;align-items:center">${e.p === null ? "" : jauge(e.p)}<b style="color:${coul(e.p)}">${pc(e.p)}</b>${fleche(e.tend)}</span></div>`).join("")}
+      <p class="mute" style="margin:8px 0 0">↗ / ↘ : évolution des 14 derniers jours par rapport aux semaines précédentes.</p></div>
+    ${conseil.length ? `<div class="card prio"><h2>🧭 Cette semaine</h2><ol style="margin:0;padding-left:20px">${conseil.map((c) => `<li style="margin:4px 0">${esc(c)}</li>`).join("")}</ol></div>` : ""}
+    <div class="card"><h2>💪 Tes forces</h2>${B.forces.length ? B.forces.map((t, i) => ligneTheme(t, i, false)).join("") : `<p class="mute">Pas encore assez de réponses (4 au moins par thème).</p>`}</div>
+    <div class="card"><h2>🎯 Tes faiblesses</h2>${B.faiblesses.length ? B.faiblesses.map((t, i) => ligneTheme(t, i, true)).join("") : `<p class="mute">Aucun thème sous 70 % : continue à varier les exercices.</p>`}
+      <p class="mute" style="margin:8px 0 0">« S'entraîner » lance une série de questions nouvelles sur ce thème (variantes fabriquées, jamais les mêmes que celles déjà réussies).</p></div>
+    <div class="card"><h2>🗺️ Le détail par épreuve</h2>${B.eps.map((e) => `<details class="plus"><summary>${ICONES[e.ep]} ${esc(e.ep)} · ${pc(e.p)}</summary>${e.lignes.map((x) => `<div class="stat"><span>${esc(x.s)}<br><small class="mute">${x.n} réponse${x.n > 1 ? "s" : ""}</small></span><span><b style="color:${coul(x.n >= 5 ? x.p : null)}">${x.n >= 5 ? pc(x.p) : x.n ? "trop peu" : "pas travaillé"}</b>${fleche(x.tend)}</span></div>`).join("")}</details>`).join("")}</div>
+    <div class="card"><h2>🗓️ Régularité et travail fait</h2>
+      <div class="stat"><span>Jours actifs (14 derniers jours)</span><b>${B.act.actifs14} / 14</b></div>
+      <div class="stat"><span>Réponses cette semaine / semaine d'avant</span><b>${B.act.cette} / ${B.act.precedente}</b></div>
+      <div class="stat"><span>Fiches recopiées (terminées · en cours)</span><b>${B.act.fiches} · ${B.act.fichesEnCours}</b></div>
+      <div class="stat"><span>Étapes du parcours CRPE faites</span><b>${B.act.parcours}</b></div>
+      <div class="stat"><span>Cartes des boîtes mises de côté</span><b>${B.act.cartesSues} / ${CARTES.length}</b></div>
+      <div class="stat"><span>Diagnostics passés</span><b>${B.act.diagnostics}</b></div>
+      <div class="stat"><span>Acadomia : séances · séries intensives · mode prof</span><b>${B.act.seances} · ${B.act.intensif} · ${B.act.prof}</b></div>
+      <div class="stat"><span>Explications rédigées pour un élève</span><b>${B.act.explications}</b></div></div>
+    <div class="card"><h2>📈 Bilans des semaines</h2>
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Semaine</th>${["Français", "Maths", "Histoire-géo-EMC", "Posture d'enseignant"].map((e) => `<th>${ICONES[e]}</th>`).join("")}<th>Rép.</th></tr>
+      ${semaines.map((s) => `<tr><td>${s}</td>${["Français", "Maths", "Histoire-géo-EMC", "Posture d'enseignant"].map((e) => `<td style="text-align:center;color:${coul(H[s][e] === null || H[s][e] === undefined ? null : H[s][e] / 100)}">${H[s][e] === null || H[s][e] === undefined ? "—" : H[s][e] + " %"}</td>`).join("")}<td style="text-align:center">${H[s].reponses || 0}</td></tr>`).join("")}</table></div>
+      <p class="mute" style="margin:8px 0 0">Un point est enregistré chaque semaine où tu ouvres ce bilan : tu vois ta progression d'une semaine à l'autre.</p></div>
+    <details class="plus"><summary>Comment c'est calculé</summary><p class="mute">Chaque réponse est rangée dans une épreuve du concours et une partie du programme. Score d'une partie : moyenne des réponses (une réponse « partielle » compte pour moitié), les plus récentes pesant plus (poids divisé par deux tous les 30 jours). Les questions d'Acadomia (niveau élève) comptent un peu moins que celles du CRPE. Score d'une épreuve : moyenne des parties travaillées (5 réponses au moins). Force : thème à 80 % et plus ; faiblesse : sous 70 % (4 réponses au moins).</p></details>`;
+}
+function brancherBilan() {
+  const B = bilanCalcul();
+  $app.querySelectorAll("[data-cible]").forEach((b) => (b.onclick = () => {
+    const t = B.faiblesses[+b.dataset.cible];
+    if (t.ep === "Posture d'enseignant" && /Mode prof|Explications/.test(t.label)) return vueAcadomia("&prof=1");
+    if (/^Acadomia/.test(t.label)) return aller("acadomia");
+    const cle = String(t.raw || "");
+    const m = MAT_THEME(cle), themeId = /^c-/.test(cle) ? cle : null;
+    let cartes = [];
+    if (themeId) cartes = [...genParTheme(m, [themeId], 8), ...difficiles(m, [themeId], 3).filter((c) => !maitrisee(c.id)), ...shuffle(BANQUE.questions.filter((q) => q.theme === themeId && !q.difficile && !maitrisee(q.id))).slice(0, 4).map((q) => ({ id: q.id, matiere: m, groupe: lab2(q.theme), theme: q.theme, type: "Banque", q: q.question, r: q.choix[q.bonne], ex: q.explication, gen: true, choix: [q.choix[q.bonne], ...q.choix.filter((_, k) => k !== q.bonne)] }))];
+    else {
+      const k = (PARTIES[m] || []).findIndex((p) => p[1].includes(cle));
+      if (k >= 0) return partieLancer(m, k);
+      cartes = genParTheme(m, Object.keys(BANQUE.themes).filter((x) => domaine(m, x)[1] === t.sd && /^c-/.test(x)), 12);
+      if (!cartes.length) cartes = genParTheme(m, Object.keys(BANQUE.themes).filter((x) => MAT_THEME(x) === m && /^c-/.test(x)), 12);
+    }
+    if (!cartes.length) return alert("Pas encore d'exercice fabriqué pour ce thème : reprends la fiche correspondante.");
+    M = { items: preparer(shuffle(cartes)), i: 0, ok: 0, ko: 0, mode: quizMode() };
+    metroItem();
+  }));
+}
+const lab2 = (t) => (BANQUE.themes[t] || {}).label || t;
+
 function vueProgres() {
   const mat = {};
   const add = (m, juste) => { const s = (mat[m] = mat[m] || { vus: 0, justes: 0 }); s.vus++; if (juste) s.justes++; };
@@ -766,7 +950,7 @@ function vueProgres() {
   LOG.log.filter((l) => l.src === "qcm" && l.juste !== null).forEach((l) => { const s = (parTheme[l.theme] = parTheme[l.theme] || { vus: 0, justes: 0 }); s.vus++; if (l.juste) s.justes++; });
   const cartesVues = Object.keys(ETAT).length, cartesAcquises = Object.values(ETAT).filter((e) => e.next > AUJ && (e.ok || 0) > 0).length;
   const serie = (() => { let n = 0; for (let i = 0; ; i++) { const j = plusJours(-i); if (LOG.log.some((l) => l.d.slice(0, 10) === j)) n++; else if (i > 0) break; else continue; } return n; })();
-  $app.innerHTML = `
+  $app.innerHTML = bilanHtml() + `<details class="plus"><summary>📉 Détails de l'entraînement CRPE (courbe, thèmes, diagnostics)</summary>
     <div class="card"><h2>📊 Vue d'ensemble</h2>
       <div class="tiles"><div class="tile"><b>${serie}</b><span class="mute">jour${serie > 1 ? "s" : ""} d'affilée</span></div>
       <div class="tile"><b>${cartesAcquises}/${CARTES.length}</b><span class="mute">cartes de côté</span></div>
@@ -778,13 +962,14 @@ function vueProgres() {
     <div class="card"><h2>Par thème (diagnostic + QCM)</h2>
       ${Object.keys(parTheme).length ? Object.entries(parTheme).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(([t, s]) => { const p = s.justes / s.vus; return `<div class="stat"><span>${esc((BANQUE.themes[t] || {}).label || t)}</span><span style="display:flex;gap:8px;align-items:center">${jauge(p)}<span style="min-width:44px;text-align:right">${s.justes}/${s.vus}</span></span></div>`; }).join("") : `<p class="mute">Fais le diagnostic (Révisions CRPE → Diagnostic) pour voir tes thèmes.</p>`}
       <p class="mute" style="margin:8px 0 0">🔴 moins de 50 % · 🟠 50 à 79 % · 🟢 80 % et plus. Les thèmes rouges et orange sont prioritaires dans « Aujourd'hui ».</p></div>
-    ${DIAG.passages.length > 1 ? `<div class="card"><h2>Diagnostics</h2>${DIAG.passages.map((p) => `<div class="stat"><span>${new Date(p.date).toLocaleDateString("fr-FR")}</span><span>${p.score}/${p.total}</span></div>`).join("")}</div>` : ""}`;
+    ${DIAG.passages.length > 1 ? `<div class="card"><h2>Diagnostics</h2>${DIAG.passages.map((p) => `<div class="stat"><span>${new Date(p.date).toLocaleDateString("fr-FR")}</span><span>${p.score}/${p.total}</span></div>`).join("")}</div>` : ""}</details>`;
+  brancherBilan();
 }
 
 // ---------- Entretien Acadomia (déplacé ici le 15/12/2026 : « c'est la même chose qu'on révise ») ----------
 function vueAcadomia(extra) {
   $app.innerHTML = `<p class="mute" style="margin:0 0 8px">Entretien Acadomia · <a href="../Acadomia/index.html" target="_blank" style="color:var(--acc2)">ouvrir en plein écran ↗</a></p>
-    <iframe src="../Acadomia/index.html?v=20261216e${typeof extra === "string" ? extra : ""}" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
+    <iframe src="../Acadomia/index.html?v=20261216f${typeof extra === "string" ? extra : ""}" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
 }
 
 // ---------- Navigation ----------
@@ -805,6 +990,11 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
     CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions, ...extra.flat()] };
     [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };
+    LOG.log.forEach(memoriser);
+    ACA = await lire("acadomia-suivi", {}).catch(() => ({}));
+    const [fichiers, parcours, mixtes, historique] = await Promise.all(["crpe-fichiers-statut", "crpe-parcours-statut", "crpe-mixtes-resultats", "crpe-bilan-historique"].map((k) => lire(k, {}).catch(() => ({}))));
+    EXTRA = { fichiers, parcours, mixtes, historique };
+    ((ACA && ACA.genVus) || []).forEach((k) => window.GEN_CRPE && window.GEN_CRPE.dejaVus.add(k));
     // Matières décochées dans l'onglet Boîtes à questions : l'appli prend quand même les trois.
     if (!Array.isArray(MATS) || !MATS.length) MATS = ["maths", "francais", "hgemc"];
     RANS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
