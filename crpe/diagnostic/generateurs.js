@@ -871,6 +871,261 @@
       return H("emc", `${it[0]} :`, it[1], it[2], `Repère d'EMC : institutions, valeurs et symboles de la République.`);
     },
   ];
+
+  // ---------- Évaluation Acadomia du 16/12/2026 : chaque notion du test devient un générateur varié ----------
+  const SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (k) => String(k).replace("-", "⁻").replace(/\d/g, (d) => SUPS[d]);
+  const sg = (x) => (x < 0 ? "−" : "") + n(Math.abs(x));
+  const mathsEval = [
+    function negatifsComparer() {
+      const a = R(11, 399) / 10, b = R(11, 399) / 10; if (a === b) return negatifsComparer();
+      const g = Math.max(a, b), p = Math.min(a, b), t = R(0, 2);
+      if (t === 0) return M("decimaux", `Quel est le plus petit nombre : −${n(a)} ou −${n(b)} ?`, `−${n(g)}`, [`−${n(p)}`, "ils sont égaux", "on ne peut pas savoir sans calculatrice"], `Entre deux négatifs, le plus petit est le plus éloigné de zéro : ${n(g)} > ${n(p)}, donc −${n(g)} < −${n(p)}. Sur la droite graduée, −${n(g)} est plus à gauche.`);
+      if (t === 1) { const [x, y] = Math.random() < 0.5 ? [a, b] : [b, a]; const s = x > y ? "<" : ">"; return M("decimaux", `Complète : −${n(x)} … −${n(y)}`, s, [s === "<" ? ">" : "<", "=", "≥"], `Pour deux négatifs, l'ordre s'inverse par rapport à leurs distances à zéro : ${n(x)} ${s === "<" ? ">" : "<"} ${n(y)} donc −${n(x)} ${s} −${n(y)}.`); }
+      const l = [-a, -b, R(1, 99) / 10, -R(1, 9) / 10 * P([1, 10])].filter((v, i, t2) => t2.indexOf(v) === i);
+      if (l.length < 4) return negatifsComparer();
+      const c = l.slice().sort((u, v) => u - v), parDist = l.slice().sort((u, v) => Math.abs(u) - Math.abs(v)), j = (t2) => t2.map(sg).join(" < ");
+      return M("decimaux", `Range dans l'ordre croissant : ${melange(l).map(sg).join(" ; ")}`, j(c), [j(parDist), j(c.slice().reverse()), j([...c.filter((v) => v < 0).reverse(), ...c.filter((v) => v > 0)])], `On place d'abord les négatifs, du plus éloigné de zéro au plus proche, puis les positifs. Erreur typique : ranger selon la « taille » des chiffres sans tenir compte du signe.`);
+    },
+    function puissancesRegles() {
+      const a = R(2, 9), m = R(2, 5), p = R(2, 4), t = R(0, 4);
+      if (t === 0) { const b = R(2, 9); return M("decimaux", `${a}⁰ × ${b}⁰ =`, "1", ["0", String(a * b), String(a + b)], `Tout nombre non nul à la puissance 0 vaut 1 : ${a}⁰ = 1 et ${b}⁰ = 1, donc le produit vaut 1 × 1 = 1. (Exemple : 10⁰ = 1, et non 0.)`); }
+      if (t === 1) return M("decimaux", `${a}${sup(m)} × ${a}${sup(p)} =`, `${a}${sup(m + p)}`, [`${a}${sup(m * p)}`, `${a * a}${sup(m + p)}`, `${a * a}${sup(m * p)}`], `Même base : on additionne les exposants, aⁿ × aᵐ = aⁿ⁺ᵐ (${m} + ${p} = ${m + p}). On ne multiplie pas les bases.`);
+      if (t === 2) return M("decimaux", `(${a}${sup(m)})${sup(p)} =`, `${a}${sup(m * p)}`, [`${a}${sup(m + p)}`, `${a * p}${sup(m)}`, `${a}${sup(m)}${sup(p)}`], `Puissance d'une puissance : on multiplie les exposants, (aⁿ)ᵐ = aⁿˣᵐ (${m} × ${p} = ${m * p}).`);
+      if (t === 3) return Math.random() < 0.5 ? M("decimaux", `−${a}² =`, `−${a * a}`, [String(a * a), `−${2 * a}`, String(2 * a)], `Le carré ne porte que sur ${a} : −${a}² = −(${a} × ${a}) = −${a * a}. Avec des parenthèses, (−${a})² = ${a * a}.`) : M("decimaux", `(−${a})² =`, String(a * a), [`−${a * a}`, `−${2 * a}`, String(2 * a)], `(−${a})² = (−${a}) × (−${a}) = ${a * a} : moins par moins donne plus. Sans parenthèses, −${a}² = −${a * a}.`);
+      const k = R(1, 3);
+      return M("decimaux", `10${sup(-k)} =`, n(10 ** -k), [`−${n(10 ** k)}`, n(10 ** -(k - 1) || 1), `−${k * 10}`], `10⁻ⁿ = 1 ÷ 10ⁿ : 10${sup(-k)} = 1/${n(10 ** k)} = ${n(10 ** -k)}. Un exposant négatif ne rend pas le nombre négatif.`);
+    },
+    function identitesRemarquables() {
+      const a = R(1, 9), k = P([1, 1, 2, 3]), x = k === 1 ? "x" : `${k}x`, sq = k === 1 ? "x²" : `${k * k}x²`, t = R(0, 3);
+      if (t === 0) return M("litteral", `Développe (${x} + ${a})²`, `${sq} + ${2 * k * a}x + ${a * a}`, [`${sq} + ${a * a}`, `${sq} + ${k * a}x + ${a * a}`, `${sq} + ${2 * k * a}x + ${2 * a}`], `(a + b)² = a² + 2ab + b² avec a = ${x} et b = ${a}. Le double produit 2 × ${x} × ${a} = ${2 * k * a}x est l'oubli le plus fréquent.`);
+      if (t === 1) return M("litteral", `Développe (${x} − ${a})²`, `${sq} − ${2 * k * a}x + ${a * a}`, [`${sq} − ${a * a}`, `${sq} + ${a * a}`, `${sq} − ${2 * k * a}x − ${a * a}`], `(a − b)² = a² − 2ab + b² : le dernier terme b² = ${a * a} est toujours positif.`);
+      if (t === 2) return M("litteral", `Développe (${x} + ${a})(${x} − ${a})`, `${sq} − ${a * a}`, [`${sq} + ${a * a}`, `${sq} − ${2 * k * a}x + ${a * a}`, `${sq} − ${2 * a}`], `(a + b)(a − b) = a² − b² : les termes en x s'annulent (+${k * a}x − ${k * a}x).`);
+      return M("litteral", `Factorise ${sq} − ${a * a}`, `(${x} − ${a})(${x} + ${a})`, [`(${x} − ${a})²`, `(${x} + ${a})²`, `${x}(${x} − ${a * a})`], `On reconnaît a² − b² avec a = ${x} et b = ${a} : a² − b² = (a − b)(a + b).`);
+    },
+    function expressionLitterale() {
+      const t = R(0, 2);
+      if (t === 0) {
+        const it = P([["courgettes", "l'unité", "c", "tomates", "la dizaine", "d", "le nombre de dizaines de tomates"], ["roses", "la tige", "r", "tulipes", "le bouquet", "b", "le nombre de bouquets"], ["cahiers", "l'unité", "c", "stylos", "le lot", "s", "le nombre de lots de stylos"], ["croissants", "pièce", "c", "baguettes", "pièce", "b", "le nombre de baguettes"], ["places adulte", "l'unité", "a", "places enfant", "l'unité", "e", "le nombre de places enfant"], ["kilos de pommes", "le kilo", "k", "melons", "pièce", "m", "le nombre de melons"]]);
+        const p1 = P([1.5, 2, 2.4, 0.8, 3, 1.2, 12, 7.5]), p2 = P([2, 0.6, 4, 3.5, 1.8, 9].filter((v) => v !== p1));
+        return M("litteral", `On achète des ${it[0]} à ${n(p1)} € ${it[1]} et des ${it[3]} à ${n(p2)} € ${it[4]}. On note ${it[2]} le nombre de ${it[0]} et ${it[5]} ${it[6]}. Le prix payé p :`, `p = ${n(p1)}${it[2]} + ${n(p2)}${it[5]}`, [`p = ${n(p1)}${it[5]} + ${n(p2)}${it[2]}`, `p = (${n(p1)} + ${n(p2)})(${it[2]} + ${it[5]})`, `p = ${n(arr(p1 + p2))}${it[2]}${it[5]}`], `Chaque quantité se multiplie par son prix, puis on additionne : ${n(p1)} × ${it[2]} + ${n(p2)} × ${it[5]}. Vérification avec ${it[2]} = 2 et ${it[5]} = 1 : ${n(arr(2 * p1 + p2))} €.`);
+      }
+      if (t === 1) { const a = R(2, 9), c = P(["rectangle", "rectangle"]); return M("litteral", `Un ${c} a pour largeur x cm et pour longueur (x + ${a}) cm. Son périmètre :`, `4x + ${2 * a}`, [`2x + ${a}`, `4x + ${a}`, `x² + ${a}x`], `P = 2 × (L + l) = 2 × (x + ${a} + x) = 2 × (2x + ${a}) = 4x + ${2 * a}. x² + ${a}x serait l'aire.`); }
+      const k = R(2, 7), b = R(1, 9), op = P([["ajoute", "+"], ["retranche", "−"]]);
+      return M("litteral", `Programme : choisis un nombre n, multiplie-le par ${k}, puis ${op[0]} ${b}. Le résultat s'écrit :`, `${k}n ${op[1]} ${b}`, [`${k}(n ${op[1]} ${b})`, `n ${op[1]} ${k} ${op[1]} ${b}`, `${k} ${op[1]} ${b}n`], `On suit l'ordre des étapes : d'abord n × ${k} = ${k}n, puis ${op[1]} ${b}. ${k}(n ${op[1]} ${b}) correspondrait à « ${op[0]} d'abord, multiplie ensuite ».`);
+    },
+    function proportionCoef() {
+      const k = P([1.5, 2.5, 0.5, 1.2, 3, 0.8, 4, 0.4]), t = R(0, 2);
+      if (t === 0) { const v = R(2, 30); return M("proportion", `Tableau de proportionnalité : on passe de la 1re ligne à la 2e en multipliant par ${n(k)}. Sous ${v}, on écrit :`, n(v * k), [n(arr(v / k, 2)), n(v + k), n(v * k * 10)], `On multiplie par le coefficient : ${v} × ${n(k)} = ${n(v * k)}. Diviser (${n(arr(v / k, 2))}) servirait dans l'autre sens, de la 2e ligne vers la 1re.`); }
+      if (t === 1) { const w = R(2, 20) * (k < 1 ? 1 : 2), v = arr(w / k, 2); return M("proportion", `Tableau de proportionnalité de coefficient ${n(k)} (1re ligne × ${n(k)} = 2e ligne). Dans la 2e ligne on lit ${w}. Au-dessus, on écrit :`, (Number.isInteger(v * 100) ? "" : "≈ ") + n(v), [n(arr(w * k, 2)), n(arr(w - k, 2)), n(arr(w + k, 2))], `On remonte de la 2e ligne vers la 1re : on divise par ${n(k)}, ${w} ÷ ${n(k)} ${Number.isInteger(v * 100) ? "=" : "≈"} ${n(v)}. Le sens compte !`); }
+      const a = R(2, 12), b = arr(a * k, 2);
+      return M("proportion", `Une grandeur passe de ${a} à ${n(b)} de façon proportionnelle. Le coefficient de proportionnalité est :`, n(k), [n(arr(1 / k, 2)), n(arr(b - a, 2)), n(arr(a + b, 2))], `Coefficient = valeur d'arrivée ÷ valeur de départ = ${n(b)} ÷ ${a} = ${n(k)}. Ce n'est pas une différence : une situation de proportionnalité est multiplicative.`);
+    },
+    function fonctionsEval() {
+      const t = R(0, 3);
+      if (t === 0) { const a = P([1, 1, 2, 3, 4, 5]), x = R(-6, 9), b = a * x; const fx = `${a === 1 ? "" : a}x ${b < 0 ? "+" : "−"} ${Math.abs(b)}`; return M("fonctions", `f(x) = ${fx}. f s'annule pour x =`, sg(x), [sg(-x), sg(b), a === 1 ? sg(x + 1) : sg(b * a)], `f(x) = 0 ⇔ ${fx} = 0 ⇔ ${a === 1 ? "" : a}x = ${b}${a === 1 ? "" : ` ⇔ x = ${x}`}. Vérification : f(${x}) = ${a === 1 ? "" : a + " × "}${x < 0 ? `(${x})` : x} ${b < 0 ? "+" : "−"} ${Math.abs(b)} = 0.`); }
+      if (t === 1) { const c = R(1, 9), v = R(-4, 5); return M("fonctions", `h(x) = x² − ${c}. Image de ${sg(v)} par h :`, sg(v * v - c), [sg(2 * v - c), sg((v - c) ** 2), sg(-(v * v) - c)], `On remplace x par ${v} : h(${sg(v)}) = ${v < 0 ? `(${sg(v)})²` : v + "²"} − ${c} = ${v * v} − ${c} = ${sg(v * v - c)}. ${v < 0 ? "Attention : (" + sg(v) + ")² est positif." : "x² veut dire x × x, pas 2x."}`); }
+      if (t === 2) {
+        const x = R(-5, 9), y = R(-5, 12); if (x === y) return fonctionsEval();
+        const vrai = P([`f(${x}) = ${y}`, `l'image de ${x} par f est ${y}`, `${x} est un antécédent de ${y} par f`]);
+        return M("fonctions", `Le point A(${x} ; ${y}) est sur la courbe de f. Donc :`, vrai, [`f(${y}) = ${x}`, `l'image de ${y} par f est ${x}`, `${y} est un antécédent de ${x} par f`], `Un point (x ; y) de la courbe signifie f(x) = y : l'abscisse ${x} est l'antécédent (l'entrée), l'ordonnée ${y} est l'image (la sortie).`);
+      }
+      const a = R(-4, 6), im = Math.random() < 0.5;
+      return M("fonctions", im ? `Pour lire graphiquement l'image de ${a} par f :` : `Pour lire graphiquement le(s) antécédent(s) de ${a} par f :`, im ? `on part de ${a} sur l'axe des abscisses, on rejoint la courbe, on lit l'ordonnée` : `on part de ${a} sur l'axe des ordonnées, on rejoint la courbe, on lit l'abscisse`, [im ? `on part de ${a} sur l'axe des ordonnées, on rejoint la courbe, on lit l'abscisse` : `on part de ${a} sur l'axe des abscisses, on rejoint la courbe, on lit l'ordonnée`, `on lit directement ${a} sur l'axe des ordonnées`, `on cherche le point où la courbe coupe l'axe des abscisses`], `Image : entrée sur l'axe horizontal (abscisses) → sortie lue sur l'axe vertical (ordonnées). Antécédent : chemin inverse, et il peut y en avoir plusieurs.`);
+    },
+    function trianglesSemblables() {
+      const t = R(0, 1);
+      if (t === 0) {
+        const a = R(30, 80), b = R(30, 150 - a - 10), c = 180 - a - b, s1 = R(4, 15), cas = R(0, 2);
+        const s2 = cas === 0 ? s1 + P([-3, -2, 2, 3, 5]) : s1, b2 = cas === 2 ? b + P([-10, -5, 5, 10]) : b, c2 = 180 - a - b2;
+        const lab = ["semblables mais pas égaux", "égaux (superposables)", "ni égaux ni semblables"][cas];
+        return M("triangle", `Triangle 1 : angles ${a}°, ${b}°, ${c}° ; un côté mesure ${s1} cm. Triangle 2 : angles ${a}°, ${b2}°, ${c2}° ; le côté correspondant mesure ${s2} cm. Ces triangles sont :`, lab, ["semblables mais pas égaux", "égaux (superposables)", "ni égaux ni semblables", "on ne peut rien dire sans les trois côtés"].filter((x) => x !== lab), `Semblables = mêmes angles (même forme), taille quelconque. Égaux = mêmes angles et mêmes longueurs. Si un angle diffère, ils ne sont ni l'un ni l'autre.`);
+      }
+      const base = P([[3, 4, 5], [5, 6, 7], [4, 6, 9], [2, 3, 4], [6, 8, 10]]), r = P([1.5, 2, 2.5, 3, 0.5]), k = P([1, 2]);
+      const t1 = base.map((v) => v * k), t2 = t1.map((v) => arr(v * r, 2));
+      return M("triangle", `Deux triangles semblables : côtés ${t1.join(" ; ")} cm et ${t2.map(n).join(" ; ")} cm. Coefficient pour passer du 1er au 2e :`, n(r), [n(arr(1 / r, 2)), n(arr(t2[0] - t1[0], 2)), n(arr(r * 2, 2))], `Les longueurs sont proportionnelles : ${n(t2[0])} ÷ ${t1[0]} = ${n(r)} (${r > 1 ? "agrandissement" : "réduction"}). Les angles, eux, ne changent pas.`);
+    },
+    function trigoVocabulaire() {
+      const L = melange("ABCDEFGHIJKLMNPRSTUV".split("")).slice(0, 3), [X, Y, Z] = L, nom = melange(L).join(""), t = R(0, 2);
+      const angY = `l'angle de sommet ${Y}`;
+      if (t === 0) { const c = P([[`${X}${Y}`, "adjacent"], [`${X}${Z}`, "opposé"]]); return M("triangle", `Triangle ${nom} rectangle en ${X}. Pour ${angY}, le côté [${c[0]}] est :`, `le côté ${c[1]}`, [`le côté ${c[1] === "adjacent" ? "opposé" : "adjacent"}`, "l'hypoténuse", "ni adjacent ni opposé"], `L'hypoténuse [${Y}${Z}] est en face de l'angle droit. Pour l'angle en ${Y} : le côté adjacent touche ${Y} ([${X}${Y}]), le côté opposé est en face de ${Y} ([${X}${Z}]).`); }
+      if (t === 1) return M("triangle", `Triangle ${nom} rectangle en ${X}. Son hypoténuse est :`, `[${Y}${Z}]`, [`[${X}${Y}]`, `[${X}${Z}]`, "le plus petit côté"], `L'hypoténuse est le côté opposé à l'angle droit (en ${X}) : c'est [${Y}${Z}], le plus long côté.`);
+      const r = P([["cos", `${X}${Y}/${Y}${Z}`, "adjacent / hypoténuse"], ["sin", `${X}${Z}/${Y}${Z}`, "opposé / hypoténuse"], ["tan", `${X}${Z}/${X}${Y}`, "opposé / adjacent"]]);
+      return M("triangle", `Triangle ${nom} rectangle en ${X}. ${r[0]} de l'angle de sommet ${Y} =`, r[1], [`${X}${Y}/${Y}${Z}`, `${X}${Z}/${Y}${Z}`, `${X}${Z}/${X}${Y}`, `${X}${Y}/${X}${Z}`].filter((x) => x !== r[1]), `${r[0]} = ${r[2]} (moyen mnémotechnique : SOH-CAH-TOA). Pour l'angle en ${Y} : adjacent [${X}${Y}], opposé [${X}${Z}], hypoténuse [${Y}${Z}].`);
+    },
+    function frequences() {
+      const t = R(0, 1);
+      if (t === 0) {
+        const tot = P([10, 20, 25, 40, 50]), e = R(1, tot - 1), note = R(5, 18), qui = P(["élèves", "familles", "joueurs", "personnes interrogées"]);
+        const pc = arr((e / tot) * 100, 1);
+        return M("stats-probas", `Sur ${tot} ${qui}, ${e} ont donné la valeur ${note}. Fréquence de cette valeur :`, `${e}/${tot} = ${n(pc)} %`, [`${e}/${tot - e} = ${n(arr((e / (tot - e)) * 100, 1))} %`, `${note}/${tot} = ${n(arr((note / tot) * 100, 1))} %`, `${e} %`], `Fréquence = effectif de la valeur ÷ effectif total = ${e} ÷ ${tot} = ${n(arr(e / tot, 3))}, soit ${n(pc)} %. (On ne divise pas par l'effectif des autres valeurs.)`);
+      }
+      const v = melange([8, 10, 12, 14, 15, 16, 18]).slice(0, 3).sort((a, b) => a - b), e = v.map(() => R(1, 6)), tot = e.reduce((a, b) => a + b), s = v.reduce((a, x, i) => a + x * e[i], 0);
+      return M("stats-probas", `Notes : ${v.map((x, i) => `${x} (${e[i]} élève${e[i] > 1 ? "s" : ""})`).join(", ")}. Moyenne (au dixième) :`, n(arr(s / tot, 1)), [n(arr((v[0] + v[1] + v[2]) / 3, 1)), n(arr(s / 3, 1)), n(arr(s / tot + 1, 1))], `Moyenne = somme de toutes les notes ÷ effectif total = (${v.map((x, i) => `${x} × ${e[i]}`).join(" + ")}) ÷ ${tot} = ${s} ÷ ${tot}. Faire la moyenne des trois valeurs oublie les effectifs.`);
+    },
+    function evenementsProbas() {
+      const t = R(0, 2);
+      if (t === 0) { const b = P([5, 6, 8, 10, 12, 20]), a = R(1, b - 1); const pa = frac(a, b); return M("stats-probas", `p(A) = ${pa}. Probabilité de l'événement contraire Ā :`, frac(b - a, b), [pa, frac(b, a) === pa ? `${b}/${a}` : frac(b, a), `−${pa}`], `p(A) + p(Ā) = 1 : A et son contraire couvrent tous les cas sans se chevaucher. p(Ā) = 1 − ${pa} = ${frac(b - a, b)}.`); }
+      const N = P([6, 8, 10, 12, 20]), C = P([["obtenir un nombre pair", (k) => k % 2 === 0], ["obtenir un nombre impair", (k) => k % 2 === 1], ["obtenir un multiple de 3", (k) => k % 3 === 0], ["obtenir un nombre premier", (k) => [2, 3, 5, 7, 11, 13, 17, 19].includes(k)], ["obtenir un multiple de 4", (k) => k % 4 === 0], [`obtenir plus de ${Math.floor(N / 2)}`, (k) => k > Math.floor(N / 2)]]);
+      const iss = Array.from({ length: N }, (_, i) => i + 1).filter(C[1]);
+      if (t === 1) return M("stats-probas", `Dé à ${N} faces numérotées de 1 à ${N}. Probabilité de l'événement « ${C[0]} » :`, frac(iss.length, N), [frac(N - iss.length, N), `${iss.length}/${N - iss.length || 1}`, `1/${N}`, frac(iss.length + 1, N), frac(Math.max(1, iss.length - 1), N + 1)], `Issues favorables : ${iss.join(", ")} (${iss.length} issue${iss.length > 1 ? "s" : ""}) sur ${N} issues équiprobables : ${iss.length}/${N}${frac(iss.length, N) !== `${iss.length}/${N}` ? " = " + frac(iss.length, N) : ""}.`);
+      const k = R(1, N);
+      return Math.random() < 0.5 ? M("stats-probas", `Avec un dé à ${N} faces, « ${C[0]} » est :`, `un événement, réalisé par ${iss.length} issue${iss.length > 1 ? "s" : ""}`, ["une issue", "une expérience aléatoire", "une probabilité"], `Une issue = un résultat possible (ex. « obtenir ${k} »). Un événement = une condition réalisée par une ou plusieurs issues (ici ${iss.join(", ")}).`, [`un événement impossible`])
+        : M("stats-probas", `Avec un dé à ${N} faces, « obtenir ${k} » est :`, "une issue (événement élémentaire)", ["un événement impossible", "une expérience aléatoire", "un événement certain"], `Lancer le dé = l'expérience aléatoire ; chaque résultat (${k}) = une issue ; un événement regroupe une ou plusieurs issues.`);
+    },
+  ];
+
+  const MOUV = [["le Parnasse", "l'art pour l'art, la recherche de la beauté formelle", ["Leconte de Lisle", "Théophile Gautier", "José-Maria de Heredia", "Théodore de Banville"]],
+    ["le symbolisme", "suggérer plutôt que décrire, la musicalité du vers, les correspondances", ["Paul Verlaine", "Stéphane Mallarmé", "Arthur Rimbaud"]],
+    ["le romantisme", "l'expression du moi, des sentiments, la nature, la mélancolie", ["Victor Hugo", "Alphonse de Lamartine", "Alfred de Vigny", "Alfred de Musset"]],
+    ["le classicisme", "la raison, la mesure, l'imitation des Anciens, les règles du théâtre", ["Jean Racine", "Molière", "Jean de La Fontaine", "Pierre Corneille"]],
+    ["l'humanisme (Renaissance)", "la confiance en l'homme, le retour aux textes antiques, l'éducation", ["François Rabelais", "Michel de Montaigne", "Érasme"]],
+    ["la Pléiade (Renaissance)", "défendre et illustrer la langue française par la poésie", ["Pierre de Ronsard", "Joachim du Bellay"]],
+    ["les Lumières", "la raison critique, la lutte contre l'intolérance et l'arbitraire", ["Voltaire", "Denis Diderot", "Montesquieu", "Jean-Jacques Rousseau"]],
+    ["le réalisme", "représenter la société telle qu'elle est, sans l'idéaliser", ["Honoré de Balzac", "Gustave Flaubert", "Stendhal"]],
+    ["le naturalisme", "le roman comme expérience scientifique : hérédité et milieu", ["Émile Zola", "Guy de Maupassant"]],
+    ["le surréalisme", "le rêve, l'inconscient, l'écriture automatique", ["André Breton", "Paul Éluard", "Robert Desnos"]],
+    ["le théâtre de l'absurde", "l'absurdité de la condition humaine, un langage qui tourne à vide", ["Eugène Ionesco", "Samuel Beckett"]]];
+  const francaisEval = [
+    function mouvementsLitteraires() {
+      const m = P(MOUV), autres = melange(MOUV.filter((x) => x !== m)), a = P(m[2]), t = R(0, 3);
+      if (t === 0) return F("texte", `${a} appartient plutôt à :`, m[0], autres.slice(0, 3).map((x) => x[0]), `${cap(m[0])} : ${m[1]}. Auteurs : ${m[2].join(", ")}.`);
+      if (t === 1) return F("texte", `Quel auteur se rattache à ce mouvement : ${m[0]} ?`, a, autres.slice(0, 3).map((x) => P(x[2])), `${cap(m[0])} (${m[1]}) : ${m[2].join(", ")}. Les autres : ${autres.slice(0, 3).map((x) => x[0]).join(", ")}.`);
+      if (t === 2) return F("texte", `Mouvement caractérisé par « ${m[1]} » :`, m[0], autres.slice(0, 3).map((x) => x[0]), `Exemple d'auteur : ${a}.`);
+      const deux = (x) => melange(x[2]).slice(0, 2).join(" et "), ok = MOUV.filter((x) => x[2].length >= 2), mm = P(ok);
+      return F("texte", `Deux auteurs du mouvement « ${mm[0]} » :`, deux(mm), melange(ok.filter((x) => x !== mm)).slice(0, 3).map((x) => `${P(x[2])} et ${P(mm[2])}`), `${cap(mm[0])} : ${mm[1]}. Piège : un seul nom correct ne suffit pas.`);
+    },
+    function genresRegistres() {
+      if (Math.random() < 0.4) {
+        const it = P([["À la fin du récit, le lecteur hésite encore entre une explication rationnelle et une explication surnaturelle.", "fantastique"], ["Il demeure un doute, une ambiguïté : rêve ou réalité ? Le narrateur lui-même ne sait plus.", "fantastique"], ["Les événements étranges reçoivent finalement une explication rationnelle (un rêve, une supercherie, une maladie).", "étrange"], ["Le surnaturel est accepté comme normal : fées, animaux qui parlent, objets magiques.", "merveilleux"], ["Une citrouille devient carrosse et personne ne s'en étonne.", "merveilleux"], ["L'histoire se passe dans un futur imaginé à partir des progrès des sciences et techniques.", "science-fiction"]]);
+        return F("texte", `« ${it[0]} » — c'est le propre du :`, it[1], ["fantastique", "étrange", "merveilleux", "science-fiction"].filter((x) => x !== it[1]), `Fantastique : le doute persiste jusqu'au bout. Étrange : tout finit expliqué. Merveilleux : le surnaturel est accepté d'emblée (contes). Science-fiction : un monde rendu possible par la science.`);
+      }
+      const it = P([["Un héros affronte seul une armée de géants ; ses coups font trembler la terre.", "épique"], ["Combat démesuré, héros surhumain, images d'ogres et de monstres : la bataille devient légende.", "épique"], ["Le poète dit à la première personne sa douleur d'avoir perdu l'être aimé.", "lyrique"], ["« Ô temps, suspends ton vol ! » : le poète exprime ses émotions face au temps qui passe.", "lyrique"], ["Le personnage sait qu'il ne peut échapper à son destin : la fatalité le conduit à la mort.", "tragique"], ["Le texte décrit la misère d'un enfant pour émouvoir le lecteur jusqu'aux larmes.", "pathétique"], ["Quiproquos, répétitions et coups de bâton font rire le spectateur.", "comique"], ["L'auteur attaque violemment ses adversaires pour dénoncer une injustice.", "polémique"], ["Le texte cherche à transmettre un savoir ou une morale au lecteur.", "didactique"], ["L'auteur dit le contraire de ce qu'il pense pour se moquer : « Quel courage ! » dit-il du fuyard.", "ironique"]]);
+      return F("texte", `« ${it[0]} » — registre :`, it[1], melange(["épique", "lyrique", "tragique", "pathétique", "comique", "polémique", "didactique", "ironique"].filter((x) => x !== it[1])), `Épique : exploits, héros, démesure. Lyrique : sentiments personnels. Tragique : fatalité. Pathétique : pitié. Polémique : attaque. Didactique : enseigner.`);
+    },
+    function pointDeVue() {
+      const [p, g] = P(PRE), [p2, g2] = P(PRE.filter((x) => x[0] !== p)), Il = g === "f" ? "Elle" : "Il", il = Il.toLowerCase();
+      const lieu = P(["la cuisine", "la salle de classe", "le café", "la gare", "le salon", "la bibliothèque"]), coul = P(["gris", "noir", "bleu", "vert"]);
+      const t = R(0, 2), lab = ["point de vue externe", "point de vue interne", "point de vue omniscient (focalisation zéro)"][t];
+      const ph = [
+        P([`${p} entra dans ${lieu}. ${Il} portait un manteau ${coul}, posa son sac sur la table et regarda par la fenêtre sans dire un mot.`, `Un personnage entra dans ${lieu}. On le vit ôter son chapeau ${coul}, s'asseoir et tapoter la table du bout des doigts.`, `${p} se leva, marcha jusqu'à la porte, revint, puis s'assit de nouveau. Ses mains tremblaient légèrement.`]),
+        P([`${p} entra dans ${lieu}. Tout lui semblait immense ; ${il} se demandait si quelqu'un l'attendait encore et sentait son cœur battre très fort.`, `${p} regardait la porte. Pourquoi ${p2} ne venait-${g2 === "f" ? "elle" : "il"} pas ? ${Il} avait l'impression que les minutes ne passaient plus.`, `${p} avait peur. Dans ${lieu} ${/^la /.test(lieu) ? "silencieuse" : "silencieux"}, chaque bruit lui paraissait menaçant.`]),
+        P([`${p} entra dans ${lieu}. ${Il} ignorait qu'au même moment ${p2} lisait sa lettre à l'autre bout de la ville, et que cette lettre allait tout changer.`, `${p} souriait, mais au fond ${il} était ${g === "f" ? "inquiète" : "inquiet"} ; ${p2}, de son côté, préparait déjà son départ sans rien dire. ${g === "f" && g2 === "f" ? "Aucune" : "Aucun"} des deux ne se doutait de ce qui les attendait.`, `Ce jour-là, ${p} ne savait pas encore qu'${il} reviendrait dans ${lieu} vingt ans plus tard.`]),
+      ][t];
+      return F("texte", `« ${ph} » — le point de vue (focalisation) est :`, lab, ["point de vue externe", "point de vue interne", "point de vue omniscient (focalisation zéro)", "il n'y a pas de narrateur"].filter((x) => x !== lab), `Externe : on ne voit que l'extérieur (gestes, vêtements), sans les pensées. Interne : on voit à travers un personnage, avec ses pensées. Omniscient : le narrateur sait tout (pensées de plusieurs personnages, passé, avenir).`);
+    },
+    function typesTextes() {
+      const [p, g] = P(PRE), il = g === "f" ? "elle" : "il";
+      if (Math.random() < 0.25) return F("texte", "La notion de « type de texte » renvoie à :", "un acte de communication (raconter, décrire, expliquer, argumenter, prescrire)", ["un genre littéraire (roman, poésie, théâtre)", "un registre (comique, tragique, lyrique)", "un niveau de langue (familier, courant, soutenu)"], `Type = ce que fait le texte : narratif (raconter), descriptif (décrire), explicatif (faire comprendre), argumentatif (convaincre), injonctif (faire agir). Exemple : une recette est injonctive.`);
+      const it = P([
+        [`Ce matin-là, ${p} quitta la maison très tôt. Sur la route, ${il} rencontra un vieil homme qui lui tendit une carte.`, "narratif"],
+        [`Il était une fois ${g === "f" ? "une petite fille" : "un petit garçon"} qui vivait au bord d'une forêt. Un jour, ${il} décida d'y entrer.`, "narratif"],
+        [`La maison est blanche, avec des volets bleus. À gauche, un grand tilleul ombrage la terrasse ; au fond, on aperçoit la mer.`, "descriptif"],
+        [`${p} est grand${g === "f" ? "e" : ""}, avec des cheveux ${P(["roux", "bruns", "blonds"])} et des yeux rieurs ; ${il} porte toujours une écharpe rouge.`, "descriptif"],
+        [`Les feuilles tombent en automne parce que l'arbre cesse de les nourrir : la sève ne monte plus, elles sèchent.`, "explicatif"],
+        [`Pourquoi la Lune change-t-elle de forme ? Parce que nous voyons une partie plus ou moins grande de sa face éclairée par le Soleil.`, "explicatif"],
+        [`Il faut ${P(["interdire les téléphones en classe", "aller à l'école à pied", "lire chaque jour"])} : d'abord parce que c'est bon pour la concentration, ensuite parce que…`, "argumentatif"],
+        [`Certains pensent que les devoirs sont inutiles. Pourtant, je suis convaincu qu'ils aident à mémoriser. En effet…`, "argumentatif"],
+        [`Mélangez la farine et les œufs, ajoutez le lait petit à petit, puis laissez reposer une heure.`, "injonctif (prescriptif)"],
+        [`Ne pas se pencher au-dehors. Attachez votre ceinture. Sortez par l'arrière en cas d'urgence.`, "injonctif (prescriptif)"],
+      ]);
+      return F("texte", `« ${it[0]} » — type de texte :`, it[1], ["narratif", "descriptif", "explicatif", "argumentatif", "injonctif (prescriptif)"].filter((x) => x !== it[1]), `Narratif : raconter (actions, passé simple). Descriptif : faire voir. Explicatif : faire comprendre (parce que). Argumentatif : convaincre (thèse, arguments). Injonctif : faire agir (impératif, infinitif).`);
+    },
+    function figuresEval() {
+      const OBJ = ["des pommes", "des clés", "un vieux livre", "du fil", "des bougies", "une boussole", "des cartes", "un chapeau", "des billes", "une montre", "des lettres", "un parapluie"];
+      const GRAD = ["Va, cours, vole, et nous venge.", "Je me meurs, je suis mort, je suis enterré.", "C'est un roc ! … c'est un pic ! … c'est un cap ! … c'est une péninsule !", "Un murmure, une voix, puis un cri, enfin un hurlement.", "Il sourit, puis rit, puis éclata de rire.", "Inquiet, puis effrayé, enfin terrifié, il s'enfuit.", "Une goutte, un ruisseau, un torrent, un fleuve.", "Je l'aime, je l'adore, je l'idolâtre."];
+      const it = P([
+        () => [`Sur la table traînaient ${melange(OBJ).slice(0, 5).join(", ")}.`, "accumulation"],
+        () => [P(GRAD), "gradation"],
+        () => [P(["Je le vis, je pâlis, je rougis à sa vue.", "Il lit, il rit, il vit ici."]), "assonance"],
+        () => [P(["Pour qui sont ces serpents qui sifflent sur vos têtes ?", "Le vent vif vibre et vole vers la vallée.", "Bruit des brindilles brisées sous les bottes."]), "allitération"],
+        () => [P(["Il faut manger pour vivre et non vivre pour manger.", "Un roi chantait en bas, en haut mourait un dieu."]), "chiasme"],
+        () => [P(["Le soleil s'est noyé dans son sang qui se fige.", "La terre est une orange bleue.", "Ma jeunesse ne fut qu'un ténébreux orage."]), "métaphore"],
+        () => [P(["La mer hululait, et ses lèvres baisaient le rivage.", "La ville s'éveille et s'étire.", "Le vent gémit derrière les volets."]), "personnification"],
+        () => [P(["Le soleil, semblable à une pièce d'or, descendait.", "Ses yeux brillaient comme des braises.", "La lune, pareille à un ongle, griffait le ciel."]), "comparaison"],
+      ])();
+      return F("figures", `« ${it[0]} » — figure de style :`, it[1], melange(["accumulation", "gradation", "assonance", "allitération", "chiasme", "métaphore", "personnification", "comparaison"].filter((x) => x !== it[1])), `Accumulation : énumération sans ordre. Gradation : progression en intensité. Assonance : répétition d'un son voyelle ; allitération : d'un son consonne. Chiasme : structure ABBA. Métaphore : image sans outil de comparaison (≠ comparaison avec comme, semblable à).`);
+    },
+    function pronominauxAccord() {
+      const SP = [["Léa et Inès", "f"], ["Mes cousines", "f"], ["Les deux sœurs", "f"], ["Les garçons", "m"], ["Hugo et Tom", "m"], ["Les voisins", "m"], ["Mes amies", "f"]];
+      const SS = [["Léa", "f"], ["Ma sœur", "f"], ["Hugo", "m"], ["Mon frère", "m"], ["Inès", "f"], ["La maîtresse", "f"]];
+      const t = R(0, 3);
+      let s, nb, pp, bon, ex, suite, inf;
+      if (t === 0) { [s] = [P(SP)]; nb = "p"; const v = P([["parler", "parlé", "au téléphone"], ["téléphoner", "téléphoné", "hier soir"], ["sourire", "souri", "en se croisant"], ["ressembler", "ressemblé", "de plus en plus"], ["mentir", "menti", "pendant des années"], ["écrire", "écrit", "tout l'été"], ["succéder", "succédé", "à la présidence"], ["plaire", "plu", "tout de suite"]]); [inf, pp, suite] = v; bon = pp; ex = `« ${inf} à quelqu'un » : « se » est COI, il n'y a pas de COD. Le participe reste invariable (${pp}).`; }
+      else if (t === 1) { const sing = Math.random() < 0.4; s = sing ? P(SS) : P(SP); nb = sing ? "s" : "p"; const v = P(sing ? [["laver", "lavé", "ce matin"], ["regarder", "regardé", "dans le miroir"], ["coiffer", "coiffé", "avant la fête"], ["préparer", "préparé", "pour le spectacle"], ["maquiller", "maquillé", "pour la scène"]] : [["regarder", "regardé", "longuement"], ["aider", "aidé", "pour le devoir"], ["rencontrer", "rencontré", "à la gare"], ["disputer", "disputé", "toute la soirée"], ["embrasser", "embrassé", "sur le quai"], ["laver", "lavé", "ce matin"]]); [inf, pp, suite] = v; bon = acc(pp, s[1], nb); ex = `« ${inf} quelqu'un » : « se » est COD, placé avant le verbe. On accorde avec lui (= le sujet) : ${bon}.`; }
+      else if (t === 2) { const sing = Math.random() < 0.5; s = sing ? P(SS) : P(SP); nb = sing ? "s" : "p"; const v = P([["laver", "lavé", "les mains"], ["brosser", "brossé", "les dents"], ["couper", "coupé", "le doigt"], ["acheter", "acheté", "des livres"], ["offrir", "offert", "des fleurs"], ["poser", "posé", "des questions"]]); [inf, pp, suite] = v; bon = pp; ex = `Le COD (« ${suite} ») est placé APRÈS le verbe ; « se » est COI (à soi). Pas d'accord : ${pp}.`; }
+      else { const sing = Math.random() < 0.5; s = sing ? P(SS) : P(SP); nb = sing ? "s" : "p"; const v = P([["s'évanouir", "évanoui", "en voyant le sang"], ["s'enfuir", "enfui", "par la fenêtre"], ["se souvenir", "souvenu", "de cette journée"], ["s'absenter", "absenté", "une heure"], ["se moquer", "moqué", "de lui"], ["se méfier", "méfié", "de cet inconnu"]]); [inf, pp, suite] = v; bon = acc(pp, s[1], nb); ex = `Verbe essentiellement pronominal (${inf} n'existe pas sans « se ») : le participe s'accorde avec le sujet → ${bon}.`; }
+      const aux = nb === "p" ? "se sont" : "s'est";
+      const cand = [pp, acc(pp, "f", "s"), acc(pp, "m", "p"), acc(pp, "f", "p")].filter((x) => x !== bon);
+      return F("accords", `Complète avec « ${/^s'|^se /.test(inf) ? inf : (voy(inf) ? "s'" : "se ") + inf} » au passé composé : « ${s[0]} ${aux} … ${suite}. »`, bon, cand, ex + " Méthode : remplacer « être » par « avoir » et chercher le COD (elles ont parlé à qui ? → pas de COD ; elles ont lavé qui ? → se = COD).");
+    },
+    function complementsObjet() {
+      const [p] = P(PRE), t = R(0, 2);
+      if (t < 2) {
+        const v = P([["a donné", ["un livre", "sa gomme", "des bonbons"]], ["a offert", ["des fleurs", "un cadeau", "une écharpe"]], ["a prêté", ["son vélo", "sa trousse", "un stylo"]], ["a envoyé", ["une lettre", "un message", "une carte postale"]], ["a raconté", ["une histoire", "ses vacances", "un secret"]], ["a montré", ["ses photos", "son dessin", "le chemin"]], ["a expliqué", ["la règle", "l'exercice", "le jeu"]]]);
+        const cod = P(v[1]), dest = P(["à son ami", "à sa grand-mère", "aux élèves", "à son voisin", "à sa sœur"]), cc = P([["à vélo", "complément circonstanciel (de moyen)"], ["à midi", "complément circonstanciel (de temps)"], ["au marché", "complément circonstanciel (de lieu)"], ["à voix basse", "complément circonstanciel (de manière)"]]);
+        const parler = Math.random() < 0.25, de = P(["de ce roman", "de son voyage", "de ses projets"]), phrase = parler ? `${p} a parlé ${de} ${dest} ${cc[0]}.` : `${p} ${v[0]} ${cod} ${dest} ${cc[0]}.`;
+        const cible = P(parler ? [[de, "COI"], [dest, "COS (complément d'objet second)"], [cc[0], cc[1]]] : [[cod, "COD"], [dest, "COS (complément d'objet second)"], [cc[0], cc[1]]]);
+        const L = ["COD", "COI", "COS (complément d'objet second)", "complément circonstanciel", "complément du nom"];
+        const lab = cible[1].startsWith("complément circonstanciel") ? "complément circonstanciel" : cible[1];
+        return F("fonctions", `Dans « ${phrase} », « ${cible[0]} » est :`, lab, L.filter((x) => x !== lab), `Le COS est le 2e complément d'objet, après un COD ou un COI (donner qqch À qqn ; parler DE qqch À qqn). « ${cc[0]} » ne complète pas le verbe comme un objet : on peut le déplacer ou le supprimer → ${cc[1]}.`);
+      }
+      const it = P([[`${p} obéit à ses parents.`, "transitif indirect"], [`${p} ressemble à sa mère.`, "transitif indirect"], [`${p} pense à ses vacances.`, "transitif indirect"], [`${p} doute de sa réponse.`, "transitif indirect"], [`${p} parle à son voisin.`, "transitif indirect"], [`${p} lit un roman.`, "transitif direct"], [`${p} regarde la mer.`, "transitif direct"], [`${p} prépare le repas.`, "transitif direct"], [`${p} dort.`, "intransitif"], [`${p} rit aux éclats.`, "intransitif"], [`${p} arrive demain.`, "intransitif"], [`${p} est fatigué${PRE.find((x) => x[0] === p)[1] === "f" ? "e" : ""}.`, "attributif (verbe d'état)"]]);
+      return F("fonctions", `« ${it[0]} » — le verbe est :`, it[1], ["transitif direct", "transitif indirect", "intransitif", "attributif (verbe d'état)"].filter((x) => x !== it[1]), `Transitif direct : COD sans préposition (lire QUOI ?). Transitif indirect : complément introduit par à / de (obéir À qqn). Intransitif : pas de complément d'objet (dormir). Verbe d'état : suivi d'un attribut.`);
+    },
+    function coordinationSubordination() {
+      const C = P([["j'ai faim", "je vais m'acheter des croissants"], ["il pleut", "nous restons à la maison"], ["le bus est en retard", "les élèves attendent sous l'abri"], ["elle a bien révisé", "elle réussit son contrôle"], ["il fait froid", "je mets mon écharpe"], ["la route est glissante", "le conducteur ralentit"], ["le magasin est fermé", "nous rentrons sans pain"]]);
+      const [c1, c2] = C, t = R(0, 7);
+      const forme = [
+        [`${cap(c1)}, donc ${c2}.`, "deux propositions coordonnées"], [`${cap(c2)} car ${c1}.`, "deux propositions coordonnées"], [`${cap(c1)} et ${c2}.`, "deux propositions coordonnées"],
+        [`${cap(c1)} ; ${c2}.`, "deux propositions juxtaposées"], [`${cap(c1)}, ${c2}.`, "deux propositions juxtaposées"],
+        [`${cap(c2)} parce ${que(c1)}.`, "une principale et une subordonnée"], [`Comme ${c1}, ${c2}.`, "une principale et une subordonnée"], [`${voy(c1) ? "Puisqu'" : "Puisque "}${c1}, ${c2}.`, "une principale et une subordonnée"],
+      ][t];
+      return F("phrase", `« ${forme[0]} » — cette phrase complexe contient :`, forme[1], ["deux propositions coordonnées", "deux propositions juxtaposées", "une principale et une subordonnée", "une seule proposition (phrase simple)"].filter((x) => x !== forme[1]), `Coordination : mais, ou, et, donc, or, ni, car. Juxtaposition : une simple ponctuation (virgule, point-virgule). Subordination : parce que, comme, puisque, quand, si… (la subordonnée dépend de la principale).`);
+    },
+    function queNature() {
+      const t = R(0, 3);
+      if (t === 0) { const it = P([["Le vélo", "j'ai loué pour mes vacances", "est rouge"], ["La lettre", "tu m'as écrite", "m'a fait plaisir"], ["Les fleurs", "il a cueillies", "sentent bon"], ["Le film", "nous avons vu", "était trop long"], ["La maison", "ses parents ont achetée", "est ancienne"], ["Le livre", "Léa lit", "est passionnant"], ["Le gâteau", "Hugo a préparé", "a disparu"]]); return F("phrase", `Dans « ${it[0]} ${que(it[1])} ${it[2]}. », « que » est :`, "un pronom relatif (subordonnée relative)", ["une conjonction de subordination (subordonnée conjonctive)", "un adverbe exclamatif", "un pronom interrogatif"], `« Que » reprend un nom (« ${it[0].toLowerCase()} », son antécédent) : la relative précise de quel ${it[0].toLowerCase().replace(/^(le|la|les) /, "")} on parle. Il introduit une subordonnée relative, complément du nom.`); }
+      if (t === 1) { const v = P(["J'ai appris", "Je pense", "Il dit", "Nous savons", "Elle espère", "Tu crois"]), c = P(["mon vol a été annulé", "il viendra demain", "la réunion est reportée", "tu as raison", "les élèves ont compris", "il fera beau"]); return F("phrase", `Dans « ${v} ${que(c)}. », « que » est :`, "une conjonction de subordination (subordonnée conjonctive)", ["un pronom relatif (subordonnée relative)", "un adverbe exclamatif", "un pronom interrogatif"], `« Que » ne remplace aucun nom : il relie le verbe « ${v.split(" ").pop()} » à une phrase complète (« ${c} »). C'est une conjonction ; la subordonnée conjonctive (complétive) est COD du verbe.`); }
+      if (t === 2) { const it = P(["Que tu es grand !", "Que ce paysage est beau !", "Qu'il fait chaud aujourd'hui !", "Que la nuit est calme !"]); return F("phrase", `Dans « ${it} », « que » est :`, "un adverbe exclamatif", ["un pronom relatif (subordonnée relative)", "une conjonction de subordination (subordonnée conjonctive)", "un pronom interrogatif"], `Phrase exclamative : « que » renforce l'adjectif ou l'adverbe (= comme tu es grand !). Il n'introduit pas de subordonnée.`); }
+      const it = P(["Que fais-tu ce soir ?", "Que voulez-vous ?", "Que dit la maîtresse ?", "Que lis-tu ?"]);
+      return F("phrase", `Dans « ${it} », « que » est :`, "un pronom interrogatif", ["un pronom relatif (subordonnée relative)", "une conjonction de subordination (subordonnée conjonctive)", "un adverbe exclamatif"], `Phrase interrogative : « que » remplace la chose sur laquelle porte la question (= quoi ?). Il est COD du verbe.`);
+    },
+    function concordanceSi() {
+      const COND = [["venir", ""], ["avoir", "le temps"], ["être", "là"], ["pouvoir", "venir"], ["vouloir", "jouer"], ["finir", "tôt"], ["aller", "mieux"], ["faire", "beau"]], MAIN = [["être", "heureux"], ["aller", "à la plage"], ["faire", "un gâteau"], ["chanter", "pour toi"], ["partir", "plus tôt"], ["jouer", "dehors"], ["finir", "le puzzle"]];
+      const c = P(COND), m = P(MAIN), pc = P([1, 2, 4, 5].filter((k) => !(c[0] === "faire" && k !== 2))), pm = P([0, 3]);
+      const sub = (tps) => { const fo = conj(c[0], tps, pc); const s = c[0] === "faire" ? "il" : PERS[pc]; return `${si(s)} ${fo}${c[1] ? " " + c[1] : ""}`; };
+      const main = (tps) => { const fo = conj(m[0], tps, pm); return `${elide(pm, fo)}${fo} ${m[1]}`; };
+      const t = R(0, 3);
+      if (t === 0) { const bon = main("co"); return F("conjugaison", `Complète : « ${cap(sub("im"))}, … »`, bon, [main("fu"), main("im"), main("pr")], `Si + imparfait → conditionnel présent dans la principale (hypothèse sur le présent). « Si tu venais, je serais content », jamais « je serai ».`); }
+      if (t === 1) { const bon = main("fu"); return F("conjugaison", `Complète : « ${cap(sub("pr"))}, … »`, bon, [main("co"), main("im"), main("ps")], `Si + présent → futur (ou présent) dans la principale : la condition est possible.`); }
+      if (t === 2) { const bon = cap(sub("im")); return F("conjugaison", `Complète : « …, ${main("co")}. »`, bon, [cap(sub("co")), cap(sub("fu")), cap(sub("pr"))], `On ne met jamais le conditionnel après « si » de condition : si + imparfait, puis conditionnel dans la principale. « Si j'aurais » est une faute.`); }
+      const ok = `${cap(sub("im"))}, ${main("co")}.`;
+      return F("conjugaison", "Quelle phrase est correcte ?", ok, [`${cap(sub("im"))}, ${main("fu")}.`, `${cap(sub("co"))}, ${main("co")}.`, `${cap(sub("pr"))}, ${main("co")}.`], `Concordance avec « si » : si + présent → futur ; si + imparfait → conditionnel présent. Exemple : « Si tu venais, je serais content » (et non « je serai »).`);
+    },
+    function accordCouleurs() {
+      const NOMS2 = [["robe", "f"], ["chemise", "f"], ["chaussette", "f"], ["voiture", "f"], ["fleur", "f"], ["pull", "m"], ["pantalon", "m"], ["ballon", "m"], ["rideau", "m"], ["volet", "m"]];
+      const pl = (nm) => (nm.endsWith("eau") ? nm + "x" : nm + "s");
+      const ADJ = { bleu: ["bleue", "bleus", "bleues"], vert: ["verte", "verts", "vertes"], noir: ["noire", "noirs", "noires"], blanc: ["blanche", "blancs", "blanches"], gris: ["grise", "gris", "grises"], violet: ["violette", "violets", "violettes"], jaune: ["jaune", "jaunes", "jaunes"] };
+      const EXC = ["rose", "mauve", "pourpre", "écarlate", "fauve"], INV = ["marron", "orange", "cerise", "kaki", "turquoise", "ocre", "citron", "émeraude", "crème", "chocolat"], COMP = ["bleu clair", "vert foncé", "bleu marine", "gris perle", "vert pomme", "rouge foncé", "bleu-vert", "jaune citron", "rose pâle"];
+      const [nm, g] = P(NOMS2), t = R(0, 3), plur = t === 0 ? Math.random() < 0.7 : true;
+      const GN = (plur ? "des " : g === "f" ? "une " : "un ") + (plur ? pl(nm) : nm);
+      let c, bon, faux, ex;
+      if (t === 0) { c = P(Object.keys(ADJ)); bon = plur ? ADJ[c][g === "f" ? 2 : 1] : g === "f" ? ADJ[c][0] : c; faux = [c, ...ADJ[c]]; ex = `« ${c} » est un vrai adjectif de couleur : il s'accorde avec le nom (${bon}).`; }
+      else {
+        // Quelle expression est correcte ? Une seule forme juste (catégorie t), trois formes fausses d'autres catégories.
+        const P2 = pl(nm), fg = g === "f" ? 2 : 1;
+        const cats = { 1: () => { const x = P(EXC); return [x + "s", x, `« ${x} » est une exception : nom devenu couleur, mais il s'accorde (rose, mauve, pourpre, écarlate, fauve).`]; },
+          2: () => { const x = P(INV); return [x, x + "s", `« ${x} » est un nom employé comme couleur : invariable.`]; },
+          3: () => { const x = P(COMP); return [x, x.split(/([ -])/).map((y, i) => (i % 2 ? y : ADJ[y] ? ADJ[y][fg] : y === "clair" || y === "foncé" ? y + (g === "f" ? "es" : "s") : y + "s")).join(""), `« ${x} » est une couleur composée : l'ensemble reste invariable.`]; },
+          0: () => { const x = P(Object.keys(ADJ).filter((y) => ADJ[y][fg] !== y)); return [ADJ[x][fg], x, `« ${x} » est un vrai adjectif : il s'accorde.`]; } };
+        const juste = cats[t](), autres = [0, 1, 2, 3].filter((k) => k !== t).map((k) => cats[k]());
+        return F("accords", `Quelle expression est correctement accordée ?`, `des ${P2} ${juste[0]}`, [`des ${P2} ${juste[1]}`, ...autres.map((x) => `des ${P2} ${x[1]}`)], `${juste[2]} Les autres : ${autres.map((x) => `des ${P2} ${x[0]}`).join(", ")}. Règle : adjectif de couleur simple → accord ; nom devenu couleur ou couleur composée → invariable (sauf rose, mauve, pourpre, écarlate, fauve).`);
+      }
+      return F("accords", `Accorde : « ${GN} (${c}) »`, `${GN} ${bon}`, faux.filter((x) => x !== bon).map((x) => `${GN} ${x}`), ex + " Règle : adjectif de couleur simple → accord ; nom devenu couleur ou couleur composée → invariable (sauf rose, mauve, pourpre, écarlate, fauve).");
+    },
+  ];
+  maths.push(...mathsEval);
+  francais.push(...francaisEval);
   maths.push(...mathsPlus);
   francais.push(...francaisPlus);
   hg.push(...hgPlus);
