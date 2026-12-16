@@ -277,7 +277,8 @@
   const NOM_T = { pr: "présent de l'indicatif", im: "imparfait", fu: "futur simple", ps: "passé simple", co: "conditionnel présent" };
   const elide = (p, forme) => (p === 0 && /^[aeéèêiouhâ]/i.test(forme) ? "j'" : PERS[p] + " ");
   const NOMS = [["la fille", "f", "s"], ["les garçons", "m", "p"], ["les voisines", "f", "p"], ["le chat", "m", "s"], ["ma sœur", "f", "s"], ["les enfants", "m", "p"], ["les fleurs", "f", "p"], ["mon frère", "m", "s"], ["la lettre", "f", "s"], ["les livres", "m", "p"]];
-  const acc = (pp, g, nb) => pp + (g === "f" ? "e" : "") + (nb === "p" && !pp.endsWith("s") ? "s" : "");
+  // Le « s » du pluriel se décide après le « e » du féminin : pris → prise → prises (bug signalé le 16/12/2026).
+  const acc = (pp, g, nb) => { const b = pp + (g === "f" ? "e" : ""); return b + (nb === "p" && !b.endsWith("s") ? "s" : ""); };
   const francais = [
     function conjugaison() {
       const v = Math.random() < 0.5 ? P(Object.keys(IRREG)) : P([...ER, ...IR]), t = P(["pr", "im", "fu", "ps", "co"]), p = R(0, 5);
