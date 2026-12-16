@@ -766,7 +766,7 @@ function vueProgres() {
 // ---------- Entretien Acadomia (déplacé ici le 15/12/2026 : « c'est la même chose qu'on révise ») ----------
 function vueAcadomia() {
   $app.innerHTML = `<p class="mute" style="margin:0 0 8px">Entretien Acadomia · <a href="../Acadomia/index.html" target="_blank" style="color:var(--acc2)">ouvrir en plein écran ↗</a></p>
-    <iframe src="../Acadomia/index.html" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
+    <iframe src="../Acadomia/index.html?v=20261216" title="Entretien Acadomia" style="width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#0D1420"></iframe>`;
 }
 
 // ---------- Navigation ----------
@@ -792,7 +792,9 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
     RANS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     const v = new URLSearchParams(location.search).get("vue");
     enAttenteHorsLigne(null, false).forEach(pousser);
-    aller(["jour", "quiz", "metro", "voiture", "progres", "acadomia"].includes(v) ? v : "jour");
+    // Jour de l'entretien Acadomia (16/12/2026, 17h) : l'appli s'ouvre sur l'onglet Acadomia jusqu'à 18h.
+    const jourJ = new Date() < new Date("2026-12-16T18:00:00+01:00");
+    aller(["jour", "quiz", "metro", "voiture", "progres", "acadomia"].includes(v) ? v : jourJ ? "acadomia" : "jour");
   } catch (e) { $app.innerHTML = `<p class="ko-t">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
 })();
 </script>
