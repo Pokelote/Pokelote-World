@@ -1,7 +1,9 @@
 // Frise chronologique d'histoire (programme du cycle 3 / CRPE), demande de Clément du 11/12/2026.
 // Produit crpe/histoire-geo/frise-chronologique.pdf (A3 paysage) :
 //   page 1 : la frise complète (5 grandes périodes en couleur, repères placés et datés) ;
-//   page 2 : la même frise « à compléter » (repères numérotés, dates et noms à retrouver) + la liste.
+//   page(s) 2 : « ce que représente chaque repère » (demande du 16/12/2026) : pour chaque date, ce qui se
+//   passe, pourquoi c'est important, et le thème du programme où on le retrouve ;
+//   dernière page : la même frise « à compléter » (repères numérotés, dates et noms à retrouver) + la liste.
 // Échelle : chaque période a sa propre largeur (la Préhistoire, très longue, serait sinon écrasée), et à
 // l'intérieur d'une période les repères sont placés proportionnellement à leur date.
 // Usage : node outils/frise-chronologique.js   (Playwright doit être disponible)
@@ -53,6 +55,44 @@ const REPERES = [
   [1989, "Chute du mur de Berlin", "CIDE (ONU) la même année"],
   [2002, "L'euro", "Pièces et billets en circulation"],
 ];
+// Ce que représente chaque repère (clé = date du repère) : [ce qui se passe, pourquoi c'est important, programme].
+const DETAILS = {
+  [-500000]: ["Des humains (Homo erectus) apprennent à entretenir puis à allumer le feu.", "Le feu permet de cuire les aliments, de se chauffer, de se protéger des animaux et de veiller ensemble : la vie sociale change.", "CM1 · Et avant la France ? · 6e · Débuts de l'humanité"],
+  [-35000]: ["Homo sapiens peint et grave des animaux sur les parois des grottes : Chauvet (≈ −36 000), Lascaux (≈ −18 000).", "Premières œuvres d'art connues : elles montrent une pensée symbolique (croyances, rites) chez des chasseurs-cueilleurs nomades.", "CM1 · Et avant la France ? (traces de la Préhistoire)"],
+  [-6000]: ["Arrivée en Gaule de l'agriculture et de l'élevage, venus du Proche-Orient par des migrations de paysans.", "Les hommes deviennent sédentaires : villages, poterie, pierre polie, mégalithes (Carnac). C'est la « révolution » néolithique, lente et progressive.", "CM1 · Et avant la France ? · 6e · La « révolution » néolithique"],
+  [-3000]: ["Apparition de l'écriture : cunéiforme en Mésopotamie (≈ −3300), hiéroglyphes en Égypte (≈ −3200).", "Fin conventionnelle de la Préhistoire. L'écriture sert d'abord à compter (récoltes, impôts) et accompagne les premiers États (rois, scribes).", "6e · Premiers États, premières écritures"],
+  [-600]: ["Des Grecs venus de Phocée fondent Massalia (Marseille).", "Premier contact durable entre Gaulois et monde méditerranéen : commerce du vin, de l'huile, de la céramique ; diffusion de l'écriture grecque.", "CM1 · Celtes, Gaulois, Grecs et Romains"],
+  [-52]: ["Vercingétorix, chef arverne qui a réuni des peuples gaulois, est assiégé et vaincu par Jules César à Alésia.", "Fin de la guerre des Gaules (58-51 av. J.-C.) : la Gaule devient romaine. Vercingétorix est devenu au XIXe siècle un héros national (roman national).", "CM1 · Et avant la France ?"],
+  [212]: ["L'empereur Caracalla donne la citoyenneté romaine à tous les hommes libres de l'Empire.", "Aboutissement de la romanisation : les Gallo-Romains ont les mêmes droits que les habitants de Rome (droit romain, justice).", "6e · L'Empire romain · CM1 (Gallo-Romains)"],
+  [476]: ["Le dernier empereur romain d'Occident, Romulus Augustule, est déposé par un chef germanique (Odoacre).", "Date conventionnelle de la fin de l'Antiquité et du début du Moyen Âge. L'Empire romain d'Orient (Byzance) dure jusqu'en 1453.", "CM1 · grands mouvements de populations · 6e"],
+  [496]: ["Clovis, roi des Francs (dynastie mérovingienne), se fait baptiser à Reims par l'évêque Remi (date discutée : 496-508).", "Il obtient le soutien de l'Église et des Gallo-Romains chrétiens, ce qui l'aide à unifier une grande partie de la Gaule ; il fait de Paris sa capitale.", "CM1 · Clovis et Charlemagne"],
+  [800]: ["Charlemagne, roi des Francs (Carolingiens), est couronné empereur à Rome par le pape le 25 décembre 800.", "Il restaure un empire en Occident, l'administre avec des comtes et des missi dominici, développe les écoles. Son empire est partagé en 843 (traité de Verdun).", "CM1 · Clovis et Charlemagne"],
+  [987]: ["Hugues Capet est élu roi des Francs par les grands seigneurs.", "Début de la dynastie capétienne, qui règne (Valois et Bourbons compris) jusqu'en 1792 ; le roi est alors faible face aux seigneurs.", "CM1 · Le temps des rois"],
+  [1096]: ["Départ de la première croisade, après l'appel du pape Urbain II à Clermont (1095) ; prise de Jérusalem en 1099.", "Expéditions militaires et religieuses vers la Terre sainte : contacts, échanges et violences entre chrétiens, musulmans et juifs. Louis IX mènera deux croisades au XIIIe s.", "CM1 · Le temps des rois (Louis IX) · 5e"],
+  [1214]: ["Philippe Auguste bat à Bouvines une coalition (empereur germanique, comte de Flandre, soutenus par le roi d'Angleterre).", "Le roi capétien s'impose face aux grands seigneurs : le domaine royal s'agrandit et le pouvoir royal se renforce.", "CM1 · Le temps des rois"],
+  [1337]: ["Début de la guerre de Cent Ans entre les rois de France et d'Angleterre (1337-1453). Jeanne d'Arc délivre Orléans (1429) et est brûlée à Rouen (1431).", "La guerre renforce le sentiment d'appartenance au royaume et le pouvoir du roi (armée permanente, impôt régulier).", "CM1 · Le temps des rois · 5e"],
+  [1492]: ["Christophe Colomb, au service des rois d'Espagne, atteint l'Amérique (12 octobre) en cherchant la route des Indes.", "Début conventionnel des Temps modernes : Grandes découvertes, empires coloniaux, échanges mondiaux, mais aussi effondrement des populations amérindiennes.", "CM1 · Le temps des rois (contexte) · 5e"],
+  [1515]: ["François Ier remporte la bataille de Marignan en Italie.", "Le roi découvre la Renaissance italienne ; il invite Léonard de Vinci, fait construire Chambord et protège les arts et les lettres.", "CM1 · François Ier, protecteur des Arts et des Lettres"],
+  [1539]: ["François Ier signe l'ordonnance de Villers-Cotterêts.", "Le français remplace le latin dans les actes officiels et de justice ; elle impose aussi aux curés de tenir des registres de baptêmes (ancêtres de l'état civil).", "CM1 · François Ier"],
+  [1598]: ["Henri IV, ancien protestant converti, signe l'édit de Nantes.", "Il met fin aux guerres de Religion (1562-1598) en accordant aux protestants une liberté de culte limitée et des places de sûreté : une tolérance, pas une égalité.", "CM1 · Henri IV et l'édit de Nantes"],
+  [1661]: ["À la mort de Mazarin, Louis XIV (roi depuis 1643) décide de gouverner seul.", "Monarchie absolue de droit divin : le roi concentre tous les pouvoirs ; il installe la cour à Versailles en 1682 et contrôle la noblesse par l'étiquette.", "CM1 · Louis XIV, le roi Soleil à Versailles"],
+  [1685]: ["Louis XIV révoque l'édit de Nantes par l'édit de Fontainebleau. La même année, il promulgue le Code noir.", "Le protestantisme est interdit : des milliers de protestants s'exilent. Le Code noir réglemente l'esclavage dans les colonies.", "CM1 · Louis XIV"],
+  [1751]: ["Diderot et d'Alembert publient le premier volume de l'Encyclopédie.", "Symbole des Lumières : diffuser les savoirs, la raison, la tolérance et critiquer l'absolutisme (Montesquieu, Voltaire, Rousseau). Ces idées inspirent la Révolution.", "CM1 · Révolution (causes) · 4e"],
+  [1789]: ["États généraux (5 mai), Assemblée nationale (17 juin), prise de la Bastille (14 juillet), abolition des privilèges (4 août), Déclaration des droits de l'homme et du citoyen (26 août).", "Fin de la société d'ordres et de la monarchie absolue : la souveraineté appartient à la nation ; les hommes naissent libres et égaux en droits. Début de l'époque contemporaine.", "CM1 · Le temps de la Révolution et de l'Empire"],
+  [1792]: ["Chute de la monarchie (10 août) puis proclamation de la Ire République (21-22 septembre). Louis XVI est guillotiné le 21 janvier 1793.", "Pour la première fois, la France n'a plus de roi. La République se défend en guerre contre l'Europe ; Terreur en 1793-1794.", "CM1 · De 1789 à l'exécution du roi"],
+  [1804]: ["Napoléon Bonaparte, Premier consul depuis 1799, promulgue le Code civil puis est sacré empereur à Notre-Dame (2 décembre).", "Il garde des acquis de la Révolution (égalité devant la loi) mais supprime des libertés et rétablit l'esclavage (1802). Préfets, lycées, Légion d'honneur existent encore.", "CM1 · Napoléon Bonaparte, du général à l'Empereur"],
+  [1848]: ["Révolution de février : IIe République, suffrage universel masculin, abolition définitive de l'esclavage (27 avril, Victor Schœlcher).", "Tous les hommes votent ; plus personne ne peut être esclave dans les colonies françaises. Le régime devient un empire en 1852 (Napoléon III).", "CM2 · Le temps de la République"],
+  [1870]: ["Après la défaite de Sedan contre la Prusse, la IIIe République est proclamée le 4 septembre.", "La République s'installe durablement (jusqu'en 1940) malgré la Commune de Paris (1871) et la perte de l'Alsace-Moselle.", "CM2 · Le temps de la République"],
+  [1882]: ["Lois Ferry : école primaire gratuite (1881), obligatoire de 6 à 13 ans et laïque (1882).", "L'école forme des citoyens républicains dans toute la France ; instituteurs « hussards noirs ». La laïcité de l'école précède celle de l'État.", "CM2 · L'école primaire au temps de Jules Ferry"],
+  [1905]: ["Loi de séparation des Églises et de l'État.", "La République garantit la liberté de conscience et le libre exercice des cultes, et ne reconnaît ni ne finance aucun culte : fondement de la laïcité.", "CM2 · Le temps de la République · EMC"],
+  [1914]: ["Début de la Première Guerre mondiale (1914-1918) : guerre des tranchées, Verdun (1916), armistice le 11 novembre 1918.", "Guerre totale : environ 10 millions de soldats tués, dont 1,4 million de Français ; monuments aux morts dans toutes les communes.", "CM2 · Deux guerres mondiales"],
+  [1939]: ["Début de la Seconde Guerre mondiale (1939-1945) : défaite de 1940, Vichy et collaboration, Résistance, Débarquement (6 juin 1944), capitulation allemande (8 mai 1945).", "Guerre d'anéantissement (≈ 60 millions de morts) et génocide des Juifs (Shoah, ≈ 6 millions de victimes).", "CM2 · Deux guerres mondiales · 3e"],
+  [1944]: ["Ordonnance du 21 avril 1944 : les femmes obtiennent le droit de vote et d'éligibilité ; premier vote le 29 avril 1945.", "Le suffrage devient vraiment universel, près d'un siècle après 1848.", "CM2 · Des républicains, des républicaines"],
+  [1957]: ["Signature des traités de Rome par 6 pays (France, RFA, Italie, Belgique, Pays-Bas, Luxembourg).", "Naissance de la CEE, ancêtre de l'Union européenne : coopérer pour garantir la paix et la prospérité après les guerres.", "CM2 · La construction européenne"],
+  [1958]: ["Adoption de la Constitution de la Ve République (4 octobre), voulue par le général de Gaulle.", "Régime actuel de la France : un président aux pouvoirs forts, élu au suffrage universel direct depuis 1962.", "CM2 (repère) · 3e · EMC"],
+  [1989]: ["Chute du mur de Berlin (9 novembre). La même année, l'ONU adopte la Convention internationale des droits de l'enfant (20 novembre).", "Fin de la guerre froide et réunification allemande (1990). La CIDE reconnaît des droits à tous les enfants.", "3e · EMC (droits de l'enfant)"],
+  [2002]: ["Les pièces et billets en euros entrent en circulation (monnaie créée en 1999).", "Une monnaie commune pour une partie des pays de l'Union européenne (21 aujourd'hui) : symbole concret de la construction européenne.", "CM2 · La construction européenne"],
+};
 const ecrire = (a) => (a <= -10000 ? `vers ${Math.round(-a / 1000).toLocaleString("fr-FR")} 000 av. J.-C.` : a < 0 ? `${-a} av. J.-C.` : String(a));
 
 function loadPlaywright() {
@@ -121,6 +161,11 @@ const css = `@page { size: A3 landscape; margin: 10mm; }
   td { border-bottom: 1px solid #ddd; padding: 3px 6px; vertical-align: top; }
   .liste { columns: 4; column-gap: 18px; font-size: 10.5px; margin-top: 4px; }
   .liste div { break-inside: avoid; padding: 2px 0; border-bottom: 1px dotted #bbb; }
+  .details { columns: 3; column-gap: 16px; font-size: 11px; line-height: 1.35; margin-top: 6px; }
+  .det { break-inside: avoid; border-left: 4px solid var(--c); background: #fafafa; padding: 5px 8px; margin: 0 0 7px; }
+  .det h3 { margin: 0 0 2px; font-size: 12.5px; } .det h3 b { color: var(--c); }
+  .det .p { margin: 2px 0 0; color: #333; } .det .prog { margin: 3px 0 0; font-size: 10px; color: #777; font-style: italic; }
+  .periode { column-span: all; font-size: 14px; margin: 6px 0 4px; padding: 2px 8px; color: #fff; background: var(--c); border-radius: 3px; }
   .leg { display: flex; gap: 16px; font-size: 12px; margin: 4px 0; } .leg span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; background: var(--c); }`;
 const tri = REPERES.slice().sort((a, b) => a[0] - b[0]);
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css}</style></head><body>
@@ -129,6 +174,10 @@ const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
     <div class="leg">${PERIODES.map((p) => `<span style="--c:${p.couleur}">${p.nom}${p.fin ? " → " + p.fin : ""}</span>`).join("")}</div>
     ${frise(false)}
     <div class="liste">${tri.map((r) => `<div><b>${ecrire(r[0])}</b> · ${r[1]} — <span style="color:#666">${r[2]}</span></div>`).join("")}</div>
+  </div>
+  <div class="page"><h1>Ce que représente chaque repère</h1>
+    <p>Pour chaque date de la frise : ce qui se passe, pourquoi c'est important, et le thème du programme où on la retrouve.</p>
+    <div class="details">${PERIODES.map((pe) => { const l = tri.filter((r) => r[0] >= pe.de && r[0] <= pe.a && !(pe.nom === "Antiquité" && r[0] === -3000) && !(pe.nom === "Moyen Âge" && r[0] === 476) && !(pe.nom === "Temps modernes" && r[0] === 1492) && !(pe.nom === "Époque contemporaine" && r[0] === 1789)); return l.length ? `<div class="periode" style="--c:${pe.couleur}">${pe.nom}</div>` + l.map((r) => { const d = DETAILS[r[0]]; return `<div class="det" style="--c:${pe.couleur}"><h3><b>${ecrire(r[0])}</b> · ${r[1]}</h3>${d ? `<div class="p">📍 ${d[0]}</div><div class="p">💡 ${d[1]}</div><div class="prog">Programme : ${d[2]}</div>` : `<div class="p">${r[2]}</div>`}</div>`; }).join("") : ""; }).join("")}</div>
   </div>
   <div class="page"><h1>Frise à compléter</h1>
     <p>Retrouve la date et le nom de chaque repère numéroté, puis les dates des bornes (…). Correction : page 1.</p>
