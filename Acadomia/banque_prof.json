@@ -1,0 +1,600 @@
+{
+ "version": "2026-12-16",
+ "description": "Mode prof : erreurs d'élèves à diagnostiquer, remédiations, explications modèles. Bonne réponse en premier (mélangé à l'affichage).",
+ "items": [
+  {
+   "id": "p01",
+   "niveau": "CP-CE1",
+   "matiere": "Maths",
+   "chapitre": "Numération",
+   "production": "Pour écrire « soixante-douze », Inès écrit 6012.",
+   "diag": [
+    "Elle transcrit les mots un par un (60 puis 12) sans comprendre la valeur de position",
+    "Elle ne connaît pas le chiffre 7",
+    "Elle a inversé les chiffres",
+    "Elle a fait une erreur d'inattention"
+   ],
+   "diagEx": "Erreur classique de transcodage : le système oral français (soixante-douze = 60 + 12) est irrégulier ; l'élève juxtapose les nombres entendus.",
+   "rem": [
+    "Manipuler des dizaines et des unités (bûchettes, cubes) : 72 = 7 paquets de 10 et 2, puis faire le lien avec l'oral « soixante-douze »",
+    "Lui faire recopier 10 fois « 72 »",
+    "Lui dire que c'est faux et passer au suivant",
+    "Lui interdire de dire les nombres à l'oral"
+   ],
+   "remEx": "On s'appuie sur le sens (groupements par 10) et le tableau dizaines/unités pour relier les deux codes, oral et écrit.",
+   "modele": "Soixante-douze, c'est soixante plus douze, donc 7 paquets de dix et encore 2. Un nombre à deux chiffres n'a que deux cases : les dizaines et les unités. Dans la case des dizaines je mets 7, dans celle des unités 2 : 72."
+  },
+  {
+   "id": "p02",
+   "niveau": "CE2",
+   "matiere": "Maths",
+   "chapitre": "Soustraction posée",
+   "production": "Hugo calcule 52 − 27 et trouve 35.",
+   "diag": [
+    "Dans chaque colonne, il soustrait le plus petit chiffre du plus grand (7 − 2 au lieu de 12 − 7)",
+    "Il ne connaît pas ses tables d'addition",
+    "Il a additionné au lieu de soustraire",
+    "Il a mal recopié l'énoncé"
+   ],
+   "diagEx": "Erreur de « plus petit du plus grand » : il évite la retenue. 52 − 27 = 25.",
+   "rem": [
+    "Revenir au sens avec du matériel (dizaines et unités) : on « casse » une dizaine pour avoir 12 unités, puis on fait le lien avec la retenue",
+    "Lui faire réciter la règle de la retenue",
+    "Lui donner des soustractions sans retenue",
+    "Lui dire de vérifier à la calculatrice"
+   ],
+   "remEx": "La technique doit être comprise : la retenue correspond à un échange d'une dizaine contre 10 unités.",
+   "modele": "Je ne peux pas enlever 7 unités quand je n'en ai que 2. Alors je casse une dizaine : j'ai maintenant 4 dizaines et 12 unités. 12 − 7 = 5 et 4 − 2 = 2 : le résultat est 25, et je vérifie : 25 + 27 = 52."
+  },
+  {
+   "id": "p03",
+   "niveau": "CE2",
+   "matiere": "Maths",
+   "chapitre": "Problèmes",
+   "production": "« Marie a 15 bonbons. Elle en a 4 de plus que Julien. Combien Julien a-t-il de bonbons ? » Léa répond 19.",
+   "diag": [
+    "Elle associe « de plus » à une addition sans se représenter la situation (énoncé incongruent)",
+    "Elle ne sait pas additionner",
+    "Elle n'a pas lu la question",
+    "Elle a confondu Marie et Julien par inattention"
+   ],
+   "diagEx": "Problème de comparaison où le mot inducteur (« plus ») pousse à la mauvaise opération : 15 − 4 = 11.",
+   "rem": [
+    "Faire représenter la situation par un schéma en barres (la barre de Marie dépasse celle de Julien de 4)",
+    "Lui apprendre une liste de mots-clés (plus = addition)",
+    "Lui donner la réponse",
+    "Supprimer ce type de problème"
+   ],
+   "remEx": "Les mots-clés sont trompeurs ; la modélisation (schéma) permet de comprendre qui a le plus.",
+   "modele": "Qui a le plus de bonbons ? Marie, elle en a 4 de plus que Julien. Je dessine deux barres : celle de Marie est plus longue de 4. Pour trouver Julien, j'enlève ces 4 à Marie : 15 − 4 = 11."
+  },
+  {
+   "id": "p04",
+   "niveau": "CM1",
+   "matiere": "Maths",
+   "chapitre": "Nombres décimaux",
+   "production": "Sami range : 3,9 < 3,15 < 3,125.",
+   "diag": [
+    "Il compare les parties décimales comme des entiers (9 < 15 < 125)",
+    "Il ne connaît pas la virgule",
+    "Il a rangé dans l'ordre décroissant",
+    "Il a mal recopié"
+   ],
+   "diagEx": "Conception « un décimal = deux entiers séparés par une virgule ». Bon rangement : 3,125 < 3,15 < 3,9.",
+   "rem": [
+    "Revenir à la valeur des chiffres : dixièmes, centièmes, avec fractions décimales, droite graduée ou tableau de numération",
+    "Lui apprendre « le plus long est le plus grand »",
+    "Lui faire recopier la correction",
+    "Lui donner uniquement des nombres de même longueur"
+   ],
+   "remEx": "« Ajouter des zéros » sans comprendre ne suffit pas ; la droite graduée et les fractions décimales donnent du sens.",
+   "modele": "Le premier chiffre après la virgule, ce sont les dixièmes : 3,9 a 9 dixièmes, 3,15 en a seulement 1. 9 dixièmes, c'est bien plus que 1 dixième, donc 3,9 est le plus grand. Pour comparer, je regarde d'abord les unités, puis les dixièmes, puis les centièmes."
+  },
+  {
+   "id": "p05",
+   "niveau": "CM1",
+   "matiere": "Maths",
+   "chapitre": "Multiplication",
+   "production": "Nina pose 34 × 12 et trouve 102.",
+   "diag": [
+    "Elle oublie que le 1 de 12 vaut une dizaine : elle n'a pas décalé la 2e ligne (34 × 1 au lieu de 34 × 10)",
+    "Elle ne connaît pas sa table de 3",
+    "Elle a additionné au lieu de multiplier",
+    "Elle a fait 34 × 3"
+   ],
+   "diagEx": "68 + 34 = 102 : la ligne 34 × 10 = 340 a été écrite 34. Résultat juste : 408.",
+   "rem": [
+    "Faire calculer à part 34 × 2 et 34 × 10, puis additionner, en lien avec la distributivité (34 × 12 = 34 × 10 + 34 × 2)",
+    "Lui dire « on met toujours un zéro » sans explication",
+    "Lui donner 20 multiplications identiques",
+    "Lui faire apprendre ses tables"
+   ],
+   "remEx": "Le « zéro » de la 2e ligne doit être compris comme une multiplication par 10.",
+   "modele": "12, c'est 10 + 2. Donc 34 × 12, c'est 34 fois 2 plus 34 fois 10. 34 × 2 = 68 et 34 × 10 = 340 : en tout 408. Le zéro de la deuxième ligne, c'est parce qu'on multiplie par une dizaine."
+  },
+  {
+   "id": "p06",
+   "niveau": "CM2",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "production": "Tom écrit : 1/2 + 1/3 = 2/5.",
+   "diag": [
+    "Il additionne les numérateurs entre eux et les dénominateurs entre eux",
+    "Il ne sait pas ce qu'est un numérateur",
+    "Il a multiplié",
+    "Il a fait une erreur de calcul mental"
+   ],
+   "diagEx": "Il traite la fraction comme deux nombres séparés. Résultat : 3/6 + 2/6 = 5/6. Indice d'absurdité : 2/5 < 1/2 alors qu'on a ajouté quelque chose.",
+   "rem": [
+    "Utiliser une représentation (bandes, disques) : on ne peut additionner que des parts de même taille, puis passer aux sixièmes",
+    "Lui apprendre la règle du produit en croix",
+    "Lui dire de ne pas additionner les dénominateurs, sans explication",
+    "Éviter les fractions de dénominateurs différents"
+   ],
+   "remEx": "La représentation fait voir que les parts n'ont pas la même taille et justifie le dénominateur commun.",
+   "modele": "Une moitié et un tiers, ce ne sont pas des parts de même taille, je ne peux pas les compter ensemble. Je les coupe en sixièmes : une moitié, c'est 3 sixièmes, un tiers, 2 sixièmes. 3 sixièmes + 2 sixièmes = 5 sixièmes : 5/6."
+  },
+  {
+   "id": "p07",
+   "niveau": "CM2",
+   "matiere": "Maths",
+   "chapitre": "Aires et périmètres",
+   "production": "Lisa dit : « Ces deux rectangles ont le même périmètre, donc la même aire. »",
+   "diag": [
+    "Elle confond périmètre et aire, ou croit qu'ils varient toujours ensemble",
+    "Elle ne sait pas mesurer",
+    "Elle confond rectangle et carré",
+    "Elle a raison"
+   ],
+   "diagEx": "Contre-exemple : 1 × 5 et 3 × 3 ont le même périmètre (12) mais des aires de 5 et 9.",
+   "rem": [
+    "Faire construire sur quadrillage plusieurs rectangles de même périmètre et comparer leurs aires (contre-exemple)",
+    "Lui redonner les formules",
+    "Lui dire qu'elle a tort",
+    "Lui faire calculer des périmètres uniquement"
+   ],
+   "remEx": "Le contre-exemple manipulé déstabilise la conception ; ensuite seulement on formalise.",
+   "modele": "Le périmètre, c'est la longueur du tour ; l'aire, c'est la surface à l'intérieur. Avec une ficelle de 12 cm, je peux faire un rectangle tout fin de 1 sur 5 ou un carré de 3 sur 3. Le tour est le même, mais dans le carré je peux mettre 9 carreaux et dans le fin seulement 5."
+  },
+  {
+   "id": "p08",
+   "niveau": "CM2",
+   "matiere": "Maths",
+   "chapitre": "Division",
+   "production": "Pour « 125 élèves, cars de 40 places », Yanis répond : « 3,125 cars ».",
+   "diag": [
+    "Il calcule sans revenir au contexte : le reste impose un car de plus (4 cars)",
+    "Il ne sait pas diviser",
+    "Il aurait dû multiplier",
+    "Il a raison"
+   ],
+   "diagEx": "Le calcul 125 ÷ 40 = 3,125 est juste mais la réponse doit être interprétée : 3 cars pleins + 5 élèves → 4 cars.",
+   "rem": [
+    "Lui demander de relire la question et de vérifier si la réponse a du sens (peut-on avoir 0,125 car ?)",
+    "Lui apprendre à arrondir au plus proche",
+    "Lui interdire la calculatrice",
+    "Corriger la réponse sans commentaire"
+   ],
+   "remEx": "Habitude à installer : contrôler la vraisemblance du résultat dans la situation.",
+   "modele": "Ton calcul est juste, mais on ne peut pas louer un morceau de car. 3 cars emmènent 120 élèves, il en reste 5 sur le trottoir. Il faut donc un quatrième car : 4 cars."
+  },
+  {
+   "id": "p09",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Nombres décimaux",
+   "production": "Élise écrit : 2,5 × 10 = 2,50.",
+   "diag": [
+    "Elle applique la règle « ajouter un zéro » des entiers aux décimaux",
+    "Elle ne connaît pas la table de 10",
+    "Elle a confondu × et +",
+    "Elle a raison"
+   ],
+   "diagEx": "Le zéro ajouté à droite d'un décimal ne change pas sa valeur. 2,5 × 10 = 25.",
+   "rem": [
+    "Tableau de numération : chaque chiffre prend une valeur 10 fois plus grande et se décale d'un rang",
+    "Lui dire « on déplace la virgule » sans explication",
+    "Lui faire refaire 20 calculs",
+    "Lui dire de ne jamais écrire de zéro"
+   ],
+   "remEx": "« Déplacer la virgule » est un raccourci ; la vraie raison est le changement de rang des chiffres.",
+   "modele": "Multiplier par 10, c'est rendre chaque chiffre 10 fois plus grand. Les 2 unités deviennent 2 dizaines et les 5 dixièmes deviennent 5 unités. Donc 2,5 × 10 = 25 ; écrire 2,50, c'est le même nombre que 2,5."
+  },
+  {
+   "id": "p10",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Nombres relatifs",
+   "production": "Karim écrit : −8 + 3 = −11.",
+   "diag": [
+    "Il additionne les distances à zéro et garde le signe −, comme si les deux nombres étaient négatifs",
+    "Il ne connaît pas ses tables",
+    "Il a soustrait 3",
+    "Il a raison"
+   ],
+   "diagEx": "−8 + 3 = −5 : on part de −8 et on avance de 3.",
+   "rem": [
+    "Utiliser une droite graduée ou un thermomètre : partir de −8 et avancer de 3",
+    "Lui apprendre « moins par plus donne moins »",
+    "Lui faire apprendre une règle sans exemple",
+    "Lui donner la réponse"
+   ],
+   "remEx": "La règle des signes du produit est hors sujet ici ; le modèle du déplacement donne du sens à l'addition.",
+   "modele": "Imagine un thermomètre : il fait −8 °C. La température monte de 3 degrés. On se rapproche de zéro : −7, −6, −5. Il fait donc −5 °C."
+  },
+  {
+   "id": "p11",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "production": "Léo réduit : 3x + 2 = 5x.",
+   "diag": [
+    "Il additionne des termes non semblables (des x et des nombres)",
+    "Il ne connaît pas la multiplication",
+    "Il a développé",
+    "Il a raison"
+   ],
+   "diagEx": "3x + 2 ne se réduit pas. On peut le vérifier avec x = 1 : 3 + 2 = 5 mais avec x = 2 : 8 ≠ 10.",
+   "rem": [
+    "Tester l'égalité avec des valeurs (x = 2) pour montrer qu'elle est fausse, puis l'image « des pommes et des oranges »",
+    "Lui dire que c'est interdit",
+    "Lui donner 30 exercices de réduction",
+    "Lui apprendre la double distributivité"
+   ],
+   "remEx": "Le test numérique est un outil de contrôle que l'élève pourra réutiliser seul.",
+   "modele": "3x, ce sont trois fois un nombre inconnu, et 2, c'est juste le nombre 2. Si x vaut 10, 3x + 2 = 32 alors que 5x = 50 : ce n'est pas pareil. On ne peut regrouper que des termes de même nature : les x ensemble, les nombres ensemble."
+  },
+  {
+   "id": "p12",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "production": "Manon développe : (x + 3)² = x² + 9.",
+   "diag": [
+    "Elle « distribue » le carré comme une multiplication, en oubliant le double produit",
+    "Elle ne sait pas ce qu'est un carré",
+    "Elle a factorisé",
+    "Elle a raison"
+   ],
+   "diagEx": "(x + 3)² = (x + 3)(x + 3) = x² + 6x + 9.",
+   "rem": [
+    "Écrire (x + 3)(x + 3) et développer terme à terme, puis illustrer par l'aire d'un carré de côté x + 3 découpé en 4 morceaux",
+    "Lui faire apprendre l'identité par cœur seulement",
+    "Lui dire de ne jamais toucher aux carrés",
+    "Corriger sans explication"
+   ],
+   "remEx": "Le retour à la définition du carré et l'image géométrique rendent visible le terme 6x.",
+   "modele": "Un carré, c'est un nombre multiplié par lui-même : (x + 3)², c'est (x + 3) × (x + 3). Je développe : x × x, x × 3, 3 × x et 3 × 3. J'obtiens x² + 3x + 3x + 9, donc x² + 6x + 9 : le 6x était oublié."
+  },
+  {
+   "id": "p13",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Pythagore",
+   "production": "Triangle ABC rectangle en A, AB = 3, AC = 4. Jade calcule BC = 3 + 4 = 7.",
+   "diag": [
+    "Elle additionne les longueurs au lieu de leurs carrés (et oublie la racine)",
+    "Elle ne sait pas ce qu'est un triangle rectangle",
+    "Elle a confondu avec Thalès",
+    "Elle a raison"
+   ],
+   "diagEx": "BC² = 3² + 4² = 25, BC = 5. Contrôle : l'hypoténuse est plus courte que la somme des deux autres côtés.",
+   "rem": [
+    "Construire le triangle à la règle et mesurer BC, puis relier à l'égalité de Pythagore avec les carrés construits sur les côtés",
+    "Lui faire recopier le théorème",
+    "Lui donner la formule BC = √(AB² + AC²) sans plus",
+    "Passer à Thalès"
+   ],
+   "remEx": "La mesure contredit sa réponse ; la figure des carrés donne du sens à « somme des carrés ».",
+   "modele": "Le théorème ne parle pas des longueurs mais de leurs carrés : BC² = AB² + AC². Ici 3² + 4² = 9 + 16 = 25, donc BC = √25 = 5. D'ailleurs, sur une construction, tu verrais que BC ne peut pas faire 7."
+  },
+  {
+   "id": "p14",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Fonctions",
+   "production": "« f(x) = 2x + 1 ; antécédent de 7 ? » Sarah répond 15.",
+   "diag": [
+    "Elle confond image et antécédent (elle calcule f(7))",
+    "Elle ne sait pas multiplier",
+    "Elle a résolu l'équation",
+    "Elle a raison"
+   ],
+   "diagEx": "f(7) = 15 ; l'antécédent de 7 est la solution de 2x + 1 = 7, soit x = 3.",
+   "rem": [
+    "Image de la machine : on met un nombre (antécédent), il en sort un autre (image) ; ici on connaît la sortie, on cherche l'entrée",
+    "Lui faire réciter les définitions",
+    "Lui donner un tableau de valeurs sans explication",
+    "Lui dire de faire l'inverse"
+   ],
+   "remEx": "Une représentation (machine, flèche x → f(x)) fixe le sens de chaque mot.",
+   "modele": "La fonction est une machine : on y met un nombre, elle le double et ajoute 1. L'image, c'est ce qui sort ; l'antécédent, c'est ce qu'on a mis. Ici on sait qu'il sort 7 : quel nombre faut-il mettre ? 2x + 1 = 7 donne x = 3."
+  },
+  {
+   "id": "p15",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Probabilités",
+   "production": "« On lance deux dés : probabilité d'obtenir une somme de 7 ? » Paul répond 1/11 « car il y a 11 sommes possibles ».",
+   "diag": [
+    "Il suppose que toutes les sommes (2 à 12) sont équiprobables",
+    "Il ne sait pas additionner",
+    "Il a compté 12 sommes",
+    "Il a raison"
+   ],
+   "diagEx": "Il y a 36 issues équiprobables ; 6 donnent 7 : p = 6/36 = 1/6.",
+   "rem": [
+    "Faire un tableau à double entrée des 36 issues et compter, éventuellement après une simulation",
+    "Lui donner la formule",
+    "Lui dire que 7 est le plus probable",
+    "Faire lancer les dés 3 fois"
+   ],
+   "remEx": "Le tableau rend visibles les issues équiprobables ; une simulation sur un grand nombre de lancers confirme.",
+   "modele": "Les sommes ne sont pas toutes aussi probables : 2 ne s'obtient que par 1 + 1, alors que 7 s'obtient de 6 façons. Je fais un tableau : 6 lignes pour le premier dé, 6 colonnes pour le second, soit 36 cases. 6 cases font 7 : la probabilité est 6/36 = 1/6."
+  },
+  {
+   "id": "p16",
+   "niveau": "CP-CE1",
+   "matiere": "Français",
+   "chapitre": "Code / encodage",
+   "production": "Jules écrit « le shato » pour « le château ».",
+   "diag": [
+    "Il encode phonétiquement de façon plausible mais ne connaît pas l'orthographe lexicale du mot",
+    "Il ne connaît pas les lettres",
+    "Il a une dyslexie certaine",
+    "Il copie mal"
+   ],
+   "diagEx": "Erreur phonogrammique acceptable : sh pour [ʃ], o pour [o]. Le principe alphabétique est acquis ; l'orthographe du mot ne l'est pas encore.",
+   "rem": [
+    "Valoriser l'encodage correct, puis travailler les graphies « ch » et « eau », avec une famille de mots (châtelain) et la mémorisation",
+    "Barrer et faire recopier 10 fois",
+    "Lui dire qu'il ne sait pas écrire",
+    "Ne rien dire"
+   ],
+   "remEx": "On distingue ce qui est réussi (correspondances son-lettre) de ce qui reste à apprendre (orthographe lexicale).",
+   "modele": "Bravo, on entend bien « château » dans ce que tu as écrit. En français, le son [ʃ] s'écrit avec « ch », comme dans « chat ». Et à la fin, le son [o] s'écrit « eau », comme dans « bateau » : château."
+  },
+  {
+   "id": "p17",
+   "niveau": "CE2",
+   "matiere": "Français",
+   "chapitre": "Accords sujet-verbe",
+   "production": "Mia écrit : « Les enfants de la classe joue. »",
+   "diag": [
+    "Elle accorde avec le nom le plus proche (« classe ») au lieu du sujet",
+    "Elle ne connaît pas le mot « enfants »",
+    "Elle ne sait pas conjuguer « jouer »",
+    "C'est une erreur de copie"
+   ],
+   "diagEx": "Accord de proximité : le donneur d'accord est « les enfants » (le noyau du groupe sujet).",
+   "rem": [
+    "Faire trouver le sujet avec « C'est… qui » et le remplacer par un pronom (« ils jouent »), en reliant par une flèche",
+    "Lui dire de toujours ajouter -ent",
+    "Lui donner une liste de verbes",
+    "Corriger à sa place"
+   ],
+   "remEx": "On donne une procédure de vérification que l'élève peut réutiliser seul.",
+   "modele": "Qui est-ce qui joue ? Ce sont les enfants qui jouent, pas la classe. Je peux remplacer « les enfants de la classe » par « ils » : ils jouent. Je relie le sujet au verbe par une flèche et j'écris -ent."
+  },
+  {
+   "id": "p18",
+   "niveau": "CM1",
+   "matiere": "Français",
+   "chapitre": "Homophones",
+   "production": "Adam écrit : « Il a manger sa soupe. »",
+   "diag": [
+    "Il confond l'infinitif (-er) et le participe passé (-é) après l'auxiliaire avoir",
+    "Il ne connaît pas le verbe manger",
+    "Il a oublié l'auxiliaire",
+    "C'est juste"
+   ],
+   "diagEx": "Après « a », le verbe est au participe passé : il a mangé.",
+   "rem": [
+    "Substitution par un verbe du 3e groupe : « il a vendu » → é ; « il va vendre » → er",
+    "Lui dire d'écrire toujours « é »",
+    "Lui faire réciter la conjugaison",
+    "Corriger sans commentaire"
+   ],
+   "remEx": "Le test « vendre / vendu » est une procédure fiable et autonome.",
+   "modele": "Pour savoir s'il faut -é ou -er, je remplace par « vendre » ou « vendu ». « Il a vendu sa soupe » marche, « il a vendre » non. Donc c'est le participe passé : il a mangé, avec un é."
+  },
+  {
+   "id": "p19",
+   "niveau": "CM2",
+   "matiere": "Français",
+   "chapitre": "Grammaire",
+   "production": "À la question « Quel est le COD dans : Je téléphone à ma grand-mère ? », Noé répond « à ma grand-mère ».",
+   "diag": [
+    "Il confond COD et COI : le complément est introduit par la préposition « à »",
+    "Il ne connaît pas le verbe",
+    "Il a donné le sujet",
+    "Il a raison"
+   ],
+   "diagEx": "« téléphoner à quelqu'un » : COI. Il n'y a pas de COD dans cette phrase.",
+   "rem": [
+    "Faire poser la question « je téléphone qui ? quoi ? » (impossible) puis « à qui ? », et observer la préposition",
+    "Lui donner une liste de verbes à COD",
+    "Lui dire que c'est faux",
+    "Lui demander d'apprendre la leçon"
+   ],
+   "remEx": "La manipulation (question + repérage de la préposition) est la procédure à installer.",
+   "modele": "Le COD se rattache au verbe directement, sans petit mot. Ici on téléphone « à » quelqu'un : il y a la préposition « à ». C'est donc un complément d'objet indirect, un COI."
+  },
+  {
+   "id": "p20",
+   "niveau": "CM2",
+   "matiere": "Français",
+   "chapitre": "Lecture / compréhension",
+   "production": "Après avoir lu « Le loup se lécha les babines en voyant le Petit Chaperon rouge », Lou dit que le loup avait mal à la bouche.",
+   "diag": [
+    "Il manque une inférence (le geste signifie qu'il a faim / envie de la manger)",
+    "Elle ne sait pas déchiffrer",
+    "Elle n'a pas lu le texte",
+    "Elle a raison"
+   ],
+   "diagEx": "La difficulté n'est pas le décodage mais la compréhension implicite.",
+   "rem": [
+    "Expliciter la stratégie : chercher des indices dans le texte et dans ses connaissances (« quand se lèche-t-on les lèvres ? »), en verbalisant le raisonnement",
+    "Lui faire relire le texte à voix haute plus vite",
+    "Lui donner la réponse",
+    "Lui faire recopier le texte"
+   ],
+   "remEx": "L'enseignement explicite des inférences (Cèbe, Goigoux) passe par la verbalisation des indices.",
+   "modele": "Le texte ne dit pas tout : il faut chercher des indices. Quand est-ce que toi, tu te lèches les lèvres ? Quand quelque chose a l'air très bon. Le loup a donc envie de manger le Petit Chaperon rouge."
+  },
+  {
+   "id": "p21",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Conjugaison",
+   "production": "Inès écrit : « Hier, je mangeai une pomme et il pleuvais. »",
+   "diag": [
+    "Elle confond les terminaisons du passé simple (-ai) et de l'imparfait (-ais) et utilise -s à la 3e personne",
+    "Elle ne connaît pas le verbe pleuvoir",
+    "Elle a mis le futur",
+    "C'est juste"
+   ],
+   "diagEx": "Récit au passé composé à l'oral ; à l'écrit : « je mangeai » (PS) est possible, mais « il pleuvait » (imparfait, 3e personne en -t).",
+   "rem": [
+    "Comparer les terminaisons dans un tableau (imparfait : -ais, -ais, -ait ; PS : -ai, -as, -a) et faire distinguer les valeurs (décor / action)",
+    "Lui faire apprendre une seule conjugaison",
+    "Lui interdire le passé simple",
+    "Lui faire recopier la phrase"
+   ],
+   "remEx": "On travaille à la fois la forme (terminaisons) et le sens (valeurs des temps).",
+   "modele": "À l'imparfait, la terminaison de « il » est toujours -ait : il pleuvait. On l'emploie pour le décor, ce qui dure. Le passé simple raconte les actions principales : je mangeai, sans s."
+  },
+  {
+   "id": "p22",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Accords",
+   "production": "Hugo écrit : « Les lettres que j'ai écrit. »",
+   "diag": [
+    "Il ne repère pas le COD placé avant l'auxiliaire avoir (que = les lettres)",
+    "Il ne connaît pas le verbe écrire",
+    "Il pense qu'on accorde toujours",
+    "C'est juste"
+   ],
+   "diagEx": "Règle : avec avoir, accord avec le COD s'il est placé avant. « que » reprend « les lettres » (f. pl.) → écrites.",
+   "rem": [
+    "Procédure en 3 questions : quel auxiliaire ? quel COD (« j'ai écrit quoi ? ») ? est-il avant ou après ? puis accord",
+    "Lui dire « on accorde avec le sujet »",
+    "Donner la règle sans exemple",
+    "Supprimer les relatives des dictées"
+   ],
+   "remEx": "Une procédure systématique rend l'accord accessible même sur un cas difficile.",
+   "modele": "Avec l'auxiliaire avoir, je cherche le COD : j'ai écrit quoi ? « que », qui remplace « les lettres ». Il est placé avant le verbe, donc j'accorde avec lui. Les lettres, c'est féminin pluriel : écrites."
+  },
+  {
+   "id": "p23",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Subjonctif",
+   "production": "Léa écrit : « Il faut que tu viens. »",
+   "diag": [
+    "Elle utilise l'indicatif après « il faut que », qui exige le subjonctif",
+    "Elle ne connaît pas venir",
+    "Elle a mis le futur",
+    "C'est juste"
+   ],
+   "diagEx": "Il faut que tu viennes.",
+   "rem": [
+    "Faire repérer les déclencheurs du subjonctif (il faut que, je veux que, bien que) et utiliser le test « que je fasse / que je sois » pour entendre le mode",
+    "Lui faire apprendre toute la conjugaison du subjonctif",
+    "Lui dire de toujours ajouter -e",
+    "Lui interdire « il faut que »"
+   ],
+   "remEx": "Le test avec un verbe dont le subjonctif s'entend (faire → fasse) aide à repérer le mode.",
+   "modele": "Après « il faut que », on utilise le subjonctif, le mode de ce qui est souhaité ou obligatoire. Pour l'entendre, je remplace par « faire » : il faut que tu fasses, pas que tu fais. Donc : il faut que tu viennes."
+  },
+  {
+   "id": "p24",
+   "niveau": "5e",
+   "matiere": "Anglais",
+   "chapitre": "Présent simple",
+   "production": "Noah écrit : « She play tennis every Monday. »",
+   "diag": [
+    "Il oublie le -s de la 3e personne du singulier au présent simple",
+    "Il ne connaît pas le verbe play",
+    "Il aurait dû utiliser -ing",
+    "C'est juste"
+   ],
+   "diagEx": "She plays : seule la 3e personne du singulier prend -s.",
+   "rem": [
+    "Faire un tableau de conjugaison et surligner he/she/it + -s, avec une phrase repère (« He, she, it : the s is it! »)",
+    "Lui faire écrire 50 fois « plays »",
+    "Lui dire que c'est comme en français",
+    "Ignorer l'erreur"
+   ],
+   "remEx": "Une règle simple + un moyen mnémotechnique + réemploi immédiat.",
+   "modele": "Au présent simple, le verbe ne change presque jamais en anglais. Sauf avec he, she ou it : on ajoute un -s. She plays tennis every Monday."
+  },
+  {
+   "id": "p25",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Present perfect",
+   "production": "Emma écrit : « I have seen him yesterday. »",
+   "diag": [
+    "Elle emploie le present perfect avec un moment passé daté (yesterday)",
+    "Elle ne connaît pas le participe seen",
+    "Elle aurait dû mettre le futur",
+    "C'est juste"
+   ],
+   "diagEx": "Moment passé terminé et daté → prétérit : I saw him yesterday.",
+   "rem": [
+    "Opposer les deux temps sur une frise : moment daté terminé → prétérit ; lien avec le présent sans date → present perfect",
+    "Lui dire que c'est comme le passé composé",
+    "Lui donner la liste des irréguliers",
+    "Corriger sans explication"
+   ],
+   "remEx": "Le calque du passé composé français est la source de l'erreur : on le déconstruit.",
+   "modele": "En anglais, quand on dit quand c'est arrivé (yesterday, last week), on utilise le prétérit. Le present perfect, c'est pour un passé relié au présent, sans date précise. Donc : I saw him yesterday."
+  },
+  {
+   "id": "p26",
+   "niveau": "CM1",
+   "matiere": "Histoire-géo",
+   "chapitre": "Se repérer dans le temps",
+   "production": "Sur une frise, Théo place Marignan (1515) au XVe siècle.",
+   "diag": [
+    "Il prend le nombre de centaines (15) comme numéro du siècle, sans ajouter 1",
+    "Il ne sait pas lire les nombres",
+    "Il confond avant et après J.-C.",
+    "Il connaît mal la date de Marignan"
+   ],
+   "diagEx": "1515 est au XVIe siècle (1501-1600). Théo lit « 15 » et en fait le numéro du siècle : il n'a pas compris que le 1er siècle va de 1 à 100.",
+   "rem": [
+    "Construire une frise des siècles (le 1er siècle va de 1 à 100) et faire placer des dates frontières, en verbalisant",
+    "Lui faire apprendre la règle « on ajoute 1 »",
+    "Ne travailler que des dates rondes",
+    "Lui dire qu'il a raison et passer"
+   ],
+   "remEx": "Les dates frontières (1500, 1501) sont celles qui révèlent la compréhension.",
+   "modele": "Le premier siècle va de l'an 1 à l'an 100, le deuxième de 101 à 200. Donc le XVe siècle va de 1401 à 1500, et 1515 est déjà au XVIe. Pour trouver le siècle, je prends les centaines et j'ajoute 1, sauf pour les années qui finissent par 00."
+  },
+  {
+   "id": "p27",
+   "niveau": "CM2",
+   "matiere": "Histoire-géo",
+   "chapitre": "Documents",
+   "production": "Devant le portrait de Louis XIV par Rigaud, Clara dit : « Il était vraiment très grand et très beau. »",
+   "diag": [
+    "Elle lit l'image comme une photographie, sans percevoir sa fonction de propagande",
+    "Elle ne sait pas qui est Louis XIV",
+    "Elle ne regarde pas le tableau",
+    "Elle a raison"
+   ],
+   "diagEx": "Le portrait est une commande destinée à glorifier le roi : il montre une image du pouvoir, pas la réalité physique.",
+   "rem": [
+    "Faire présenter le document (auteur, date, commanditaire, destinataire) puis chercher ce que l'image veut faire penser",
+    "Lui dire que Louis XIV était petit",
+    "Changer de document",
+    "Lui faire décrire les couleurs"
+   ],
+   "remEx": "La critique du document (qui, pour qui, pourquoi) est la compétence visée au cycle 3.",
+   "modele": "Ce tableau a été commandé par le roi lui-même pour montrer sa puissance. Le peintre l'a représenté comme le roi voulait être vu : majestueux, avec la couronne, l'épée, le manteau royal. C'est une image pour impressionner, pas une photo."
+  }
+ ]
+}
