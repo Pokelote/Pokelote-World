@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz CRPE</title>
 <!-- Version libre des séries de survol, à partager (demande de Clément du 11/12/2026) : mêmes générateurs
-     (../diagnostic/generateurs.js), aucune donnée enregistrée nulle part. -->
+     (../diagnostic/generateurs.js). Sur l'appareil de Clément (son espace d'entraînement y est déjà ouvert),
+     les réponses rejoignent son suivi CRPE (crpe-entrainement) et les questions déjà vues ne reviennent pas
+     (16/12/2026) ; pour toute autre personne, rien n'est enregistré. -->
 <style>
 :root{--bg:#0b1220;--card:#121c2e;--ink:#e8eefc;--mute:#9fb0cf;--line:#24324d;--acc:#5b8cff;--ok:#3ecf8e;--ko:#ff6b6b}
 @media (prefers-color-scheme: light){:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5b6b88;--line:#dbe2ee;--acc:#2f5fe0;--ok:#138a55;--ko:#c93838}}
@@ -27,15 +29,34 @@ h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 8px}
 </head>
 <body>
 <main id="app"></main>
-<script src="../diagnostic/generateurs.js?v=3"></script>
+<script src="../diagnostic/generateurs.js?v=4"></script>
 <script>
 const $app = document.getElementById("app");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const melange = (l) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const MATS = { "📐 Maths": ["Maths"], "📖 Français": ["Français"], "🌍 Histoire-géo-EMC": ["Histoire-géo-EMC"], "🎲 Tout mélangé": ["Maths", "Français", "Histoire-géo-EMC"] };
 let S = null;
+// Suivi de Clément seulement : l'appareil a déjà servi à l'entraînement CRPE de son espace.
+const SB = "https://tgaivklxkpiqrqwvlzso.supabase.co", KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_", H = { apikey: KEY, Authorization: `Bearer ${KEY}` };
+const MOI = (() => { try { return localStorage.getItem("portail:crpe-entrainement") !== null; } catch (e) { return false; } })();
+const MATK = { Maths: "maths", "Français": "francais", "Histoire-géo-EMC": "hgemc", Didactique: "didac" };
+async function lireLog() { const r = await fetch(`${SB}/rest/v1/app_state?key=eq.crpe-entrainement&select=value`, { headers: H }); const rows = await r.json(); return rows.length ? JSON.parse(rows[0].value) : { log: [] }; }
+if (MOI) lireLog().then((L) => L.log.forEach((l) => l.k && GEN_CRPE.dejaVus.add(l.k))).catch(() => {});
+let FILE = Promise.resolve(); // une écriture après l'autre (pas de réponse perdue si on clique vite)
+function enregistrer(q, juste) { if (MOI) FILE = FILE.then(() => enregistrer1(q, juste)); }
+async function enregistrer1(q, juste) {
+  const k = GEN_CRPE.signature(q); GEN_CRPE.dejaVus.add(k);
+  try {
+    const L = await lireLog();
+    L.log.push({ d: new Date().toISOString(), src: "qcm", id: q.id, matiere: MATK[q.matiere] || "francais", theme: q.theme, juste, mode: "quiz", k });
+    if (L.log.length > 4000) L.log = L.log.slice(-4000);
+    const value = JSON.stringify(L);
+    try { localStorage.setItem("portail:crpe-entrainement", value); localStorage.setItem("portail:__ts__:crpe-entrainement", String(Date.now())); } catch (e) {}
+    await fetch(`${SB}/rest/v1/app_state?on_conflict=key`, { method: "POST", headers: { ...H, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ key: "crpe-entrainement", value, updated_at: new Date().toISOString() }) });
+  } catch (e) {}
+}
 function accueil() {
-  $app.innerHTML = `<h1>📝 Quiz CRPE</h1><p class="sub">15 questions fabriquées au hasard à chaque partie (nombres, phrases, dates…), avec la correction expliquée. Rien n'est enregistré.</p>
+  $app.innerHTML = `<h1>📝 Quiz CRPE</h1><p class="sub">15 questions fabriquées au hasard à chaque partie (nombres, phrases, dates…), avec la correction expliquée. ${MOI ? "Tes réponses rejoignent ton suivi CRPE, et les questions déjà vues ne reviennent pas." : "Rien n'est enregistré."}</p>
     ${Object.keys(MATS).map((m) => `<button class="btn" data-m="${m}">${m}</button>`).join("")}`;
   $app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { S = { nom: b.dataset.m, qs: GEN_CRPE.generer(MATS[b.dataset.m], 15), i: 0, ok: 0, rates: [] }; question(); }));
 }
@@ -49,6 +70,7 @@ function question() {
     const k = +b.dataset.k, juste = k === 0;
     $app.querySelectorAll(".choix").forEach((x) => { x.disabled = true; if (+x.dataset.k === 0) x.classList.add("bon"); else if (+x.dataset.k === k) x.classList.add("faux"); });
     if (juste) S.ok++; else S.rates.push(q);
+    enregistrer(q, juste);
     document.getElementById("suite").innerHTML = `<p style="font-weight:600;margin:10px 0 0;color:var(${juste ? "--ok" : "--ko"})">${juste ? "✅ Bonne réponse" : "❌ La bonne réponse : " + esc(q.choix[0])}</p>
       <div class="expl">${esc(q.explication)}</div><button class="btn" id="next">${S.i < S.qs.length - 1 ? "Question suivante" : "Voir mon score"}</button>`;
     document.getElementById("next").onclick = () => { S.i++; S.i < S.qs.length ? question() : fin(); };
