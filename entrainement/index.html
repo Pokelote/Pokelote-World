@@ -363,6 +363,17 @@ const QUIZ_MATS = [["maths", "📐", "Maths"], ["francais", "📖", "Français"]
 function quizCle(m) { return `crpe-quiz-${AUJ}-${m}`; }
 function quizLire(m) { try { return JSON.parse(localStorage.getItem(quizCle(m)) || "null"); } catch (e) { return null; } }
 function quizEcrire(m, q) { try { localStorage.setItem(quizCle(m), JSON.stringify(q)); } catch (e) {} }
+// Questions difficiles du CRPE (banque-difficile.json, 16/12/2026) en cartes à 4 propositions (bonne en
+// premier), utilisables en QCM comme en réponse libre.
+const MAT_BANQUE = { maths: "Maths", francais: "Français", hgemc: "Histoire-géo-EMC" };
+function difficiles(m, themes, n) {
+  return shuffle(BANQUE.questions.filter((q) => q.difficile && q.matiere === MAT_BANQUE[m] && (!themes || themes.includes(q.theme)))).slice(0, n)
+    .map((q) => ({ id: q.id, matiere: m, groupe: "🔥 " + ((BANQUE.themes[q.theme] || {}).label || q.themeLabel), theme: q.theme, type: "Difficile", q: q.question, r: q.choix[q.bonne], ex: q.explication, gen: true, choix: [q.choix[q.bonne], ...q.choix.filter((_, k) => k !== q.bonne)] }));
+}
+function difficileLancer(m) {
+  M = { items: preparer(difficiles(m, null, 15)), i: 0, ok: 0, ko: 0, mode: quizMode() };
+  metroItem();
+}
 function quizCreer(m, nom) {
   const cartes = CARTES.filter((c) => c.matiere === m);
   const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
@@ -393,7 +404,7 @@ function enQcm(c) {
 // Réponse libre et mode voiture : une question qui renvoie à une liste (« Lequel est un nombre premier ? »,
 // « Quelle fraction est la plus grande ? »…) n'a pas de sens sans ses propositions : on les montre (et on les lit),
 // sans boutons, avant de répondre de tête (signalé par Clément le 15/12/2026).
-const BESOIN_LISTE = /\blequel|\blaquelle|\blesquel|\bde ces\b|\bparmi\b|quelle (fraction|phrase|proposition|affirmation|écriture)|le plus (petit|grand)|la plus (petite|grande)|plus ancien|plus récent|ci-dessous|suivant(e)?s\b/i;
+const BESOIN_LISTE = /\blequel|\blaquelle|\blesquel|\bde ces\b|\bparmi\b|quelle (fraction|phrase|proposition|affirmation|écriture)|le plus (petit|grand)|la plus (petite|grande)|plus ancien|plus récent|ci-dessous|suivant(e)?s\b|\bquel(le)?s? (nombre|ordre|écriture|couple|activité|consigne|remédiation|analyse|réponse|phrase|affirmation|conception)|est (vraie|juste|correcte)|n'est pas\b/i;
 function propositions(it) {
   const c = it.c;
   if (!c || !Array.isArray(c.choix) || c.choix.length < 2 || !BESOIN_LISTE.test(c.q)) return null;
@@ -411,8 +422,11 @@ function vueQuiz() {
     ${modeHtml()}
     ${QUIZ_MATS.map(([m, ico, nom]) => { const q = quizLire(m); return `<div class="card"><h2>${ico} ${nom}</h2>
       <p class="mute" style="margin:0 0 8px">${quizEtat(q)}</p>
-      <div class="row"><button class="btn ${quizMode() === "qcm" ? "" : "sec"}" data-quiz="${m}" data-qm="qcm">🔤 ${q && q.res && q.res.qcm ? "Refaire en QCM" : "En QCM"}</button><button class="btn ${quizMode() === "libre" ? "" : "sec"}" data-quiz="${m}" data-qm="libre">🗣️ ${q && q.res && q.res.libre ? "Refaire en libre" : "En réponse libre"}</button></div></div>`; }).join("")}` + partiesHtml();
+      <div class="row"><button class="btn ${quizMode() === "qcm" ? "" : "sec"}" data-quiz="${m}" data-qm="qcm">🔤 ${q && q.res && q.res.qcm ? "Refaire en QCM" : "En QCM"}</button><button class="btn ${quizMode() === "libre" ? "" : "sec"}" data-quiz="${m}" data-qm="libre">🗣️ ${q && q.res && q.res.libre ? "Refaire en libre" : "En réponse libre"}</button></div></div>`; }).join("")}
+    <div class="card"><h2>🔥 Questions difficiles</h2><p class="mute" style="margin:0 0 8px">15 questions pièges ou en plusieurs étapes, niveau concours (calculs, analyse grammaticale fine, didactique, repères). Même façon de répondre que ci-dessus.</p>
+      <div class="row">${QUIZ_MATS.map(([m, ico, nom]) => `<button class="btn sec" data-dur="${m}">${ico} ${nom}</button>`).join("")}</div></div>` + partiesHtml();
   $app.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { quizModeEcrire(b.dataset.mode); vueQuiz(); }));
+  $app.querySelectorAll("[data-dur]").forEach((b) => (b.onclick = () => difficileLancer(b.dataset.dur)));
   $app.querySelectorAll("[data-partie]").forEach((b) => (b.onclick = () => { const [m, k] = b.dataset.partie.split(":"); partieLancer(m, +k); }));
   $app.querySelectorAll("[data-quiz]").forEach((b) => (b.onclick = () => {
     const m = b.dataset.quiz, nom = QUIZ_MATS.find((x) => x[0] === m)[2];
@@ -520,8 +534,9 @@ function partieCreer(m, k) {
   const dues = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next <= AUJ)), neuves = shuffle(cartes.filter((c) => !ETAT[c.id]));
   const autres = shuffle(cartes.filter((c) => ETAT[c.id] && ETAT[c.id].next > AUJ));
   const choix = [...dues, ...neuves, ...autres].slice(0, 10);
-  const gen = genParTheme(m, themes, Math.max(5, 15 - choix.length));
-  return shuffle([...choix, ...gen]);
+  const dur = difficiles(m, themes, 4);
+  const gen = genParTheme(m, themes, Math.max(5, 15 - choix.length - dur.length));
+  return shuffle([...choix, ...dur, ...gen]);
 }
 function partiesHtml() {
   return `<div class="card"><h2>🎯 Quiz par partie</h2><p class="mute" style="margin:0">Une partie de la matière à la fois : les cartes de la partie + des questions nouvelles à chaque quiz. Idéal juste après avoir recopié une fiche. Même façon de répondre que ci-dessus (${quizMode() === "qcm" ? "QCM" : "réponse libre"}).</p></div>
@@ -783,7 +798,7 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
   try {
     const [c, b, b2] = await Promise.all([fetch("../crpe/ran-maths/cartes-boites-a-questions.json?v=4").then((r) => r.json()), fetch("../crpe/diagnostic/banque.json?v=2").then((r) => r.json()), fetch("../crpe/diagnostic/banque-complet.json?v=2").then((r) => r.json())]);
     // + banques des diagnostics par matière (10/12/2026) ; facultatives si absentes du cache hors ligne
-    const extra = await Promise.all(["maths", "francais", "hg", "series"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=2").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
+    const extra = await Promise.all(["maths", "francais", "hg", "series", "difficile"].map((f) => fetch("../crpe/diagnostic/banque-" + f + ".json?v=3").then((r) => r.json()).then((x) => x.questions).catch(() => [])));
     CARTES = c; BANQUE = { themes: { ...b.themes, ...b2.themes }, questions: [...b2.questions, ...b.questions, ...extra.flat()] };
     [ETAT, RANS, MATS, DIAG, LOG] = await Promise.all([lire("crpe-boites", {}), lire("crpe-boites-rans", [3, 4, 5]), lire("crpe-boites-matieres", ["maths", "francais", "hgemc"]), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] })]);
     ETAT = ETAT || {}; DIAG = DIAG || { passages: [] }; LOG = LOG || { log: [] };

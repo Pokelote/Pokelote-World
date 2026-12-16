@@ -1,0 +1,1174 @@
+{
+ "version": "2026-12-16",
+ "nom": "Questions difficiles (CRPE)",
+ "questions": [
+  {
+   "id": "dm-01",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "question": "Combien de nombres entiers à trois chiffres s'écrivent avec trois chiffres différents ?",
+   "choix": [
+    "648",
+    "720",
+    "900",
+    "504"
+   ],
+   "bonne": 0,
+   "explication": "Centaines : 9 choix (pas 0), dizaines : 9 (0 permis, sauf le chiffre déjà pris), unités : 8. 9 × 9 × 8 = 648.",
+   "difficile": true
+  },
+  {
+   "id": "dm-02",
+   "matiere": "Maths",
+   "theme": "c-m-numeration",
+   "themeLabel": "Numération et écriture des nombres",
+   "question": "En base 5, comment s'écrit le nombre 38 ?",
+   "choix": [
+    "123",
+    "133",
+    "38",
+    "213"
+   ],
+   "bonne": 0,
+   "explication": "38 = 1 × 25 + 2 × 5 + 3. Les autres bases font comprendre la valeur positionnelle (activité classique de formation).",
+   "difficile": true
+  },
+  {
+   "id": "dm-03",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "question": "Combien le nombre 360 a-t-il de diviseurs ?",
+   "choix": [
+    "24",
+    "12",
+    "36",
+    "18"
+   ],
+   "bonne": 0,
+   "explication": "360 = 2³ × 3² × 5 : (3 + 1)(2 + 1)(1 + 1) = 24 diviseurs.",
+   "difficile": true
+  },
+  {
+   "id": "dm-04",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "question": "n est un entier. Le produit n(n + 1)(n + 2) est toujours divisible par :",
+   "choix": [
+    "6",
+    "9",
+    "4",
+    "5"
+   ],
+   "bonne": 0,
+   "explication": "Parmi 3 entiers consécutifs, l'un est pair et l'un est multiple de 3 : le produit est divisible par 2 × 3 = 6 (pas forcément par 4 ni 9 : 1 × 2 × 3 = 6).",
+   "difficile": true
+  },
+  {
+   "id": "dm-05",
+   "matiere": "Maths",
+   "theme": "c-m-arith",
+   "themeLabel": "Arithmétique : multiples, diviseurs, nombres premiers",
+   "question": "Deux phares s'allument au même instant, l'un toutes les 18 s, l'autre toutes les 24 s. Au bout de combien de temps s'allument-ils à nouveau ensemble ?",
+   "choix": [
+    "72 s",
+    "432 s",
+    "6 s",
+    "42 s"
+   ],
+   "bonne": 0,
+   "explication": "PPCM(18 ; 24) : 18 = 2 × 3², 24 = 2³ × 3 → 2³ × 3² = 72 s. Problème type « PPCM » ; le PGCD (6) répond à une question de partage.",
+   "difficile": true
+  },
+  {
+   "id": "dm-06",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "question": "Quel nombre est décimal ?",
+   "choix": [
+    "7/40",
+    "1/3",
+    "5/6",
+    "2/7"
+   ],
+   "bonne": 0,
+   "explication": "Une fraction irréductible est décimale si son dénominateur ne contient que des 2 et des 5 : 40 = 2³ × 5 → 7/40 = 0,175.",
+   "difficile": true
+  },
+  {
+   "id": "dm-07",
+   "matiere": "Maths",
+   "theme": "c-m-fractions",
+   "themeLabel": "Fractions : sens, opérations, comparaison",
+   "question": "Résultat de (2/3) ÷ (4/9) ?",
+   "choix": [
+    "3/2",
+    "8/27",
+    "2/3",
+    "6/4 n'est pas simplifiable"
+   ],
+   "bonne": 0,
+   "explication": "2/3 × 9/4 = 18/12 = 3/2.",
+   "difficile": true
+  },
+  {
+   "id": "dm-08",
+   "matiere": "Maths",
+   "theme": "c-m-decimaux",
+   "themeLabel": "Nombres décimaux et puissances de 10",
+   "question": "Quelle affirmation est vraie ?",
+   "choix": [
+    "0,999… (période 9) = 1",
+    "0,999… < 1 de façon infiniment petite",
+    "0,999… n'est pas un nombre",
+    "0,999… = 0,9"
+   ],
+   "bonne": 0,
+   "explication": "x = 0,999… ; 10x = 9,999… ; 10x − x = 9 → x = 1. Deux écritures décimales illimitées peuvent désigner le même nombre.",
+   "difficile": true
+  },
+  {
+   "id": "dm-09",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "question": "Un robinet remplit une cuve en 3 h, un autre en 6 h. Ensemble, en combien de temps ?",
+   "choix": [
+    "2 h",
+    "4 h 30",
+    "9 h",
+    "1 h 30"
+   ],
+   "bonne": 0,
+   "explication": "Débits : 1/3 + 1/6 = 1/2 cuve par heure → 2 h. Les durées ne s'additionnent ni ne se moyennent.",
+   "difficile": true
+  },
+  {
+   "id": "dm-10",
+   "matiere": "Maths",
+   "theme": "c-m-proportion",
+   "themeLabel": "Proportionnalité, échelles, vitesses",
+   "question": "Un article coûte 84 € après une remise de 30 %. Prix initial ?",
+   "choix": [
+    "120 €",
+    "109,20 €",
+    "114 €",
+    "112 €"
+   ],
+   "bonne": 0,
+   "explication": "Prix × 0,7 = 84 → prix = 84 ÷ 0,7 = 120 €. Piège : ajouter 30 % à 84 € (109,20 €).",
+   "difficile": true
+  },
+  {
+   "id": "dm-11",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "question": "Une population augmente de 10 % par an pendant 2 ans. Évolution globale ?",
+   "choix": [
+    "+21 %",
+    "+20 %",
+    "+10 %",
+    "+22 %"
+   ],
+   "bonne": 0,
+   "explication": "1,1² = 1,21 : +21 %. Les taux successifs se multiplient (coefficients multiplicateurs).",
+   "difficile": true
+  },
+  {
+   "id": "dm-12",
+   "matiere": "Maths",
+   "theme": "c-m-pourcentages",
+   "themeLabel": "Pourcentages et évolutions",
+   "question": "Après une hausse de 25 %, quelle baisse ramène au prix de départ ?",
+   "choix": [
+    "20 %",
+    "25 %",
+    "75 %",
+    "12,5 %"
+   ],
+   "bonne": 0,
+   "explication": "1,25 × (1 − t) = 1 → 1 − t = 0,8 → t = 20 %.",
+   "difficile": true
+  },
+  {
+   "id": "dm-13",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "question": "Pour tout x, (x + 2)² − (x − 2)² est égal à :",
+   "choix": [
+    "8x",
+    "0",
+    "8",
+    "4x²"
+   ],
+   "bonne": 0,
+   "explication": "(a² + 4a + 4) − (a² − 4a + 4) = 8x, ou différence de carrés : (2x)(4) = 8x.",
+   "difficile": true
+  },
+  {
+   "id": "dm-14",
+   "matiere": "Maths",
+   "theme": "c-m-litteral",
+   "themeLabel": "Calcul littéral, équations, inéquations",
+   "question": "Résous 2(x − 3) = 2x − 6.",
+   "choix": [
+    "Tout réel est solution",
+    "Aucune solution",
+    "x = 0",
+    "x = 3"
+   ],
+   "bonne": 0,
+   "explication": "2x − 6 = 2x − 6 : égalité vraie pour tout x (identité).",
+   "difficile": true
+  },
+  {
+   "id": "dm-15",
+   "matiere": "Maths",
+   "theme": "c-m-fonctions",
+   "themeLabel": "Fonctions affines et lecture graphique",
+   "question": "f est affine, f(2) = 7 et f(−1) = 1. f(x) = ?",
+   "choix": [
+    "2x + 3",
+    "3x + 1",
+    "2x + 5",
+    "6x − 5"
+   ],
+   "bonne": 0,
+   "explication": "a = (7 − 1)/(2 − (−1)) = 2 ; b = 7 − 2 × 2 = 3.",
+   "difficile": true
+  },
+  {
+   "id": "dm-16",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "question": "Un triangle inscrit dans un cercle a pour côté un diamètre. Il est :",
+   "choix": [
+    "rectangle",
+    "équilatéral",
+    "isocèle",
+    "obtusangle"
+   ],
+   "bonne": 0,
+   "explication": "Propriété du cercle circonscrit : si un côté est un diamètre, l'angle opposé est droit (et réciproquement).",
+   "difficile": true
+  },
+  {
+   "id": "dm-17",
+   "matiere": "Maths",
+   "theme": "c-m-geo-plane",
+   "themeLabel": "Géométrie plane : angles, triangles, quadrilatères",
+   "question": "Combien de diagonales a un hexagone ?",
+   "choix": [
+    "9",
+    "6",
+    "12",
+    "15"
+   ],
+   "bonne": 0,
+   "explication": "n(n − 3)/2 = 6 × 3 / 2 = 9.",
+   "difficile": true
+  },
+  {
+   "id": "dm-18",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "question": "Un carré a une diagonale de 10 cm. Son aire ?",
+   "choix": [
+    "50 cm²",
+    "100 cm²",
+    "25 cm²",
+    "≈ 70,7 cm²"
+   ],
+   "bonne": 0,
+   "explication": "c² + c² = 100 → c² = 50 = aire. (Ou aire d'un losange : d × d / 2.)",
+   "difficile": true
+  },
+  {
+   "id": "dm-19",
+   "matiere": "Maths",
+   "theme": "c-m-triangle",
+   "themeLabel": "Pythagore, Thalès, trigonométrie",
+   "question": "Sur un plan au 1/200, une pièce mesure 2,5 cm × 3 cm. Aire réelle ?",
+   "choix": [
+    "30 m²",
+    "15 m²",
+    "300 m²",
+    "3 m²"
+   ],
+   "bonne": 0,
+   "explication": "Dimensions réelles : 5 m × 6 m = 30 m². Piège : appliquer l'échelle à l'aire du plan (7,5 cm² × 200).",
+   "difficile": true
+  },
+  {
+   "id": "dm-20",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "question": "Combien de litres dans 1 m³ ?",
+   "choix": [
+    "1 000",
+    "100",
+    "10",
+    "10 000"
+   ],
+   "bonne": 0,
+   "explication": "1 m³ = 1 000 dm³ = 1 000 L.",
+   "difficile": true
+  },
+  {
+   "id": "dm-21",
+   "matiere": "Maths",
+   "theme": "c-m-grandeurs",
+   "themeLabel": "Grandeurs et mesures : conversions, aires, volumes",
+   "question": "Un cône et un cylindre ont même base et même hauteur. Le volume du cône est :",
+   "choix": [
+    "le tiers de celui du cylindre",
+    "la moitié",
+    "le même",
+    "les deux tiers"
+   ],
+   "bonne": 0,
+   "explication": "V cône = 1/3 × aire de base × h.",
+   "difficile": true
+  },
+  {
+   "id": "dm-22",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "question": "Une urne contient 3 boules rouges et 2 bleues. On tire deux boules sans remise. Probabilité de deux rouges ?",
+   "choix": [
+    "3/10",
+    "9/25",
+    "3/5",
+    "6/25"
+   ],
+   "bonne": 0,
+   "explication": "3/5 × 2/4 = 6/20 = 3/10. Avec remise, ce serait 9/25.",
+   "difficile": true
+  },
+  {
+   "id": "dm-23",
+   "matiere": "Maths",
+   "theme": "c-m-stats-probas",
+   "themeLabel": "Statistiques et probabilités",
+   "question": "Série : 2 ; 3 ; 3 ; 5 ; 7 ; 10. Médiane et moyenne ?",
+   "choix": [
+    "médiane 4, moyenne 5",
+    "médiane 3, moyenne 5",
+    "médiane 5, moyenne 4",
+    "médiane 4, moyenne 6"
+   ],
+   "bonne": 0,
+   "explication": "6 valeurs : médiane = (3 + 5)/2 = 4 ; moyenne = 30/6 = 5.",
+   "difficile": true
+  },
+  {
+   "id": "dm-24",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "question": "Un élève écrit 2,5 × 10 = 2,50. Quelle conception erronée est probable ?",
+   "choix": [
+    "Il applique la règle « ajouter un zéro » des entiers aux décimaux",
+    "Il ne connaît pas sa table de 10",
+    "Il confond multiplication et addition",
+    "Il a une erreur d'inattention"
+   ],
+   "bonne": 0,
+   "explication": "Il considère la partie décimale comme un entier séparé. Remédiation : tableau de numération, les chiffres changent de rang.",
+   "difficile": true
+  },
+  {
+   "id": "dm-25",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "question": "Un élève pense que 0,25 > 0,3 « car 25 > 3 ». Quelle remédiation est la plus pertinente ?",
+   "choix": [
+    "Revenir au sens : 0,3 = 3 dixièmes = 30 centièmes, avec matériel ou droite graduée",
+    "Lui faire apprendre la règle « on ajoute des zéros »",
+    "Lui donner 20 exercices identiques",
+    "Lui dire que c'est l'inverse des entiers"
+   ],
+   "bonne": 0,
+   "explication": "Erreur de « décimal = deux entiers séparés par une virgule ». On travaille la valeur des chiffres (fractions décimales, droite graduée).",
+   "difficile": true
+  },
+  {
+   "id": "dm-26",
+   "matiere": "Maths",
+   "theme": "c-m-didac",
+   "themeLabel": "Didactique des maths : erreurs et procédures",
+   "question": "Dans « Pierre a 8 billes, il en a 3 de plus que Paul. Combien Paul en a-t-il ? », quelle est la principale difficulté ?",
+   "choix": [
+    "Le mot « plus » induit une addition alors qu'il faut soustraire",
+    "Les nombres sont trop grands",
+    "Il y a deux personnages",
+    "Il n'y a pas de question"
+   ],
+   "bonne": 0,
+   "explication": "Problème de comparaison (Vergnaud) avec énoncé incongruent : 8 − 3 = 5. Les schémas en barres aident à se représenter la situation.",
+   "difficile": true
+  },
+  {
+   "id": "dm-27",
+   "matiere": "Maths",
+   "theme": "c-m-algo",
+   "themeLabel": "Algorithmique et tableur",
+   "question": "Un script Scratch répète 5 fois « avancer de 50, tourner de 72° ». Quelle figure ?",
+   "choix": [
+    "un pentagone régulier",
+    "un hexagone régulier",
+    "un triangle équilatéral",
+    "une étoile à 5 branches"
+   ],
+   "bonne": 0,
+   "explication": "360 ÷ 72 = 5 : 5 côtés égaux et angles de rotation extérieurs de 72° → pentagone régulier. L'étoile utiliserait 144°.",
+   "difficile": true
+  },
+  {
+   "id": "df-01",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "question": "Dans « Il est tout content », quelle est la classe de « tout » ?",
+   "choix": [
+    "adverbe",
+    "déterminant",
+    "pronom",
+    "adjectif"
+   ],
+   "bonne": 0,
+   "explication": "« tout » modifie l'adjectif « content » (= tout à fait) : adverbe. Il varie seulement devant un adjectif féminin commençant par une consonne ou un h aspiré (« toute contente »).",
+   "difficile": true
+  },
+  {
+   "id": "df-02",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "question": "Dans « Ils sont sortis en courant », « en courant » est :",
+   "choix": [
+    "un gérondif",
+    "un participe présent seul",
+    "un adjectif verbal",
+    "un complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "En + participe présent = gérondif ; il est complément circonstanciel (manière/temps).",
+   "difficile": true
+  },
+  {
+   "id": "df-03",
+   "matiere": "Français",
+   "theme": "c-f-classes",
+   "themeLabel": "Classes de mots",
+   "question": "Dans « des enfants obéissants », « obéissants » est :",
+   "choix": [
+    "un adjectif verbal",
+    "un participe présent",
+    "un gérondif",
+    "un nom"
+   ],
+   "bonne": 0,
+   "explication": "Il s'accorde (obéissants) et exprime une qualité durable : adjectif verbal. Participe présent invariable : « des enfants obéissant à leurs parents ».",
+   "difficile": true
+  },
+  {
+   "id": "df-04",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "question": "Dans « Il est parti trois jours », « trois jours » est :",
+   "choix": [
+    "complément circonstanciel de temps",
+    "COD",
+    "attribut du sujet",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Partir n'a pas de COD ; « trois jours » indique la durée (on peut dire « pendant trois jours »).",
+   "difficile": true
+  },
+  {
+   "id": "df-05",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "question": "Dans « Ce livre coûte vingt euros », « vingt euros » est :",
+   "choix": [
+    "complément du verbe (complément de mesure), pas un COD",
+    "COD",
+    "CC de manière",
+    "attribut du sujet"
+   ],
+   "bonne": 0,
+   "explication": "On ne peut pas passer à la passive (« vingt euros sont coûtés ») : c'est un complément essentiel de mesure. Classique piège de concours.",
+   "difficile": true
+  },
+  {
+   "id": "df-06",
+   "matiere": "Français",
+   "theme": "c-f-fonctions",
+   "themeLabel": "Fonctions syntaxiques",
+   "question": "Dans « Je la crois sincère », quelle est la fonction de « sincère » ?",
+   "choix": [
+    "attribut du COD",
+    "épithète",
+    "attribut du sujet",
+    "COI"
+   ],
+   "bonne": 0,
+   "explication": "« la » est COD, « sincère » lui attribue une qualité par l'intermédiaire du verbe « croire ».",
+   "difficile": true
+  },
+  {
+   "id": "df-07",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "question": "« Qu'il vienne ! » est une phrase :",
+   "choix": [
+    "injonctive (subjonctif)",
+    "interrogative",
+    "déclarative",
+    "exclamative uniquement"
+   ],
+   "bonne": 0,
+   "explication": "Le subjonctif en indépendante exprime un ordre ou un souhait à la 3e personne : type injonctif.",
+   "difficile": true
+  },
+  {
+   "id": "df-08",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "question": "Dans « Je sais qui viendra », la subordonnée est :",
+   "choix": [
+    "interrogative indirecte",
+    "relative",
+    "complétive conjonctive",
+    "circonstancielle"
+   ],
+   "bonne": 0,
+   "explication": "« qui » n'a pas d'antécédent ; on retrouve la question « Qui viendra ? ».",
+   "difficile": true
+  },
+  {
+   "id": "df-09",
+   "matiere": "Français",
+   "theme": "c-f-phrase",
+   "themeLabel": "Phrase : types, formes, subordonnées",
+   "question": "Dans « C'est à Paris que je l'ai rencontré », « c'est… que » est :",
+   "choix": [
+    "une tournure présentative d'emphase (mise en relief)",
+    "une subordonnée relative",
+    "une subordonnée complétive",
+    "une phrase interrogative"
+   ],
+   "bonne": 0,
+   "explication": "L'extraction « c'est… que » met en relief un constituant ; sans elle : « Je l'ai rencontré à Paris ».",
+   "difficile": true
+  },
+  {
+   "id": "df-10",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "question": "« Il faut que nous … » (envoyer, subjonctif présent)",
+   "choix": [
+    "envoyions",
+    "envoyons",
+    "envoyiions",
+    "envoierions"
+   ],
+   "bonne": 0,
+   "explication": "Subjonctif : -ions → envoy + ions = envoyions (y + i).",
+   "difficile": true
+  },
+  {
+   "id": "df-11",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "question": "« Je … » (acquérir, passé simple)",
+   "choix": [
+    "acquis",
+    "acquéris",
+    "acquérai",
+    "acquiers"
+   ],
+   "bonne": 0,
+   "explication": "Acquérir : j'acquis, il acquit (comme conquérir).",
+   "difficile": true
+  },
+  {
+   "id": "df-12",
+   "matiere": "Français",
+   "theme": "c-f-conjugaison",
+   "themeLabel": "Conjugaison",
+   "question": "« Bien qu'il … tard, il travaillait » (être) :",
+   "choix": [
+    "fût",
+    "fut",
+    "était",
+    "soit"
+   ],
+   "bonne": 0,
+   "explication": "Concordance stricte (langue soutenue) : subjonctif imparfait après une principale au passé ; « soit » est accepté à l'oral courant.",
+   "difficile": true
+  },
+  {
+   "id": "df-13",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "question": "« Un pas de plus, et je tombais » : valeur de l'imparfait ?",
+   "choix": [
+    "irréel du passé (fait qui a failli se produire)",
+    "habitude",
+    "description",
+    "action en cours dans le passé"
+   ],
+   "bonne": 0,
+   "explication": "Imparfait contrefactuel : l'action ne s'est pas réalisée (= je serais tombé).",
+   "difficile": true
+  },
+  {
+   "id": "df-14",
+   "matiere": "Français",
+   "theme": "c-f-valeurs",
+   "themeLabel": "Valeurs des temps et des modes",
+   "question": "« Il aurait été arrêté hier » (journal) : valeur du conditionnel ?",
+   "choix": [
+    "information non confirmée",
+    "futur dans le passé",
+    "politesse",
+    "condition"
+   ],
+   "bonne": 0,
+   "explication": "Conditionnel journalistique : on rapporte un fait sans le prendre en charge.",
+   "difficile": true
+  },
+  {
+   "id": "df-15",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "question": "« Les heures que j'ai … à t'attendre » (passer)",
+   "choix": [
+    "passées",
+    "passé",
+    "passés",
+    "passée"
+   ],
+   "bonne": 0,
+   "explication": "« passer » a ici un COD : « que » = les heures, placé avant → accord. (Différent de « les dix minutes qu'il a couru », complément de mesure, sans accord.)",
+   "difficile": true
+  },
+  {
+   "id": "df-16",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "question": "« Elles se sont … des cadeaux » (offrir)",
+   "choix": [
+    "offert",
+    "offertes",
+    "offerts",
+    "offrit"
+   ],
+   "bonne": 0,
+   "explication": "Pronominal à COD placé après (des cadeaux) : « se » est COI (à elles-mêmes) → pas d'accord.",
+   "difficile": true
+  },
+  {
+   "id": "df-17",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "question": "« Elles se sont … » (sourire, passé composé)",
+   "choix": [
+    "souri",
+    "souries",
+    "souris",
+    "sourit"
+   ],
+   "bonne": 0,
+   "explication": "Sourire est intransitif (sourire à quelqu'un) : « se » est COI, participe invariable. Idem pour se plaire, se nuire, se succéder.",
+   "difficile": true
+  },
+  {
+   "id": "df-18",
+   "matiere": "Français",
+   "theme": "c-f-accords",
+   "themeLabel": "Accords",
+   "question": "« Des robes … » (marron) :",
+   "choix": [
+    "marron",
+    "marrons",
+    "marronnes",
+    "marronne"
+   ],
+   "bonne": 0,
+   "explication": "Adjectif de couleur issu d'un nom : invariable (marron, orange, cerise), sauf rose, mauve, fauve, pourpre, écarlate, incarnat.",
+   "difficile": true
+  },
+  {
+   "id": "df-19",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "question": "Quelle écriture des nombres est correcte ?",
+   "choix": [
+    "quatre-vingts élèves / quatre-vingt-deux élèves",
+    "quatre-vingt élèves / quatre-vingts-deux élèves",
+    "quatre-vingts élèves / quatre-vingts-deux élèves",
+    "quatre-vingt élèves / quatre-vingt-deux élèves"
+   ],
+   "bonne": 0,
+   "explication": "Vingt et cent prennent un s quand ils sont multipliés et terminent le nombre : quatre-vingts, mais quatre-vingt-deux.",
+   "difficile": true
+  },
+  {
+   "id": "df-20",
+   "matiere": "Français",
+   "theme": "c-f-orthographe",
+   "themeLabel": "Orthographe",
+   "question": "Quelle phrase est correcte ?",
+   "choix": [
+    "Quoi qu'il dise, je resterai.",
+    "Quoiqu'il dise, je resterai.",
+    "Quoi qu'il dit, je resterai.",
+    "Quoique il dise, je resterai."
+   ],
+   "bonne": 0,
+   "explication": "« Quoi que » en deux mots = quelle que soit la chose que ; « quoique » = bien que. Les deux sont suivis du subjonctif.",
+   "difficile": true
+  },
+  {
+   "id": "df-21",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "question": "« Inaltérable » : décomposition ?",
+   "choix": [
+    "in- (préfixe négatif) + altér- (radical) + -able (suffixe)",
+    "inal- + térable",
+    "in- + altérable (mot simple)",
+    "inalt- + -érable"
+   ],
+   "bonne": 0,
+   "explication": "Mot construit par dérivation : préfixe + base + suffixe ; sens : qui ne peut être altéré.",
+   "difficile": true
+  },
+  {
+   "id": "df-22",
+   "matiere": "Français",
+   "theme": "c-f-lexique",
+   "themeLabel": "Lexique",
+   "question": "Quel couple illustre une relation d'hyperonymie ?",
+   "choix": [
+    "fleur / tulipe",
+    "grand / petit",
+    "voler (dérober) / voler (dans les airs)",
+    "maison / maisonnette"
+   ],
+   "bonne": 0,
+   "explication": "L'hyperonyme (fleur) englobe l'hyponyme (tulipe). Les autres : antonymie, homonymie/polysémie, dérivation.",
+   "difficile": true
+  },
+  {
+   "id": "df-23",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "question": "« Ce n'est pas mal du tout » pour dire « c'est très bien » est :",
+   "choix": [
+    "une litote",
+    "un euphémisme",
+    "une hyperbole",
+    "une antiphrase"
+   ],
+   "bonne": 0,
+   "explication": "Dire moins pour suggérer plus. L'antiphrase dit le contraire de ce qu'on pense (« Bravo ! » pour une maladresse).",
+   "difficile": true
+  },
+  {
+   "id": "df-24",
+   "matiere": "Français",
+   "theme": "c-f-figures",
+   "themeLabel": "Figures de style",
+   "question": "« Il est entré dans la vie, la tête haute, le cœur battant » : quelle figure de construction ?",
+   "choix": [
+    "un parallélisme",
+    "une anaphore",
+    "un chiasme",
+    "une gradation"
+   ],
+   "bonne": 0,
+   "explication": "Même structure répétée (déterminant + nom + adjectif/participe). Chiasme = structure en miroir AB/BA.",
+   "difficile": true
+  },
+  {
+   "id": "df-25",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "question": "Un élève de CE1 écrit « les chevaux mange ». Quelle analyse est la plus juste ?",
+   "choix": [
+    "Il n'a pas encore automatisé la chaîne d'accord sujet-verbe : erreur morphosyntaxique",
+    "Il ne sait pas écrire « chevaux »",
+    "C'est une erreur phonogrammique",
+    "C'est une erreur lexicale"
+   ],
+   "bonne": 0,
+   "explication": "Le pluriel du nom est réussi, pas la marque du verbe (-nt, muette). Typologie de Catach : erreur morphogrammique grammaticale.",
+   "difficile": true
+  },
+  {
+   "id": "df-26",
+   "matiere": "Français",
+   "theme": "c-f-didac",
+   "themeLabel": "Didactique de la lecture",
+   "question": "Quelle activité relève surtout de la conscience phonologique ?",
+   "choix": [
+    "Repérer si deux mots riment ou partagent une syllabe, à l'oral",
+    "Copier des mots",
+    "Apprendre l'alphabet par cœur",
+    "Reconnaître des mots globalement"
+   ],
+   "bonne": 0,
+   "explication": "Conscience phonologique : manipuler les unités sonores (syllabes, rimes, phonèmes) sans l'écrit ; prédicteur majeur de l'apprentissage de la lecture.",
+   "difficile": true
+  },
+  {
+   "id": "dh-01",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "question": "Quel est le principal intérêt de la « Guerre des Gaules » comme source ?",
+   "choix": [
+    "C'est un témoignage direct mais partial, écrit par le vainqueur pour sa propre gloire",
+    "C'est un récit gaulois de la conquête",
+    "C'est une source archéologique",
+    "C'est un texte neutre et objectif"
+   ],
+   "bonne": 0,
+   "explication": "César écrit pour justifier ses conquêtes à Rome : on le critique et on le croise avec l'archéologie (Alésia, Gergovie).",
+   "difficile": true
+  },
+  {
+   "id": "dh-02",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "question": "Que change l'édit de Caracalla (212) ?",
+   "choix": [
+    "La citoyenneté romaine est accordée à tous les hommes libres de l'Empire",
+    "Le christianisme devient religion officielle",
+    "L'Empire est partagé en deux",
+    "Les Gaulois deviennent esclaves"
+   ],
+   "bonne": 0,
+   "explication": "Aboutissement de la romanisation ; le christianisme ne devient religion officielle qu'en 380.",
+   "difficile": true
+  },
+  {
+   "id": "dh-03",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-antiquite",
+   "themeLabel": "Histoire : Antiquité et Moyen Âge",
+   "question": "Pourquoi parle-t-on aujourd'hui de « migrations » plutôt que d'« invasions barbares » (IVe-Ve s.) ?",
+   "choix": [
+    "Parce que beaucoup de peuples s'installent progressivement, souvent par accords avec Rome (fédérés)",
+    "Parce qu'il n'y a jamais eu de violence",
+    "Parce que les Romains ont envahi les Germains",
+    "Parce que le terme « barbare » vient du XIXe siècle"
+   ],
+   "bonne": 0,
+   "explication": "Le terme « barbare » vient des Grecs et Romains (ceux qui ne parlent pas leur langue). Les historiens insistent sur les installations négociées et les mélanges.",
+   "difficile": true
+  },
+  {
+   "id": "dh-04",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "question": "Qu'est-ce que la « monarchie absolue » n'est PAS ?",
+   "choix": [
+    "Un pouvoir sans aucune limite",
+    "Un pouvoir non partagé",
+    "Un pouvoir de droit divin",
+    "Un pouvoir qui s'appuie sur l'administration (intendants)"
+   ],
+   "bonne": 0,
+   "explication": "Le roi absolu reste soumis aux lois de Dieu et aux lois fondamentales du royaume (succession, inaliénabilité du domaine).",
+   "difficile": true
+  },
+  {
+   "id": "dh-05",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "question": "Qu'est-ce que le commerce triangulaire ?",
+   "choix": [
+    "Un circuit Europe → Afrique → Amériques → Europe fondé sur la traite des esclaves",
+    "Un échange entre la France, l'Angleterre et l'Espagne",
+    "Le commerce de la soie avec la Chine",
+    "Un commerce entre trois villes françaises"
+   ],
+   "bonne": 0,
+   "explication": "Marchandises vers l'Afrique, captifs déportés vers les Amériques, produits coloniaux (sucre, café) vers l'Europe ; Nantes, Bordeaux, La Rochelle.",
+   "difficile": true
+  },
+  {
+   "id": "dh-06",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-moderne",
+   "themeLabel": "Histoire : Temps modernes",
+   "question": "L'ordonnance de Villers-Cotterêts (1539) :",
+   "choix": [
+    "impose le français dans les actes officiels et de justice",
+    "impose le français à l'école",
+    "interdit les langues régionales",
+    "crée l'Académie française"
+   ],
+   "bonne": 0,
+   "explication": "L'Académie française date de 1635 (Richelieu) ; l'école en français pour tous viendra bien plus tard.",
+   "difficile": true
+  },
+  {
+   "id": "dh-07",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "question": "Quel ordre est juste ?",
+   "choix": [
+    "Ire République (1792) → Premier Empire (1804) → IIe République (1848) → Second Empire (1852) → IIIe République (1870)",
+    "Ire République → IIe République → Premier Empire → IIIe République",
+    "Premier Empire → Ire République → Second Empire → IIe République",
+    "IIe République → Ire République → Premier Empire → IIIe République"
+   ],
+   "bonne": 0,
+   "explication": "Entre 1815 et 1848 : Restauration et monarchie de Juillet.",
+   "difficile": true
+  },
+  {
+   "id": "dh-08",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "question": "Pourquoi la loi de 1905 est-elle souvent mal présentée ?",
+   "choix": [
+    "On croit qu'elle interdit les religions, alors qu'elle garantit leur libre exercice et la neutralité de l'État",
+    "On croit qu'elle crée l'école laïque, alors qu'elle date de 1882",
+    "Les deux",
+    "Aucune des deux"
+   ],
+   "bonne": 0,
+   "explication": "Les deux confusions existent : la loi de 1905 garantit la liberté de conscience et le libre exercice des cultes, et l'école publique est laïque depuis 1882.",
+   "difficile": true
+  },
+  {
+   "id": "dh-09",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "question": "Que désigne la « guerre totale » en 1914-1918 ?",
+   "choix": [
+    "La mobilisation de toutes les ressources humaines, économiques et morales des sociétés",
+    "Une guerre dans le monde entier",
+    "Une guerre sans armistice",
+    "Une guerre uniquement entre armées"
+   ],
+   "bonne": 0,
+   "explication": "Économie de guerre, femmes à l'usine, propagande, emprunts, colonies mobilisées.",
+   "difficile": true
+  },
+  {
+   "id": "dh-10",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "question": "Quel est le rôle de Jean Moulin ?",
+   "choix": [
+    "Unifier les mouvements de la Résistance intérieure au sein du CNR (1943)",
+    "Lancer l'appel du 18 juin",
+    "Diriger le régime de Vichy",
+    "Signer l'armistice de 1940"
+   ],
+   "bonne": 0,
+   "explication": "Envoyé par de Gaulle, il préside le Conseil national de la Résistance (27 mai 1943) ; arrêté à Caluire, il meurt en 1943.",
+   "difficile": true
+  },
+  {
+   "id": "dh-11",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-contemp",
+   "themeLabel": "Histoire : époque contemporaine",
+   "question": "Quels textes fondent la Ve République et sa devise ?",
+   "choix": [
+    "La Constitution de 1958, qui reprend la devise « Liberté, Égalité, Fraternité »",
+    "La DDHC de 1789 uniquement",
+    "La loi de 1905",
+    "Le traité de Rome"
+   ],
+   "bonne": 0,
+   "explication": "Article 2 : langue, emblème, hymne, devise ; le bloc de constitutionnalité inclut DDHC et préambule de 1946.",
+   "difficile": true
+  },
+  {
+   "id": "dh-12",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "question": "Que mesure l'IDH ?",
+   "choix": [
+    "Santé (espérance de vie), éducation (scolarisation) et niveau de vie (RNB/hab.)",
+    "Seulement la richesse par habitant",
+    "La densité de population",
+    "La production industrielle"
+   ],
+   "bonne": 0,
+   "explication": "Indicateur composite du PNUD, entre 0 et 1.",
+   "difficile": true
+  },
+  {
+   "id": "dh-13",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "question": "Une carte au 1/1 000 000 est, par rapport à une carte au 1/25 000 :",
+   "choix": [
+    "à plus petite échelle : elle montre un espace plus vaste avec moins de détails",
+    "à plus grande échelle",
+    "à la même échelle",
+    "plus détaillée"
+   ],
+   "bonne": 0,
+   "explication": "1/1 000 000 est un plus petit rapport que 1/25 000.",
+   "difficile": true
+  },
+  {
+   "id": "dh-14",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-geo",
+   "themeLabel": "Géographie",
+   "question": "Qu'est-ce que la périurbanisation ?",
+   "choix": [
+    "L'extension de l'habitat autour des villes, dans des communes rurales liées à la ville par les mobilités",
+    "Le retour des habitants dans les centres-villes",
+    "La disparition des villes",
+    "La création de grands ensembles en centre-ville"
+   ],
+   "bonne": 0,
+   "explication": "Liée à l'automobile et au prix du foncier ; elle pose les questions d'étalement urbain et de mobilité.",
+   "difficile": true
+  },
+  {
+   "id": "dh-15",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "question": "Qui promulgue la loi ?",
+   "choix": [
+    "Le Président de la République",
+    "Le Premier ministre",
+    "Le président de l'Assemblée nationale",
+    "Le Conseil constitutionnel"
+   ],
+   "bonne": 0,
+   "explication": "Le Parlement vote, le Président promulgue (dans les 15 jours), le Conseil constitutionnel peut contrôler la conformité.",
+   "difficile": true
+  },
+  {
+   "id": "dh-16",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "question": "Un élève refuse de participer à une activité au nom de sa religion. Quelle réponse est conforme à la laïcité scolaire ?",
+   "choix": [
+    "Rappeler que les enseignements sont obligatoires pour tous, en expliquant le cadre avec bienveillance et en associant la famille si besoin",
+    "L'exclure immédiatement",
+    "Accepter toutes les dispenses",
+    "Ignorer la situation"
+   ],
+   "bonne": 0,
+   "explication": "La Charte de la laïcité (art. 12-13) : aucun élève ne peut invoquer une conviction religieuse pour contester un enseignement.",
+   "difficile": true
+  },
+  {
+   "id": "dh-17",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-emc",
+   "themeLabel": "EMC",
+   "question": "Quels sont les quatre domaines de l'EMC ?",
+   "choix": [
+    "La sensibilité, le droit et la règle, le jugement, l'engagement",
+    "Lire, écrire, compter, respecter",
+    "Les institutions, l'histoire, la géographie, la morale",
+    "Les droits, les devoirs, les symboles, les valeurs"
+   ],
+   "bonne": 0,
+   "explication": "Programmes 2015 (repris ensuite) : culture de la sensibilité, de la règle et du droit, du jugement, de l'engagement.",
+   "difficile": true
+  },
+  {
+   "id": "dh-18",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "question": "Quelle consigne développe le plus l'esprit critique sur un document ?",
+   "choix": [
+    "« Qui a produit ce document, quand, pour qui et dans quel but ? »",
+    "« Recopie le titre du document. »",
+    "« Colorie le document. »",
+    "« Apprends le document par cœur. »"
+   ],
+   "bonne": 0,
+   "explication": "Critique interne et externe du document : nature, auteur, date, destinataire, intention.",
+   "difficile": true
+  },
+  {
+   "id": "dh-19",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "question": "Un enseignant fait apprendre une liste de 20 dates sans frise ni récit. Quel est le principal problème ?",
+   "choix": [
+    "Les dates ne sont pas reliées à une représentation du temps ni à du sens (causes, conséquences)",
+    "Il y a trop peu de dates",
+    "Les dates sont toujours inutiles",
+    "Il faudrait les apprendre en anglais"
+   ],
+   "bonne": 0,
+   "explication": "Les repères se construisent par la frise, la mise en relation et le récit ; la mémorisation vient ensuite.",
+   "difficile": true
+  },
+  {
+   "id": "dh-20",
+   "matiere": "Histoire-géo-EMC",
+   "theme": "c-h-didac",
+   "themeLabel": "Didactique de l'histoire-géographie",
+   "question": "Au cycle 3, qu'est-ce qu'une « étude de cas » en géographie ?",
+   "choix": [
+    "Partir d'un exemple localisé et concret pour construire une notion, puis changer d'échelle",
+    "Étudier tous les pays du monde",
+    "Apprendre une leçon dans le manuel",
+    "Faire un exposé libre"
+   ],
+   "bonne": 0,
+   "explication": "Ex. : un écoquartier pour « mieux habiter », puis comparaison avec d'autres villes.",
+   "difficile": true
+  }
+ ]
+}
