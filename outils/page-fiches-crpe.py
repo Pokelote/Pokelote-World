@@ -70,7 +70,8 @@ FICHES_GROUPES = [
     ]),
     ("Mathématiques — les 12 RAN", FICHES_MATHS),
     ("Français", fiches_dossier("francais", "fiche-revision-francais.pdf", "de français", "Français")),
-    ("Histoire-géographie-EMC", fiches_dossier("histoire-geo", "fiche-revision-histoire-geo-emc.pdf", "d'histoire-géo-EMC", "Histoire-géographie-EMC")),
+    ("Histoire-géographie-EMC", fiches_dossier("histoire-geo", "fiche-revision-histoire-geo-emc.pdf", "d'histoire-géo-EMC", "Histoire-géographie-EMC")
+     + [("histoire-geo/frise-chronologique.pdf", "🕰️ Frise chronologique (A3) + ce que représente chaque repère", "la frise, l'explication de chaque date, la frise à compléter")]),
 ]
 
 ENTRAINEMENT = [
