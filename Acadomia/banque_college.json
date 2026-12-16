@@ -1,0 +1,1590 @@
+{
+ "version": "2026-12-16",
+ "description": "Exercices du programme de collège (6e à 3e) pour préparer l'entretien Acadomia. bonne = indice de la bonne réponse (les choix sont mélangés à l'affichage).",
+ "questions": [
+  {
+   "id": "c001",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Nombres décimaux",
+   "question": "Quel est le plus grand nombre ?",
+   "choix": [
+    "3,5",
+    "3,45",
+    "3,099",
+    "3,409"
+   ],
+   "bonne": 0,
+   "explication": "On compare chiffre par chiffre : unités égales (3), dixièmes : 5 > 4 > 0. Donc 3,5 = 3,50 est le plus grand.",
+   "eleve": "« Ajoute des zéros pour avoir le même nombre de chiffres après la virgule : 3,500 ; 3,450 ; 3,099 ; 3,409. » Erreur fréquente : croire que 3,45 > 3,5 car 45 > 5."
+  },
+  {
+   "id": "c002",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Nombres décimaux",
+   "question": "Dans 425,368, quel est le chiffre des centièmes ?",
+   "choix": [
+    "6",
+    "2",
+    "3",
+    "8"
+   ],
+   "bonne": 0,
+   "explication": "Après la virgule : 3 dixièmes, 6 centièmes, 8 millièmes.",
+   "eleve": "« Tableau de numération : dixièmes, centièmes, millièmes, comme les dizaines, centaines, milliers mais après la virgule. »"
+  },
+  {
+   "id": "c003",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Opérations",
+   "question": "Combien font 3,4 × 100 ?",
+   "choix": [
+    "340",
+    "34",
+    "3400",
+    "3,400"
+   ],
+   "bonne": 0,
+   "explication": "Multiplier par 100 décale chaque chiffre de 2 rangs vers la gauche : 3,4 → 340.",
+   "eleve": "« Ce n'est pas la virgule qui bouge, ce sont les chiffres qui prennent plus de valeur. » Erreur fréquente : « ajouter deux zéros » → 3,400."
+  },
+  {
+   "id": "c004",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Opérations",
+   "question": "Combien font 47 ÷ 10 ?",
+   "choix": [
+    "4,7",
+    "0,47",
+    "470",
+    "47,0"
+   ],
+   "bonne": 0,
+   "explication": "Diviser par 10 décale chaque chiffre d'un rang vers la droite.",
+   "eleve": "« Diviser par 10, c'est faire 10 fois plus petit : 47 devient 4,7. »"
+  },
+  {
+   "id": "c005",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "question": "Quelle fraction représente la part coloriée si on colorie 3 parts d'une tarte coupée en 8 ?",
+   "choix": [
+    "3/8",
+    "8/3",
+    "3/5",
+    "5/8"
+   ],
+   "bonne": 0,
+   "explication": "Le dénominateur (8) = nombre de parts égales ; le numérateur (3) = parts prises.",
+   "eleve": "« En bas : en combien de parts on coupe. En haut : combien de parts on prend. »"
+  },
+  {
+   "id": "c006",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "question": "Combien font 3/4 de 20 ?",
+   "choix": [
+    "15",
+    "5",
+    "12",
+    "16"
+   ],
+   "bonne": 0,
+   "explication": "20 ÷ 4 = 5 (un quart), puis 5 × 3 = 15.",
+   "eleve": "« Je partage d'abord en 4 (un quart = 5), puis j'en prends 3. »"
+  },
+  {
+   "id": "c007",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Géométrie",
+   "question": "Combien un rectangle a-t-il d'axes de symétrie (s'il n'est pas un carré) ?",
+   "choix": [
+    "2",
+    "4",
+    "1",
+    "0"
+   ],
+   "bonne": 0,
+   "explication": "Les deux médiatrices de ses côtés. Les diagonales ne sont PAS des axes de symétrie d'un rectangle.",
+   "eleve": "« Plie un rectangle en papier selon une diagonale : les bords ne se superposent pas. »"
+  },
+  {
+   "id": "c008",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Géométrie",
+   "question": "Un angle de 120° est :",
+   "choix": [
+    "obtus",
+    "aigu",
+    "droit",
+    "plat"
+   ],
+   "bonne": 0,
+   "explication": "Aigu < 90° ; droit = 90° ; obtus entre 90° et 180° ; plat = 180°.",
+   "eleve": "« Compare avec le coin d'une feuille (90°) : plus ouvert → obtus. »"
+  },
+  {
+   "id": "c009",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Grandeurs",
+   "question": "Quel est le périmètre d'un carré de côté 6 cm ?",
+   "choix": [
+    "24 cm",
+    "36 cm",
+    "12 cm",
+    "36 cm²"
+   ],
+   "bonne": 0,
+   "explication": "Périmètre = 4 × côté = 24 cm (l'aire serait 36 cm²).",
+   "eleve": "« Le périmètre, c'est le tour : je fais marcher une fourmi tout autour. L'aire, c'est la surface qu'on peint. »"
+  },
+  {
+   "id": "c010",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Grandeurs",
+   "question": "2,5 km = … m",
+   "choix": [
+    "2 500 m",
+    "250 m",
+    "25 000 m",
+    "25 m"
+   ],
+   "bonne": 0,
+   "explication": "1 km = 1 000 m, donc 2,5 × 1 000 = 2 500 m.",
+   "eleve": "« Tableau de conversion km hm dam m : 3 colonnes de décalage, donc × 1 000. »"
+  },
+  {
+   "id": "c011",
+   "niveau": "6e",
+   "matiere": "Maths",
+   "chapitre": "Proportionnalité",
+   "question": "3 cahiers coûtent 4,50 €. Combien coûtent 5 cahiers ?",
+   "choix": [
+    "7,50 €",
+    "6 €",
+    "7 €",
+    "9 €"
+   ],
+   "bonne": 0,
+   "explication": "1 cahier = 4,50 ÷ 3 = 1,50 € ; 5 cahiers = 7,50 €.",
+   "eleve": "« Je passe par l'unité : combien coûte UN cahier ? »"
+  },
+  {
+   "id": "c012",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Nombres relatifs",
+   "question": "Combien font −7 + 4 ?",
+   "choix": [
+    "−3",
+    "3",
+    "−11",
+    "11"
+   ],
+   "bonne": 0,
+   "explication": "Signes contraires : on soustrait les distances à zéro (7 − 4 = 3) et on garde le signe du plus éloigné de zéro (−).",
+   "eleve": "« Thermomètre : il fait −7 °C, la température monte de 4 degrés → −3 °C. »"
+  },
+  {
+   "id": "c013",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Nombres relatifs",
+   "question": "Combien font −5 − (−8) ?",
+   "choix": [
+    "3",
+    "−13",
+    "13",
+    "−3"
+   ],
+   "bonne": 0,
+   "explication": "Soustraire un nombre = ajouter son opposé : −5 + 8 = 3.",
+   "eleve": "« Enlever une dette, c'est comme gagner de l'argent. »"
+  },
+  {
+   "id": "c014",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Priorités",
+   "question": "Combien font 5 + 3 × 4 ?",
+   "choix": [
+    "17",
+    "32",
+    "20",
+    "27"
+   ],
+   "bonne": 0,
+   "explication": "La multiplication est prioritaire : 3 × 4 = 12, puis 5 + 12 = 17.",
+   "eleve": "« D'abord les × et ÷, ensuite les + et −, sauf s'il y a des parenthèses. »"
+  },
+  {
+   "id": "c015",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "question": "Combien font 2/3 + 1/6 ?",
+   "choix": [
+    "5/6",
+    "3/9",
+    "3/6",
+    "1/2"
+   ],
+   "bonne": 0,
+   "explication": "Même dénominateur : 2/3 = 4/6, donc 4/6 + 1/6 = 5/6.",
+   "eleve": "« On n'additionne que des parts de même taille : je transforme les tiers en sixièmes. » Erreur : additionner les dénominateurs."
+  },
+  {
+   "id": "c016",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "question": "Si x = 3, combien vaut 2x + 5 ?",
+   "choix": [
+    "11",
+    "25",
+    "10",
+    "16"
+   ],
+   "bonne": 0,
+   "explication": "2x = 2 × 3 = 6 ; 6 + 5 = 11.",
+   "eleve": "« 2x, c'est 2 fois x : je remplace x par 3. » Erreur fréquente : lire 2x comme 23."
+  },
+  {
+   "id": "c017",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Géométrie",
+   "question": "Dans un triangle, deux angles mesurent 50° et 60°. Le troisième mesure :",
+   "choix": [
+    "70°",
+    "90°",
+    "110°",
+    "80°"
+   ],
+   "bonne": 0,
+   "explication": "La somme des angles d'un triangle vaut 180° : 180 − 50 − 60 = 70°.",
+   "eleve": "« Découpe les 3 coins d'un triangle et mets-les côte à côte : ils forment un angle plat. »"
+  },
+  {
+   "id": "c018",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Géométrie",
+   "question": "Quelle est l'aire d'un triangle de base 8 cm et de hauteur 5 cm ?",
+   "choix": [
+    "20 cm²",
+    "40 cm²",
+    "13 cm²",
+    "26 cm²"
+   ],
+   "bonne": 0,
+   "explication": "Aire = base × hauteur ÷ 2 = 8 × 5 ÷ 2 = 20 cm².",
+   "eleve": "« Un triangle, c'est la moitié d'un rectangle de même base et même hauteur. »"
+  },
+  {
+   "id": "c019",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Statistiques",
+   "question": "Quelle est la moyenne de 8, 12, 10 et 14 ?",
+   "choix": [
+    "11",
+    "10",
+    "12",
+    "44"
+   ],
+   "bonne": 0,
+   "explication": "Somme = 44 ; 44 ÷ 4 = 11.",
+   "eleve": "« La moyenne, c'est ce que chacun aurait si on partageait tout équitablement. »"
+  },
+  {
+   "id": "c020",
+   "niveau": "5e",
+   "matiere": "Maths",
+   "chapitre": "Proportionnalité",
+   "question": "Un tableau est-il de proportionnalité si 2 → 6 ; 5 → 15 ; 7 → 21 ?",
+   "choix": [
+    "Oui, coefficient 3",
+    "Non",
+    "Oui, coefficient 4",
+    "On ne peut pas savoir"
+   ],
+   "bonne": 0,
+   "explication": "6 ÷ 2 = 15 ÷ 5 = 21 ÷ 7 = 3 : on passe d'une ligne à l'autre en multipliant toujours par 3.",
+   "eleve": "« Je cherche le même multiplicateur pour toutes les colonnes. »"
+  },
+  {
+   "id": "c021",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Puissances",
+   "question": "Combien vaut 2⁵ ?",
+   "choix": [
+    "32",
+    "10",
+    "25",
+    "16"
+   ],
+   "bonne": 0,
+   "explication": "2⁵ = 2 × 2 × 2 × 2 × 2 = 32.",
+   "eleve": "« L'exposant dit combien de fois on écrit le nombre dans la multiplication, ce n'est pas un × 5. »"
+  },
+  {
+   "id": "c022",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Puissances",
+   "question": "Comment écrit-on 10⁻³ en écriture décimale ?",
+   "choix": [
+    "0,001",
+    "−1 000",
+    "0,0001",
+    "−0,001"
+   ],
+   "bonne": 0,
+   "explication": "10⁻³ = 1 / 10³ = 1/1 000 = 0,001.",
+   "eleve": "« Exposant négatif : un nombre plus petit que 1, pas un nombre négatif. »"
+  },
+  {
+   "id": "c023",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "question": "Développe 3(x + 4)",
+   "choix": [
+    "3x + 12",
+    "3x + 4",
+    "x + 12",
+    "3x + 7"
+   ],
+   "bonne": 0,
+   "explication": "On multiplie 3 par chaque terme : 3 × x + 3 × 4.",
+   "eleve": "« Le 3 doit dire bonjour à tout le monde dans la parenthèse. »"
+  },
+  {
+   "id": "c024",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "question": "Réduis 5x + 3 − 2x + 7",
+   "choix": [
+    "3x + 10",
+    "13x",
+    "3x + 4",
+    "7x + 10"
+   ],
+   "bonne": 0,
+   "explication": "On regroupe les x : 5x − 2x = 3x ; les nombres : 3 + 7 = 10.",
+   "eleve": "« On range ensemble les pommes (x) et ensemble les oranges (nombres). »"
+  },
+  {
+   "id": "c025",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Équations",
+   "question": "Résous 3x + 4 = 19",
+   "choix": [
+    "x = 5",
+    "x = 23/3",
+    "x = 15",
+    "x = 7"
+   ],
+   "bonne": 0,
+   "explication": "3x = 19 − 4 = 15, donc x = 15 ÷ 3 = 5. Vérification : 3 × 5 + 4 = 19.",
+   "eleve": "« La balance : j'enlève 4 des deux côtés, puis je partage en 3 des deux côtés. »"
+  },
+  {
+   "id": "c026",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Pythagore",
+   "question": "Triangle rectangle de côtés de l'angle droit 6 cm et 8 cm. L'hypoténuse mesure :",
+   "choix": [
+    "10 cm",
+    "14 cm",
+    "48 cm",
+    "100 cm"
+   ],
+   "bonne": 0,
+   "explication": "6² + 8² = 36 + 64 = 100, donc hypoténuse = √100 = 10 cm.",
+   "eleve": "« Le carré du grand côté = somme des carrés des deux autres. N'oublie pas la racine à la fin. »"
+  },
+  {
+   "id": "c027",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Pythagore",
+   "question": "Hypoténuse 13 cm, un côté 5 cm. L'autre côté mesure :",
+   "choix": [
+    "12 cm",
+    "8 cm",
+    "18 cm",
+    "√194 cm"
+   ],
+   "bonne": 0,
+   "explication": "13² − 5² = 169 − 25 = 144, donc √144 = 12 cm.",
+   "eleve": "« Quand on cherche un petit côté, on SOUSTRAIT : grand² − connu². »"
+  },
+  {
+   "id": "c028",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Pourcentages",
+   "question": "Un pull à 40 € est soldé à −25 %. Nouveau prix :",
+   "choix": [
+    "30 €",
+    "15 €",
+    "35 €",
+    "10 €"
+   ],
+   "bonne": 0,
+   "explication": "25 % de 40 = 10 € de réduction ; 40 − 10 = 30 €. Ou 40 × 0,75 = 30.",
+   "eleve": "« 25 %, c'est un quart : un quart de 40, c'est 10. »"
+  },
+  {
+   "id": "c029",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Proportionnalité",
+   "question": "Une voiture roule à 90 km/h. Quelle distance parcourt-elle en 20 min ?",
+   "choix": [
+    "30 km",
+    "45 km",
+    "18 km",
+    "60 km"
+   ],
+   "bonne": 0,
+   "explication": "20 min = 1/3 h ; 90 ÷ 3 = 30 km.",
+   "eleve": "« 90 km en 60 minutes ; 20 minutes, c'est 3 fois moins de temps. »"
+  },
+  {
+   "id": "c030",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "question": "Combien font 2/3 × 9/4 ?",
+   "choix": [
+    "3/2",
+    "18/7",
+    "11/7",
+    "6/4"
+   ],
+   "bonne": 0,
+   "explication": "(2 × 9)/(3 × 4) = 18/12 = 3/2.",
+   "eleve": "« Pour multiplier, haut × haut et bas × bas, puis je simplifie. »"
+  },
+  {
+   "id": "c031",
+   "niveau": "4e",
+   "matiere": "Maths",
+   "chapitre": "Fractions",
+   "question": "Combien font 3/5 ÷ 2 ?",
+   "choix": [
+    "3/10",
+    "6/5",
+    "3/7",
+    "6/10"
+   ],
+   "bonne": 0,
+   "explication": "Diviser par 2 = multiplier par 1/2 : 3/5 × 1/2 = 3/10.",
+   "eleve": "« Diviser par une fraction, c'est multiplier par son inverse. »"
+  },
+  {
+   "id": "c032",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "question": "Développe (x + 3)²",
+   "choix": [
+    "x² + 6x + 9",
+    "x² + 9",
+    "x² + 3x + 9",
+    "2x + 6"
+   ],
+   "bonne": 0,
+   "explication": "Identité remarquable (a + b)² = a² + 2ab + b² : x² + 2 × x × 3 + 9.",
+   "eleve": "« (x + 3)², c'est (x + 3)(x + 3) : je fais la double distributivité, et je trouve le terme du milieu 6x. » Erreur fréquente : oublier 2ab."
+  },
+  {
+   "id": "c033",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Calcul littéral",
+   "question": "Factorise x² − 25",
+   "choix": [
+    "(x − 5)(x + 5)",
+    "(x − 5)²",
+    "(x − 25)(x + 1)",
+    "x(x − 25)"
+   ],
+   "bonne": 0,
+   "explication": "a² − b² = (a − b)(a + b) avec a = x, b = 5.",
+   "eleve": "« Différence de deux carrés : on repère deux carrés séparés par un moins. »"
+  },
+  {
+   "id": "c034",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Équations",
+   "question": "Résous (x − 2)(x + 5) = 0",
+   "choix": [
+    "x = 2 ou x = −5",
+    "x = −2 ou x = 5",
+    "x = 2 seulement",
+    "x = −10"
+   ],
+   "bonne": 0,
+   "explication": "Un produit est nul si et seulement si l'un des facteurs est nul : x − 2 = 0 ou x + 5 = 0.",
+   "eleve": "« Si une multiplication fait 0, c'est qu'un des deux nombres vaut 0. »"
+  },
+  {
+   "id": "c035",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Fonctions",
+   "question": "f(x) = 2x − 3. Combien vaut f(4) ?",
+   "choix": [
+    "5",
+    "8",
+    "11",
+    "−1"
+   ],
+   "bonne": 0,
+   "explication": "f(4) = 2 × 4 − 3 = 5.",
+   "eleve": "« f(4) : la machine reçoit 4, multiplie par 2, enlève 3. »"
+  },
+  {
+   "id": "c036",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Fonctions",
+   "question": "f(x) = 3x + 1. Quel est l'antécédent de 13 ?",
+   "choix": [
+    "4",
+    "40",
+    "13",
+    "14/3"
+   ],
+   "bonne": 0,
+   "explication": "On résout 3x + 1 = 13 → 3x = 12 → x = 4.",
+   "eleve": "« L'antécédent, c'est le nombre de départ ; l'image, c'est le résultat. »"
+  },
+  {
+   "id": "c037",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Fonctions",
+   "question": "La fonction f(x) = 4x est :",
+   "choix": [
+    "linéaire",
+    "affine non linéaire",
+    "constante",
+    "ni affine ni linéaire"
+   ],
+   "bonne": 0,
+   "explication": "Linéaire : f(x) = ax (droite passant par l'origine) ; affine : f(x) = ax + b.",
+   "eleve": "« Linéaire = situation de proportionnalité : la droite passe par zéro. »"
+  },
+  {
+   "id": "c038",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Thalès",
+   "question": "(MN) // (BC), AM = 3, AB = 6, BC = 10. MN = ?",
+   "choix": [
+    "5",
+    "20",
+    "3",
+    "1,8"
+   ],
+   "bonne": 0,
+   "explication": "AM/AB = MN/BC → 3/6 = MN/10 → MN = 5.",
+   "eleve": "« Le petit triangle est une réduction du grand : ici de moitié. »"
+  },
+  {
+   "id": "c039",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Trigonométrie",
+   "question": "Dans un triangle rectangle, cos(angle) =",
+   "choix": [
+    "côté adjacent ÷ hypoténuse",
+    "côté opposé ÷ hypoténuse",
+    "côté opposé ÷ côté adjacent",
+    "hypoténuse ÷ côté adjacent"
+   ],
+   "bonne": 0,
+   "explication": "SOH CAH TOA : Cos = Adjacent / Hypoténuse.",
+   "eleve": "« Moyen mnémotechnique : SOH CAH TOA (ou « CAH-SOH-TOA »). »"
+  },
+  {
+   "id": "c040",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Probabilités",
+   "question": "On lance un dé équilibré à 6 faces. Probabilité d'obtenir un nombre pair ?",
+   "choix": [
+    "1/2",
+    "1/6",
+    "1/3",
+    "2/3"
+   ],
+   "bonne": 0,
+   "explication": "3 issues favorables (2, 4, 6) sur 6 possibles : 3/6 = 1/2.",
+   "eleve": "« Nombre de cas qui m'arrangent ÷ nombre de cas possibles. »"
+  },
+  {
+   "id": "c041",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Arithmétique",
+   "question": "Décompose 60 en produit de facteurs premiers",
+   "choix": [
+    "2² × 3 × 5",
+    "2 × 30",
+    "4 × 15",
+    "2 × 3 × 10"
+   ],
+   "bonne": 0,
+   "explication": "60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 : tous les facteurs sont premiers.",
+   "eleve": "« Je divise par 2 tant que je peux, puis par 3, puis par 5… jusqu'à 1. »"
+  },
+  {
+   "id": "c042",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Statistiques",
+   "question": "Médiane de la série 3 ; 7 ; 8 ; 12 ; 20 ?",
+   "choix": [
+    "8",
+    "10",
+    "12",
+    "7"
+   ],
+   "bonne": 0,
+   "explication": "Série rangée, 5 valeurs : la médiane est la 3e valeur.",
+   "eleve": "« La médiane coupe la série rangée en deux moitiés de même effectif. » Différent de la moyenne (10)."
+  },
+  {
+   "id": "c043",
+   "niveau": "3e",
+   "matiere": "Maths",
+   "chapitre": "Grandeurs",
+   "question": "Volume d'un cylindre de rayon 2 cm et de hauteur 5 cm (π ≈ 3,14) ?",
+   "choix": [
+    "≈ 62,8 cm³",
+    "≈ 31,4 cm³",
+    "≈ 20 cm³",
+    "≈ 125,6 cm³"
+   ],
+   "bonne": 0,
+   "explication": "V = π × r² × h = 3,14 × 4 × 5 = 62,8 cm³.",
+   "eleve": "« Aire du disque de base × hauteur, comme une pile de pièces. »"
+  },
+  {
+   "id": "c044",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Classes de mots",
+   "question": "Dans « Le petit chat dort », quelle est la classe de « petit » ?",
+   "choix": [
+    "adjectif",
+    "nom",
+    "adverbe",
+    "déterminant"
+   ],
+   "bonne": 0,
+   "explication": "« petit » précise le nom « chat » : adjectif qualificatif (épithète).",
+   "eleve": "« L'adjectif dit COMMENT est le nom ; on peut l'enlever, la phrase reste correcte. »"
+  },
+  {
+   "id": "c045",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Classes de mots",
+   "question": "Dans « Il court vite », quelle est la classe de « vite » ?",
+   "choix": [
+    "adverbe",
+    "adjectif",
+    "verbe",
+    "préposition"
+   ],
+   "bonne": 0,
+   "explication": "« vite » modifie le verbe « court » et est invariable : adverbe.",
+   "eleve": "« L'adverbe précise le verbe : comment il court ? vite. Il ne s'accorde jamais. »"
+  },
+  {
+   "id": "c046",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Conjugaison",
+   "question": "« finir » au présent, nous :",
+   "choix": [
+    "finissons",
+    "finons",
+    "finisons",
+    "finirons"
+   ],
+   "bonne": 0,
+   "explication": "2e groupe (-ir, participe en -issant) : nous finissons.",
+   "eleve": "« 2e groupe : on entend -iss- au pluriel : nous finissons, ils finissent. »"
+  },
+  {
+   "id": "c047",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Conjugaison",
+   "question": "« être » à l'imparfait, ils :",
+   "choix": [
+    "étaient",
+    "été",
+    "sont",
+    "étaits"
+   ],
+   "bonne": 0,
+   "explication": "Imparfait : terminaisons -ais, -ais, -ait, -ions, -iez, -aient.",
+   "eleve": "« Imparfait : toujours -aient pour ils/elles. »"
+  },
+  {
+   "id": "c048",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Homophones",
+   "question": "« Il … content » :",
+   "choix": [
+    "est",
+    "et",
+    "ait",
+    "es"
+   ],
+   "bonne": 0,
+   "explication": "On peut dire « il était content » → verbe être.",
+   "eleve": "« Je remplace par « était » : si ça marche, j'écris « est ». »"
+  },
+  {
+   "id": "c049",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Homophones",
+   "question": "« Ils … faim » :",
+   "choix": [
+    "ont",
+    "on",
+    "sont",
+    "onts"
+   ],
+   "bonne": 0,
+   "explication": "On peut dire « ils avaient faim » → verbe avoir.",
+   "eleve": "« ont = avaient ; on = il (on mange = il mange). »"
+  },
+  {
+   "id": "c050",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Sujet",
+   "question": "Dans « Au fond du jardin poussent des roses », quel est le sujet ?",
+   "choix": [
+    "des roses",
+    "le jardin",
+    "au fond du jardin",
+    "poussent"
+   ],
+   "bonne": 0,
+   "explication": "Qui est-ce qui pousse ? Des roses (sujet inversé, placé après le verbe).",
+   "eleve": "« Je pose « qui est-ce qui + verbe ? » ou j'encadre par « c'est… qui » : ce sont des roses qui poussent. »"
+  },
+  {
+   "id": "c051",
+   "niveau": "6e",
+   "matiere": "Français",
+   "chapitre": "Accords",
+   "question": "« Les enfants … dans la cour » (jouer, présent) :",
+   "choix": [
+    "jouent",
+    "joue",
+    "joues",
+    "jouons"
+   ],
+   "bonne": 0,
+   "explication": "Sujet « les enfants » = 3e personne du pluriel → -ent.",
+   "eleve": "« Je remplace le sujet par « ils » : ils jouent. »"
+  },
+  {
+   "id": "c052",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Fonctions",
+   "question": "Dans « Je mange une pomme », quelle est la fonction de « une pomme » ?",
+   "choix": [
+    "COD",
+    "COI",
+    "sujet",
+    "attribut du sujet"
+   ],
+   "bonne": 0,
+   "explication": "Je mange quoi ? une pomme, construit sans préposition : COD.",
+   "eleve": "« Verbe + quoi ? ou qui ? sans petit mot (à, de) → COD. »"
+  },
+  {
+   "id": "c053",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Fonctions",
+   "question": "Dans « Elle parle à sa sœur », quelle est la fonction de « à sa sœur » ?",
+   "choix": [
+    "COI",
+    "COD",
+    "CC de lieu",
+    "attribut"
+   ],
+   "bonne": 0,
+   "explication": "Elle parle à qui ? à sa sœur : complément introduit par une préposition → COI.",
+   "eleve": "« Il y a un petit mot (à, de) entre le verbe et le complément → COI. »"
+  },
+  {
+   "id": "c054",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Fonctions",
+   "question": "Dans « Mon frère semble fatigué », quelle est la fonction de « fatigué » ?",
+   "choix": [
+    "attribut du sujet",
+    "COD",
+    "épithète",
+    "complément du nom"
+   ],
+   "bonne": 0,
+   "explication": "Après un verbe d'état (sembler), l'adjectif qui qualifie le sujet est attribut du sujet.",
+   "eleve": "« Verbes d'état : être, paraître, sembler, devenir, demeurer, rester… On peut remplacer par « est » : mon frère est fatigué. »"
+  },
+  {
+   "id": "c055",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Conjugaison",
+   "question": "« prendre » au passé simple, il :",
+   "choix": [
+    "prit",
+    "prenait",
+    "prenda",
+    "prend"
+   ],
+   "bonne": 0,
+   "explication": "Passé simple de prendre : je pris, il prit, ils prirent.",
+   "eleve": "« Le passé simple raconte les actions principales d'un récit : il prit, il partit. »"
+  },
+  {
+   "id": "c056",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Conjugaison",
+   "question": "« venir » au futur, je :",
+   "choix": [
+    "viendrai",
+    "venirai",
+    "viendrais",
+    "venrai"
+   ],
+   "bonne": 0,
+   "explication": "Radical irrégulier « viendr- » + -ai.",
+   "eleve": "« Futur : je -ai sans s ; conditionnel : je -ais avec s (je viendrais si…). »"
+  },
+  {
+   "id": "c057",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Accords",
+   "question": "« Elles sont … » (partir, passé composé) :",
+   "choix": [
+    "parties",
+    "parti",
+    "partis",
+    "partie"
+   ],
+   "bonne": 0,
+   "explication": "Avec être, le participe passé s'accorde avec le sujet (elles = féminin pluriel).",
+   "eleve": "« Avec être, le participe se comporte comme un adjectif : il s'accorde avec le sujet. »"
+  },
+  {
+   "id": "c058",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Accords",
+   "question": "« La lettre que j'ai … » (écrire) :",
+   "choix": [
+    "écrite",
+    "écrit",
+    "écrites",
+    "écris"
+   ],
+   "bonne": 0,
+   "explication": "Avoir + COD placé avant (« que » = la lettre, féminin singulier) → accord : écrite.",
+   "eleve": "« Avec avoir : accord seulement si le COD est AVANT le verbe. »"
+  },
+  {
+   "id": "c059",
+   "niveau": "5e",
+   "matiere": "Français",
+   "chapitre": "Homophones",
+   "question": "« Paul range … cahiers dans son cartable. »",
+   "choix": [
+    "ses",
+    "ces",
+    "c'est",
+    "s'est"
+   ],
+   "bonne": 0,
+   "explication": "Les cahiers appartiennent à Paul : déterminant possessif « ses » (les siens).",
+   "eleve": "« ses = les siens (on peut dire « ses cahiers à lui ») ; ces = ceux-là (on montre) ; c'est = cela est ; s'est = verbe pronominal. »"
+  },
+  {
+   "id": "c060",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Phrase complexe",
+   "question": "Combien de propositions dans « Je pense qu'il viendra demain » ?",
+   "choix": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "bonne": 0,
+   "explication": "Deux verbes conjugués (pense, viendra) → deux propositions : principale + subordonnée.",
+   "eleve": "« Une proposition = un verbe conjugué. Je compte les verbes conjugués. »"
+  },
+  {
+   "id": "c061",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Phrase complexe",
+   "question": "Dans « Le livre que tu m'as prêté est passionnant », « que tu m'as prêté » est une subordonnée :",
+   "choix": [
+    "relative",
+    "conjonctive complétive",
+    "circonstancielle",
+    "indépendante"
+   ],
+   "bonne": 0,
+   "explication": "Introduite par le pronom relatif « que », elle complète le nom « livre ».",
+   "eleve": "« La relative donne une précision sur un nom, comme un adjectif. Pronoms : qui, que, dont, où, lequel… »"
+  },
+  {
+   "id": "c062",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Subjonctif",
+   "question": "« Il faut que tu … » (venir) :",
+   "choix": [
+    "viennes",
+    "viens",
+    "viendras",
+    "venais"
+   ],
+   "bonne": 0,
+   "explication": "« Il faut que » est suivi du subjonctif : que tu viennes.",
+   "eleve": "« Après il faut que, je veux que, bien que : subjonctif. Astuce : « que tu viennes » comme « qu'ils viennent ». »"
+  },
+  {
+   "id": "c063",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Conditionnel",
+   "question": "« Si j'avais le temps, je … » (voyager) :",
+   "choix": [
+    "voyagerais",
+    "voyagerai",
+    "voyageais",
+    "voyage"
+   ],
+   "bonne": 0,
+   "explication": "Si + imparfait → conditionnel présent dans la principale.",
+   "eleve": "« Les « si » n'aiment pas les « rais » : jamais de conditionnel juste après si. »"
+  },
+  {
+   "id": "c064",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Valeurs des temps",
+   "question": "« L'eau bout à 100 °C » : valeur du présent ?",
+   "choix": [
+    "vérité générale",
+    "présent d'énonciation",
+    "présent de narration",
+    "présent d'habitude"
+   ],
+   "bonne": 0,
+   "explication": "C'est vrai tout le temps : présent de vérité générale.",
+   "eleve": "« Est-ce vrai seulement maintenant, ou toujours ? Toujours → vérité générale. »"
+  },
+  {
+   "id": "c065",
+   "niveau": "4e",
+   "matiere": "Français",
+   "chapitre": "Voix passive",
+   "question": "Mets à la voix passive : « Le chat mange la souris. »",
+   "choix": [
+    "La souris est mangée par le chat.",
+    "La souris a mangé le chat.",
+    "Le chat est mangé par la souris.",
+    "La souris mange le chat."
+   ],
+   "bonne": 0,
+   "explication": "Le COD devient sujet, le verbe passe à être + participe, l'ancien sujet devient complément d'agent.",
+   "eleve": "« Le sens ne change pas : c'est toujours le chat qui mange. »"
+  },
+  {
+   "id": "c066",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Figures de style",
+   "question": "« Cet homme est un lion » est :",
+   "choix": [
+    "une métaphore",
+    "une comparaison",
+    "une personnification",
+    "une hyperbole"
+   ],
+   "bonne": 0,
+   "explication": "Rapprochement sans outil de comparaison (comme, tel…).",
+   "eleve": "« Avec « comme » → comparaison ; sans « comme » → métaphore. »"
+  },
+  {
+   "id": "c067",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Figures de style",
+   "question": "« Je meurs de faim » est :",
+   "choix": [
+    "une hyperbole",
+    "une litote",
+    "une métaphore",
+    "un oxymore"
+   ],
+   "bonne": 0,
+   "explication": "Exagération pour insister.",
+   "eleve": "« Hyperbole = exagérer ; litote = dire moins pour suggérer plus (« ce n'est pas mauvais »). »"
+  },
+  {
+   "id": "c068",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Figures de style",
+   "question": "« Cette obscure clarté » (Corneille) est :",
+   "choix": [
+    "un oxymore",
+    "une antithèse",
+    "une métaphore",
+    "une périphrase"
+   ],
+   "bonne": 0,
+   "explication": "Deux mots de sens contraires collés dans la même expression.",
+   "eleve": "« Oxymore = deux contraires collés (obscure clarté) ; antithèse = deux contraires opposés dans la phrase. »"
+  },
+  {
+   "id": "c069",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Discours rapporté",
+   "question": "« Il dit qu'il viendra demain » est au discours :",
+   "choix": [
+    "indirect",
+    "direct",
+    "indirect libre",
+    "narrativisé"
+   ],
+   "bonne": 0,
+   "explication": "Paroles rapportées dans une subordonnée introduite par « que », sans guillemets.",
+   "eleve": "« Direct : guillemets, paroles exactes. Indirect : « il dit que… », on change les pronoms et les temps. »"
+  },
+  {
+   "id": "c070",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Lexique",
+   "question": "Le mot « incroyable » est formé de :",
+   "choix": [
+    "préfixe + radical + suffixe",
+    "radical seul",
+    "deux radicaux",
+    "radical + suffixe seulement"
+   ],
+   "bonne": 0,
+   "explication": "in- (contraire) + croy- (croire) + -able (qu'on peut).",
+   "eleve": "« Je découpe le mot : in-croy-able = qu'on ne peut pas croire. »"
+  },
+  {
+   "id": "c071",
+   "niveau": "3e",
+   "matiere": "Français",
+   "chapitre": "Subordonnées",
+   "question": "« Bien qu'il pleuve, nous sortons » : la subordonnée exprime :",
+   "choix": [
+    "la concession",
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "bonne": 0,
+   "explication": "« Bien que » introduit une opposition : le fait n'empêche pas l'action.",
+   "eleve": "« Cause = parce que ; but = pour que ; conséquence = si bien que ; concession = bien que. »"
+  },
+  {
+   "id": "c072",
+   "niveau": "6e",
+   "matiere": "Anglais",
+   "chapitre": "Be / have",
+   "question": "« She … a cat. » (avoir, présent)",
+   "choix": [
+    "has",
+    "have",
+    "is",
+    "haves"
+   ],
+   "bonne": 0,
+   "explication": "3e personne du singulier : she has.",
+   "eleve": "« He, she, it : has. Les autres : have. »"
+  },
+  {
+   "id": "c073",
+   "niveau": "6e",
+   "matiere": "Anglais",
+   "chapitre": "Présent simple",
+   "question": "« He … football every Saturday. » (play)",
+   "choix": [
+    "plays",
+    "play",
+    "playing",
+    "is play"
+   ],
+   "bonne": 0,
+   "explication": "Présent simple, 3e personne du singulier : -s.",
+   "eleve": "« He, she, it : on ajoute -s au présent simple (habitude). »"
+  },
+  {
+   "id": "c074",
+   "niveau": "6e",
+   "matiere": "Anglais",
+   "chapitre": "Présent en -ing",
+   "question": "« Look! The baby … » (sleep)",
+   "choix": [
+    "is sleeping",
+    "sleeps",
+    "sleep",
+    "are sleeping"
+   ],
+   "bonne": 0,
+   "explication": "Action en cours au moment où l'on parle : be + -ing.",
+   "eleve": "« Look! / Now / Listen! → be + verbe-ing. »"
+  },
+  {
+   "id": "c075",
+   "niveau": "5e",
+   "matiere": "Anglais",
+   "chapitre": "Prétérit",
+   "question": "« Yesterday, I … to the cinema. » (go)",
+   "choix": [
+    "went",
+    "goed",
+    "go",
+    "have gone"
+   ],
+   "bonne": 0,
+   "explication": "Verbe irrégulier : go – went – gone ; « yesterday » → prétérit.",
+   "eleve": "« Yesterday, last week, ago → prétérit. Les irréguliers s'apprennent par cœur. »"
+  },
+  {
+   "id": "c076",
+   "niveau": "5e",
+   "matiere": "Anglais",
+   "chapitre": "Prétérit",
+   "question": "Forme négative : « She … TV last night. »",
+   "choix": [
+    "didn't watch",
+    "didn't watched",
+    "not watched",
+    "doesn't watch"
+   ],
+   "bonne": 0,
+   "explication": "Négation au prétérit : did not + base verbale (sans -ed).",
+   "eleve": "« Le did porte le passé : le verbe reste à la base. »"
+  },
+  {
+   "id": "c077",
+   "niveau": "5e",
+   "matiere": "Anglais",
+   "chapitre": "Comparatifs",
+   "question": "« A car is … than a bike. » (fast)",
+   "choix": [
+    "faster",
+    "more fast",
+    "fastest",
+    "the faster"
+   ],
+   "bonne": 0,
+   "explication": "Adjectif court : -er + than.",
+   "eleve": "« Court (1 syllabe) : -er ; long : more … than. »"
+  },
+  {
+   "id": "c078",
+   "niveau": "4e",
+   "matiere": "Anglais",
+   "chapitre": "Comparatifs",
+   "question": "« This book is … than that one. » (interesting)",
+   "choix": [
+    "more interesting",
+    "interestinger",
+    "most interesting",
+    "as interesting"
+   ],
+   "bonne": 0,
+   "explication": "Adjectif long : more + adjectif + than.",
+   "eleve": "« Long adjectif : more ; superlatif : the most. »"
+  },
+  {
+   "id": "c079",
+   "niveau": "4e",
+   "matiere": "Anglais",
+   "chapitre": "Present perfect",
+   "question": "« I … in Paris since 2020. » (live)",
+   "choix": [
+    "have lived",
+    "lived",
+    "live",
+    "am living"
+   ],
+   "bonne": 0,
+   "explication": "Action commencée dans le passé qui dure encore : present perfect + since.",
+   "eleve": "« Since + point de départ (since 2020) ; for + durée (for 3 years). »"
+  },
+  {
+   "id": "c080",
+   "niveau": "4e",
+   "matiere": "Anglais",
+   "chapitre": "Since / for",
+   "question": "« I have known him … ten years. »",
+   "choix": [
+    "for",
+    "since",
+    "during",
+    "ago"
+   ],
+   "bonne": 0,
+   "explication": "Durée (ten years) → for.",
+   "eleve": "« For = combien de temps ; since = depuis quand. »"
+  },
+  {
+   "id": "c081",
+   "niveau": "4e",
+   "matiere": "Anglais",
+   "chapitre": "Modaux",
+   "question": "« You … wear a seatbelt. It's the law. »",
+   "choix": [
+    "must",
+    "can",
+    "may",
+    "might"
+   ],
+   "bonne": 0,
+   "explication": "Obligation : must.",
+   "eleve": "« Must = obligation ; can = capacité/permission ; may/might = possibilité. »"
+  },
+  {
+   "id": "c082",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Futur",
+   "question": "« Look at those clouds! It … rain. »",
+   "choix": [
+    "is going to",
+    "will",
+    "goes",
+    "is raining"
+   ],
+   "bonne": 0,
+   "explication": "Prévision fondée sur un indice présent : be going to.",
+   "eleve": "« Je vois un indice maintenant → going to. Décision sur le moment ou prédiction → will. »"
+  },
+  {
+   "id": "c083",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Conditionnel",
+   "question": "« If I … rich, I would travel. »",
+   "choix": [
+    "were",
+    "am",
+    "will be",
+    "would be"
+   ],
+   "bonne": 0,
+   "explication": "2e conditionnel : if + prétérit (were pour toutes les personnes), would + base.",
+   "eleve": "« If + prétérit, would dans l'autre partie, comme « si + imparfait, conditionnel » en français. »"
+  },
+  {
+   "id": "c084",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Passif",
+   "question": "« The Mona Lisa … by Leonardo da Vinci. »",
+   "choix": [
+    "was painted",
+    "painted",
+    "is painting",
+    "has paint"
+   ],
+   "bonne": 0,
+   "explication": "Passif au prétérit : was/were + participe passé.",
+   "eleve": "« Le sujet subit l'action : be + participe passé, « by » pour l'auteur. »"
+  },
+  {
+   "id": "c085",
+   "niveau": "3e",
+   "matiere": "Anglais",
+   "chapitre": "Relatifs",
+   "question": "« The girl … lives next door is my friend. »",
+   "choix": [
+    "who",
+    "which",
+    "whose",
+    "where"
+   ],
+   "bonne": 0,
+   "explication": "Antécédent humain sujet → who.",
+   "eleve": "« Who pour les personnes, which pour les choses, whose = dont (possession). »"
+  },
+  {
+   "id": "c086",
+   "niveau": "6e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Antiquité",
+   "question": "Où est née la démocratie au Ve siècle av. J.-C. ?",
+   "choix": [
+    "À Athènes",
+    "À Rome",
+    "À Sparte",
+    "En Égypte"
+   ],
+   "bonne": 0,
+   "explication": "Athènes, avec Clisthène (−508) puis Périclès ; seuls les hommes libres nés de parents athéniens sont citoyens.",
+   "eleve": "« Démo = peuple, cratie = pouvoir : les citoyens votent eux-mêmes les lois à l'Ecclésia. »"
+  },
+  {
+   "id": "c087",
+   "niveau": "6e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Antiquité",
+   "question": "Qui est le premier empereur romain ?",
+   "choix": [
+    "Auguste",
+    "Jules César",
+    "Néron",
+    "Constantin"
+   ],
+   "bonne": 0,
+   "explication": "Auguste devient empereur en 27 av. J.-C. ; César n'a jamais porté le titre d'empereur.",
+   "eleve": "« César a conquis la Gaule, mais c'est son fils adoptif, Auguste, le premier empereur. »"
+  },
+  {
+   "id": "c088",
+   "niveau": "6e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Géographie",
+   "question": "Qu'est-ce qu'une métropole ?",
+   "choix": [
+    "Une grande ville qui concentre population, activités et pouvoirs",
+    "Un petit village",
+    "Une région agricole",
+    "Un pays d'outre-mer"
+   ],
+   "bonne": 0,
+   "explication": "Elle rayonne sur un vaste territoire (Paris, Lyon, Londres).",
+   "eleve": "« Une ville qui attire tout le monde autour d'elle : travail, études, loisirs. »"
+  },
+  {
+   "id": "c089",
+   "niveau": "5e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Moyen Âge",
+   "question": "En quelle année Charlemagne est-il couronné empereur ?",
+   "choix": [
+    "800",
+    "476",
+    "987",
+    "1492"
+   ],
+   "bonne": 0,
+   "explication": "Le 25 décembre 800, à Rome, par le pape.",
+   "eleve": "« 800 : un nombre rond facile à retenir pour l'empereur Charlemagne. »"
+  },
+  {
+   "id": "c090",
+   "niveau": "5e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Moyen Âge",
+   "question": "Qu'est-ce qu'un fief ?",
+   "choix": [
+    "Une terre donnée par un seigneur à son vassal",
+    "Un impôt sur le sel",
+    "Un château fort",
+    "Une église"
+   ],
+   "bonne": 0,
+   "explication": "En échange, le vassal doit fidélité et aide militaire (cérémonie de l'hommage).",
+   "eleve": "« Le seigneur prête une terre ; le vassal promet de l'aider à la guerre. »"
+  },
+  {
+   "id": "c091",
+   "niveau": "5e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Temps modernes",
+   "question": "En quelle année Christophe Colomb atteint-il l'Amérique ?",
+   "choix": [
+    "1492",
+    "1515",
+    "1453",
+    "1789"
+   ],
+   "bonne": 0,
+   "explication": "Le 12 octobre 1492, aux Bahamas, en cherchant la route des Indes.",
+   "eleve": "« 1492 : début des Temps modernes et des Grandes découvertes. »"
+  },
+  {
+   "id": "c092",
+   "niveau": "4e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Révolution",
+   "question": "Que se passe-t-il le 14 juillet 1789 ?",
+   "choix": [
+    "La prise de la Bastille",
+    "L'exécution de Louis XVI",
+    "Le sacre de Napoléon",
+    "La proclamation de la République"
+   ],
+   "bonne": 0,
+   "explication": "Symbole du début de la Révolution ; la Déclaration des droits de l'homme suit le 26 août 1789.",
+   "eleve": "« 14 juillet 1789 : le peuple de Paris prend une prison, symbole du pouvoir du roi. »"
+  },
+  {
+   "id": "c093",
+   "niveau": "4e",
+   "matiere": "Histoire-géo",
+   "chapitre": "XIXe siècle",
+   "question": "Qu'est-ce que la révolution industrielle ?",
+   "choix": [
+    "Le passage à une économie dominée par l'industrie et les machines",
+    "Une révolte des ouvriers en 1789",
+    "L'invention d'Internet",
+    "La fin de l'agriculture"
+   ],
+   "bonne": 0,
+   "explication": "Charbon, machine à vapeur, usines, chemin de fer au XIXe siècle.",
+   "eleve": "« Des machines remplacent le travail à la main : on produit beaucoup plus, dans des usines. »"
+  },
+  {
+   "id": "c094",
+   "niveau": "4e",
+   "matiere": "Histoire-géo",
+   "chapitre": "XIXe siècle",
+   "question": "En quelle année l'esclavage est-il définitivement aboli en France ?",
+   "choix": [
+    "1848",
+    "1789",
+    "1794",
+    "1905"
+   ],
+   "bonne": 0,
+   "explication": "Décret du 27 avril 1848 (Victor Schœlcher). Une 1re abolition en 1794 avait été annulée par Napoléon en 1802.",
+   "eleve": "« 1848 : IIe République, suffrage universel masculin et fin de l'esclavage. »"
+  },
+  {
+   "id": "c095",
+   "niveau": "3e",
+   "matiere": "Histoire-géo",
+   "chapitre": "XXe siècle",
+   "question": "Quelles sont les dates de la Première Guerre mondiale ?",
+   "choix": [
+    "1914-1918",
+    "1939-1945",
+    "1870-1871",
+    "1917-1923"
+   ],
+   "bonne": 0,
+   "explication": "Armistice le 11 novembre 1918.",
+   "eleve": "« 14-18 : les poilus dans les tranchées ; on s'en souvient chaque 11 novembre. »"
+  },
+  {
+   "id": "c096",
+   "niveau": "3e",
+   "matiere": "Histoire-géo",
+   "chapitre": "XXe siècle",
+   "question": "Qui lance l'appel du 18 juin 1940 ?",
+   "choix": [
+    "Charles de Gaulle",
+    "Philippe Pétain",
+    "Jean Moulin",
+    "Winston Churchill"
+   ],
+   "bonne": 0,
+   "explication": "Depuis Londres, à la BBC, pour continuer le combat : naissance de la France libre.",
+   "eleve": "« Pétain signe l'armistice ; de Gaulle refuse la défaite depuis Londres. »"
+  },
+  {
+   "id": "c097",
+   "niveau": "3e",
+   "matiere": "Histoire-géo",
+   "chapitre": "XXe siècle",
+   "question": "Qu'est-ce que la guerre froide ?",
+   "choix": [
+    "Une opposition entre les États-Unis et l'URSS sans affrontement direct (1947-1991)",
+    "Une guerre en Russie en hiver",
+    "La Seconde Guerre mondiale",
+    "Une guerre entre la France et l'Allemagne"
+   ],
+   "bonne": 0,
+   "explication": "Deux blocs s'opposent (capitalisme / communisme) : course aux armements, crises (Berlin, Cuba), guerres indirectes.",
+   "eleve": "« Froide car les deux grands ne se battent jamais directement, de peur de la bombe atomique. »"
+  },
+  {
+   "id": "c098",
+   "niveau": "3e",
+   "matiere": "Histoire-géo",
+   "chapitre": "EMC",
+   "question": "Qui vote les lois en France ?",
+   "choix": [
+    "Le Parlement (Assemblée nationale et Sénat)",
+    "Le Président de la République",
+    "Le Premier ministre",
+    "Le Conseil constitutionnel"
+   ],
+   "bonne": 0,
+   "explication": "Pouvoir législatif = Parlement ; exécutif = Président et gouvernement ; judiciaire = juges.",
+   "eleve": "« Les députés et sénateurs votent les lois ; le gouvernement les applique ; les juges sanctionnent. »"
+  },
+  {
+   "id": "c099",
+   "niveau": "3e",
+   "matiere": "Histoire-géo",
+   "chapitre": "Géographie",
+   "question": "Qu'est-ce qu'un espace périurbain ?",
+   "choix": [
+    "Une couronne autour d'une ville, résidentielle, reliée par les déplacements quotidiens",
+    "Le centre historique d'une ville",
+    "Une zone de montagne",
+    "Un port"
+   ],
+   "bonne": 0,
+   "explication": "On y habite (lotissements) mais on travaille souvent en ville.",
+   "eleve": "« J'habite dans un lotissement à 20 km de la ville où mes parents travaillent : c'est le périurbain. »"
+  }
+ ]
+}

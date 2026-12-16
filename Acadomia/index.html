@@ -40,10 +40,16 @@ ul{padding-left:20px;margin:6px 0}
 .aide{margin:10px 0}.aide h3{font-size:14px;margin:12px 0 4px;color:var(--warn)}.aide p{margin:0}
 details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc)}
 .choix.nsp{color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.prio{border-color:var(--warn)}
+.plan li{margin:3px 0}
 </style>
 </head>
 <body>
 <main id="app"><p class="mute">Chargement…</p></main>
+<script src="../crpe/diagnostic/generateurs.js?v=2"></script>
 <script>
 const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
@@ -52,6 +58,134 @@ const $app = document.getElementById("app");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let B, S, seance;
+// ---------- Révision intensive 6e → 3e (demande de Clément du 16/12/2026 : préparer l'entretien du soir avec
+// « un maximum d'exercices sur l'ensemble du programme jusqu'à la troisième ») ----------
+// Sources : banque_college.json (exercices rédigés par niveau, avec « pour l'élève »), banque_questions.json
+// (questions de l'entretien), et les générateurs de maths et de français du diagnostic CRPE (questions
+// nouvelles à chaque série, sans fin). Suivi : S.college (par question et par chapitre), S.intensif (séries).
+let C = null, LAB = {}, filtre = { mat: "Toutes", niv: "Tous", fragiles: false }, serie = null;
+const MATS = ["Toutes", "Maths", "Français", "Anglais", "Histoire-géo"], NIVS = ["Tous", "6e", "5e", "4e", "3e"];
+// Thèmes des générateurs → niveau du collège où la notion est surtout travaillée (didactique exclue).
+const GEN_NIV = { "c-m-numeration": "6e", "c-m-decimaux": "6e", "c-m-operations": "6e", "c-m-geo-plane": "6e", "c-m-grandeurs": "5e", "c-m-fractions": "5e", "c-m-proportion": "5e", "c-m-transfo": "5e", "c-m-algo": "5e", "c-m-pourcentages": "4e", "c-m-litteral": "4e", "c-m-triangle": "4e", "c-m-arith": "3e", "c-m-fonctions": "3e", "c-m-stats-probas": "3e",
+  "c-f-classes": "6e", "c-f-orthographe": "6e", "c-f-lexique": "6e", "c-f-conjugaison": "5e", "c-f-accords": "5e", "c-f-fonctions": "5e", "c-f-phrase": "4e", "c-f-valeurs": "4e", "c-f-figures": "3e", "c-f-texte": "3e" };
+const NIV_ENTRETIEN = { "fr-subjonctif": "4e", "fr-figures": "3e", "ma-identite": "3e", "ma-pythagore": "4e", "ma-equations": "4e", "ma-probas": "3e", "ma-pourcentages": "4e", "an-third": "6e", "an-preterit": "5e", "an-comparatifs": "5e", "an-since-for": "4e" };
+const chapKey = (q) => `${q.matiere} · ${q.chapitre}`;
+function poolMain() {
+  const l = [];
+  (C ? C.questions : []).forEach((q) => l.push(q));
+  B.questions.forEach((q) => { const th = B.themes[q.theme] || {}; l.push({ id: q.id, niveau: NIV_ENTRETIEN[q.theme] || "5e", matiere: q.matiere === "Histoire" ? "Histoire-géo" : q.matiere, chapitre: q.themeLabel, question: q.question, choix: q.choix, bonne: q.bonne, explication: q.explication, eleve: th.pedagogie || "" }); });
+  return l;
+}
+function filtrer(l) {
+  return l.filter((q) => (filtre.mat === "Toutes" || q.matiere === filtre.mat) && (filtre.niv === "Tous" || q.niveau === filtre.niv) && (!filtre.fragiles || chapitresFragiles().includes(chapKey(q))));
+}
+function genere(n) {
+  const G = window.GEN_CRPE; if (!G) return [];
+  const mats = []; if (filtre.mat === "Toutes" || filtre.mat === "Maths") mats.push("Maths"); if (filtre.mat === "Toutes" || filtre.mat === "Français") mats.push("Français");
+  const out = [];
+  for (let essais = 0; mats.length && out.length < n && essais < n * 25; essais++) {
+    const q = G.generer([mats[essais % mats.length]], 1)[0];
+    if (!q || !GEN_NIV[q.theme]) continue;
+    const niv = GEN_NIV[q.theme];
+    const t = LAB[q.theme] || {};
+    const it = { id: "g:" + q.theme, gen: true, niveau: niv, matiere: q.matiere, chapitre: (t.label || q.theme).split(" : ")[0], question: q.question, choix: q.choix, bonne: q.bonne, explication: q.explication, eleve: t.pedagogie || "" };
+    if ((filtre.niv === "Tous" || niv === filtre.niv) && (!filtre.fragiles || chapitresFragiles().includes(chapKey(it))) && !out.some((x) => x.question === it.question)) out.push(it);
+  }
+  return out;
+}
+function chapitresFragiles() {
+  return Object.entries(S.college.chap).filter(([, v]) => v.vus >= 2 && v.justes / v.vus < 0.7).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(([k]) => k);
+}
+function tirerSerie(n) {
+  const vu = S.college.q;
+  const prio = (q) => (vu[q.id] && vu[q.id].justes < vu[q.id].vus ? 0 : !vu[q.id] ? 1 : 3) + Math.random() * 1.5;
+  const main = filtrer(poolMain()).sort((a, b) => prio(a) - prio(b));
+  const nGen = filtre.mat === "Anglais" || filtre.mat === "Histoire-géo" ? 0 : Math.round(n * 0.4);
+  const gen = genere(Math.max(nGen, n - main.length));
+  const l = shuffle([...main.slice(0, n - Math.min(nGen, gen.length)), ...gen]).slice(0, n);
+  return l.map((q) => ({ ...q, ordre: shuffle([0, 1, 2, 3]) }));
+}
+function intensifHtml() {
+  const fr = chapitresFragiles();
+  const der = S.intensif.slice(-1)[0];
+  const tot = S.intensif.reduce((a, s) => [a[0] + s.score, a[1] + s.total], [0, 0]);
+  const chip = (k, v) => `<button class="chip ${filtre[k] === v ? "on" : ""}" data-f="${k}" data-v="${esc(v)}">${esc(v)}</button>`;
+  return `<div class="card prio">
+    <h2>🔥 Prépa entretien : révision intensive 6e → 3e</h2>
+    <p class="mute" style="margin:0 0 8px">Tout le programme du collège en maths, français, anglais et histoire-géo. Séries de QCM corrigées tout de suite, avec la règle et « comment l'expliquer à un élève ». Une erreur revient en fin de série ; les maths et le français se renouvellent à chaque série.</p>
+    <b>Matière</b><div class="chips">${MATS.map((m) => chip("mat", m)).join("")}</div>
+    <b>Niveau</b><div class="chips">${NIVS.map((m) => chip("niv", m)).join("")}</div>
+    <div class="row"><button class="btn" data-n="20">Série de 20</button><button class="btn sec" data-n="40">Marathon de 40</button>${fr.length ? `<button class="btn sec" id="frag">🎯 Mes chapitres fragiles (${fr.length})</button>` : ""}</div>
+    ${S.intensif.length ? `<p class="mute" style="margin:10px 0 0">${S.intensif.length} série${S.intensif.length > 1 ? "s" : ""} faite${S.intensif.length > 1 ? "s" : ""} · ${tot[0]}/${tot[1]} au total · dernière : ${der.score}/${der.total}</p>` : ""}
+    ${fr.length ? `<p style="margin:8px 0 4px"><b>À reprendre :</b></p><div>${fr.slice(0, 8).map((k) => { const v = S.college.chap[k]; return `<span class="tag faible">${esc(k)} · ${Math.round((100 * v.justes) / v.vus)} %</span>`; }).join("")}</div>` : ""}
+    <details class="plus"><summary>📋 Plan conseillé pour la matinée</summary><ol class="plan">
+      <li>Série de 20 « Toutes · Tous » pour un état des lieux (15 min).</li>
+      <li>Maths : une série par niveau, 6e → 3e (4 × 10 min).</li>
+      <li>Français : séries 5e puis 4e-3e (accords, subjonctif, figures de style).</li>
+      <li>Anglais et histoire-géo : une série chacun.</li>
+      <li>« Mes chapitres fragiles » jusqu'à dépasser 70 %.</li>
+      <li>Pour finir, une séance classique ci-dessous (10 QCM + 2 explications à rédiger) : c'est le format de l'entretien.</li>
+    </ol><p class="mute">Pendant l'entretien, on te jugera aussi sur ta façon d'expliquer : lis à voix haute le bloc « Pour un élève » de chaque correction.</p></details>
+  </div>`;
+}
+function brancherIntensif() {
+  document.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { filtre[b.dataset.f] = b.dataset.v; accueil(); }));
+  document.querySelectorAll("[data-n]").forEach((b) => (b.onclick = () => lancerSerie(+b.dataset.n, false)));
+  const f = document.getElementById("frag"); if (f) f.onclick = () => lancerSerie(20, true);
+}
+function lancerSerie(n, fragiles) {
+  filtre.fragiles = fragiles;
+  const items = tirerSerie(n);
+  filtre.fragiles = false;
+  if (!items.length) { alert("Pas de question pour ce choix : change de matière ou de niveau."); return; }
+  serie = { items, i: 0, rep: [], revues: new Set(), label: fragiles ? "Chapitres fragiles" : `${filtre.mat} · ${filtre.niv}` };
+  questionSerie();
+}
+function questionSerie() {
+  const q = serie.items[serie.i], n = serie.items.length;
+  $app.innerHTML = `<div class="bar"><i style="width:${(serie.i / n) * 100}%"></i></div>
+    <div class="card"><span class="tag">${serie.i + 1} / ${n}</span><span class="tag">${esc(q.niveau)}</span><span class="tag">${esc(q.matiere)}</span><span class="tag">${esc(q.chapitre)}</span>${q.revue ? `<span class="tag faible">on la revoit</span>` : ""}
+      <div class="q">${esc(q.question)}</div>
+      ${q.ordre.map((k, m) => `<button class="choix" data-k="${k}">${"ABCD"[m]}. ${esc(q.choix[k])}</button>`).join("")}<button class="choix nsp" data-k="-1">🤷 Je ne sais pas</button>
+      <div id="suite"></div>
+      <div class="row"><button class="btn sec" id="stop">Arrêter la série</button></div></div>`;
+  document.querySelectorAll(".choix").forEach((b) => (b.onclick = () => repondreSerie(q, +b.dataset.k)));
+  document.getElementById("stop").onclick = () => finSerie();
+}
+function repondreSerie(q, k) {
+  const juste = k === q.bonne;
+  if (!q.revue) serie.rep.push({ q, juste, reponse: k === -1 ? "Je ne sais pas" : q.choix[k] });
+  if (!juste && !q.revue) { const copie = { ...q, revue: true, ordre: shuffle([0, 1, 2, 3]) }; serie.items.splice(Math.min(serie.i + 4, serie.items.length), 0, copie); }
+  document.querySelectorAll(".choix").forEach((b) => { b.disabled = true; if (+b.dataset.k === q.bonne) b.classList.add("bon"); else if (+b.dataset.k === k) b.classList.add("faux"); });
+  const blocs = `<div class="aide">${q.eleve ? `<h3>🧑‍🏫 Pour un élève</h3><p>${esc(q.eleve)}</p>` : ""}</div>`;
+  document.getElementById("suite").innerHTML = `<p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bonne réponse !" : k === -1 ? "📌 Voici la notion :" : "❌ Pas tout à fait."}${!juste && !q.revue ? ` <span class="mute" style="font-weight:400">(elle reviendra dans quelques questions)</span>` : ""}</p>
+    <div class="expl">${juste ? "" : `<b>Bonne réponse : ${esc(q.choix[q.bonne])}</b><br>`}${esc(q.explication)}</div>
+    ${juste ? `<details class="plus"><summary>Comment l'expliquer à un élève</summary>${blocs}</details>` : blocs}
+    <div class="row"><button class="btn" id="next">${serie.i < serie.items.length - 1 ? "Question suivante" : "Voir mon bilan"}</button></div>`;
+  document.getElementById("next").onclick = () => { serie.i++; serie.i < serie.items.length ? questionSerie() : finSerie(); };
+}
+async function finSerie() {
+  const r = serie.rep; if (!r.length) return accueil();
+  const sc = r.filter((x) => x.juste).length, date = new Date().toISOString(), parChap = {};
+  r.forEach(({ q, juste }) => {
+    const k = chapKey(q);
+    (parChap[k] = parChap[k] || { vus: 0, justes: 0 }); parChap[k].vus++; if (juste) parChap[k].justes++;
+    const c = (S.college.chap[k] = S.college.chap[k] || { vus: 0, justes: 0 }); c.vus++; if (juste) c.justes++;
+    if (!q.gen) { const v = (S.college.q[q.id] = S.college.q[q.id] || { vus: 0, justes: 0 }); v.vus++; if (juste) v.justes++; }
+  });
+  S.intensif.push({ date, filtre: serie.label, score: sc, total: r.length, ratees: r.filter((x) => !x.juste).map((x) => ({ chapitre: chapKey(x.q), question: x.q.question, reponse: x.reponse })) });
+  const ok = await sauverSuivi();
+  const rates = r.filter((x) => !x.juste);
+  $app.innerHTML = `<div class="card" style="text-align:center"><p class="mute" style="margin:0">${esc(serie.label)}</p><div class="big">${sc} / ${r.length}</div>
+      <p style="margin:0">${sc / r.length >= 0.9 ? "Excellent, tu es prêt !" : sc / r.length >= 0.7 ? "Bien : on peaufine les chapitres ratés." : "On consolide : refais une série sur tes chapitres fragiles."}</p></div>
+    <div class="card"><h2>Par chapitre</h2><ul>${Object.entries(parChap).sort((a, b) => a[1].justes / a[1].vus - b[1].justes / b[1].vus).map(([k, v]) => `<li class="${v.justes === v.vus ? "ok" : "ko"}">${esc(k)} : ${v.justes}/${v.vus}</li>`).join("")}</ul></div>
+    ${rates.length ? `<div class="card"><h2>À revoir</h2><ul>${rates.map(({ q, reponse }) => `<li><b>${esc(q.question)}</b><br><span class="mute">Ta réponse : ${esc(reponse)} · Bonne réponse : ${esc(q.choix[q.bonne])}</span><br>${esc(q.explication)}</li>`).join("")}</ul></div>` : ""}
+    <div class="card"><p class="mute" style="margin:0 0 8px">${ok ? "Série enregistrée." : "⚠️ Enregistrement en ligne impossible (gardé sur cet appareil)."}</p>
+      <div class="row"><button class="btn" id="encore">Nouvelle série (même choix)</button>${chapitresFragiles().length ? `<button class="btn sec" id="frag2">🎯 Mes chapitres fragiles</button>` : ""}<button class="btn sec" id="acc">Accueil</button></div></div>`;
+  document.getElementById("encore").onclick = () => lancerSerie(20, false);
+  const f = document.getElementById("frag2"); if (f) f.onclick = () => lancerSerie(20, true);
+  document.getElementById("acc").onclick = accueil;
+}
 
 async function chargerSuivi() {
   try {
@@ -134,9 +268,11 @@ function accueil() {
   const der = n ? S.seances[n - 1] : null;
   $app.innerHTML = `
     <h1>🎓 Entraînement Acadomia</h1>
-    <p class="sub">Soutien scolaire collège · français, maths, anglais, histoire · 10 QCM + 2 explications à rédiger</p>
+    <p class="sub">Soutien scolaire collège · français, maths, anglais, histoire</p>
+    ${intensifHtml()}
     <div class="card">
-      <h2>${n ? `Séance n°${n + 1}` : "Première séance"}</h2>
+      <h2>🗣️ Séance format entretien : ${n ? `séance n°${n + 1}` : "première séance"}</h2>
+      <p class="mute" style="margin:0 0 6px">10 QCM + 2 explications à rédiger, comme le jour J.</p>
       ${der ? `<p class="mute">Dernière séance : ${new Date(der.date).toLocaleDateString("fr-FR")} · ${der.score}/10</p>` : ""}
       <p style="margin:6px 0">Thèmes prioritaires (tes points faibles) :</p>
       <div>${S.themesFaibles.map((t) => `<span class="tag faible">${esc(B.themes[t].label)}</span>`).join("")}</div>
@@ -144,6 +280,7 @@ function accueil() {
       <div class="row"><button class="btn" id="go">Commencer la séance</button></div>
     </div>`;
   document.getElementById("go").onclick = () => { seance = tirer(); question(); };
+  brancherIntensif();
 }
 
 function question() {
@@ -266,6 +403,9 @@ async function terminer(sc, ratees) {
     B = await (await fetch("./banque_questions.json?v=" + Date.now())).json();
     S = await chargerSuivi();
     S.statsThemes = S.statsThemes || {}; S.seances = S.seances || []; S.themesFaibles = S.themesFaibles || [];
+    S.college = S.college || { q: {}, chap: {} }; S.college.q = S.college.q || {}; S.college.chap = S.college.chap || {}; S.intensif = S.intensif || [];
+    try { C = await (await fetch("./banque_college.json?v=" + Date.now())).json(); } catch (e) { C = null; }
+    try { const bc = await (await fetch("../crpe/diagnostic/banque-complet.json?v=2")).json(); LAB = bc.themes || {}; } catch (e) {}
     accueil();
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
 })();
