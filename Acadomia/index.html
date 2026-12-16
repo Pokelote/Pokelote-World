@@ -45,6 +45,7 @@ details.plus{margin:10px 0}details.plus summary{cursor:pointer;color:var(--acc)}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .prio{border-color:var(--warn)}
 .plan li{margin:3px 0}
+.copie{background:#fffbe6;color:#3b3220;border-left:4px solid var(--warn);border-radius:6px;padding:12px 14px;margin:6px 0 14px;font-family:'Comic Sans MS','Segoe Print',cursive;font-size:17px}
 </style>
 </head>
 <body>
@@ -201,6 +202,104 @@ async function finSerie() {
   document.getElementById("acc").onclick = accueil;
 }
 
+// ---------- Mode prof (demande de Clément du 16/12/2026 : « j'ai trop l'impression d'être un élève ») ----------
+// Une production d'élève fausse → 1) diagnostiquer l'erreur et sa cause ; 2) choisir la remédiation ;
+// 3) rédiger l'explication à l'élève en 3 phrases, puis la comparer à une version modèle (auto-évaluation).
+let P = null, prof = null, nivProf = "Tous";
+const NIVS_PROF = ["Tous", "Primaire", "Collège"];
+const NIV_PRIM = ["CP-CE1", "CE2", "CM1", "CM2"];
+const nivProfOk = (n) => nivProf === "Tous" || (nivProf === "Primaire") === NIV_PRIM.includes(n);
+function profHtml() {
+  if (!P) return "";
+  const k = P.items.filter((x) => nivProfOk(x.niveau)).length;
+  const der = S.prof.slice(-1)[0];
+  return `<div class="card prio" id="carteProf">
+    <h2>🧑‍🏫 Mode prof : corriger une copie d'élève</h2>
+    <p class="mute" style="margin:0 0 8px">Une vraie erreur d'élève. Tu dois 1) trouver l'erreur et sa cause, 2) choisir la bonne remédiation, 3) écrire en 3 phrases ce que tu dirais à l'élève, puis comparer avec une version modèle. C'est ce qu'on attend d'un prof en entretien ou à l'oral du CRPE.</p>
+    <b>Niveau</b><div class="chips">${NIVS_PROF.map((v) => `<button class="chip ${nivProf === v ? "on" : ""}" data-np="${v}">${v}</button>`).join("")}</div>
+    <p class="mute" style="margin:-4px 0 6px">${k} copie${k > 1 ? "s" : ""} d'élève pour ce choix.</p>
+    <div class="row"><button class="btn" id="profGo" data-pn="5">Corriger 5 copies</button><button class="btn sec" data-pn="10">10 copies</button></div>
+    ${der ? `<p class="mute" style="margin:10px 0 0">${S.prof.length} série${S.prof.length > 1 ? "s" : ""} · dernière : diagnostic ${der.diag}/${der.total}, remédiation ${der.rem}/${der.total}, explication ${der.auto}/${der.total}</p>` : ""}
+  </div>`;
+}
+function brancherProf() {
+  document.querySelectorAll("[data-np]").forEach((b) => (b.onclick = () => { nivProf = b.dataset.np; accueil(); document.getElementById("carteProf")?.scrollIntoView(); }));
+  document.querySelectorAll("[data-pn]").forEach((b) => (b.onclick = () => lancerProf(+b.dataset.pn)));
+}
+function lancerProf(n) {
+  const vu = S.profVu || {};
+  const l = shuffle(P.items.filter((x) => nivProfOk(x.niveau))).sort((a, b) => (vu[a.id] || 0) - (vu[b.id] || 0)).slice(0, n);
+  if (!l.length) { alert("Pas de copie pour ce niveau."); return; }
+  prof = { items: l.map((x) => ({ ...x, oD: shuffle([0, 1, 2, 3]), oR: shuffle([0, 1, 2, 3]) })), i: 0, res: [] };
+  etapeProf(1);
+}
+function enteteProf(it) {
+  const n = prof.items.length;
+  return `<div class="bar"><i style="width:${(prof.i / n) * 100}%"></i></div>
+    <div class="card"><span class="tag">Copie ${prof.i + 1} / ${n}</span><span class="tag">${esc(it.niveau)}</span><span class="tag">${esc(it.matiere)}</span><span class="tag">${esc(it.chapitre)}</span>
+    <div class="copie">📝 ${esc(it.production)}</div>`;
+}
+function etapeProf(e) {
+  const it = prof.items[prof.i];
+  const r = (prof.res[prof.i] = prof.res[prof.i] || { id: it.id });
+  if (e === 1 || e === 2) {
+    const liste = e === 1 ? it.diag : it.rem, ordre = e === 1 ? it.oD : it.oR;
+    $app.innerHTML = `${enteteProf(it)}
+      <div class="q">${e === 1 ? "Étape 1/3 · Quelle est l'erreur, et d'où vient-elle ?" : "Étape 2/3 · Quelle remédiation proposes-tu ?"}</div>
+      ${ordre.map((k, m) => `<button class="choix" data-k="${k}">${"ABCD"[m]}. ${esc(liste[k])}</button>`).join("")}<button class="choix nsp" data-k="-1">🤷 Je ne sais pas</button>
+      <div id="suite"></div><div class="row"><button class="btn sec" id="stop">Arrêter</button></div></div>`;
+    document.querySelectorAll(".choix").forEach((b) => (b.onclick = () => {
+      const k = +b.dataset.k, juste = k === 0;
+      r[e === 1 ? "diag" : "rem"] = juste;
+      document.querySelectorAll(".choix").forEach((c) => { c.disabled = true; if (+c.dataset.k === 0) c.classList.add("bon"); else if (+c.dataset.k === k) c.classList.add("faux"); });
+      document.getElementById("suite").innerHTML = `<p class="${juste ? "ok" : "ko"}" style="font-weight:600;margin:12px 0 0">${juste ? "✅ Bien vu !" : k === -1 ? "📌 Voici l'analyse :" : "❌ Pas tout à fait."}</p>
+        <div class="expl">${juste ? "" : `<b>${esc(liste[0])}</b><br>`}${esc(e === 1 ? it.diagEx : it.remEx)}</div>
+        <div class="row"><button class="btn" id="next">${e === 1 ? "Étape 2 : la remédiation" : "Étape 3 : ton explication"}</button></div>`;
+      document.getElementById("next").onclick = () => etapeProf(e + 1);
+    }));
+    document.getElementById("stop").onclick = finProf;
+    return;
+  }
+  $app.innerHTML = `${enteteProf(it)}
+    <div class="q">Étape 3/3 · Explique-lui en 3 phrases, avec des mots d'élève</div>
+    <p class="mute" style="margin:-6px 0 8px">Pars de ce qu'il a fait, dis pourquoi ça ne marche pas, puis donne la bonne méthode avec un exemple. Tu peux aussi le dire à voix haute.</p>
+    <textarea id="expl" placeholder="Ce que je lui dirais…"></textarea>
+    <div class="row"><button class="btn" id="voir">Comparer avec la version modèle</button><button class="btn sec" id="stop">Arrêter</button></div>
+    <div id="suite"></div></div>`;
+  document.getElementById("stop").onclick = finProf;
+  document.getElementById("voir").onclick = () => {
+    r.texte = document.getElementById("expl").value.trim();
+    document.getElementById("voir").remove();
+    document.getElementById("suite").innerHTML = `<div class="aide"><h3>✍️ Version modèle</h3><p>${esc(it.modele)}</p></div>
+      <p class="mute" style="margin:8px 0 4px">Compare : as-tu parti de son erreur, donné la raison, puis un exemple ou une vérification ?</p>
+      <div class="row"><button class="btn" data-a="1">✅ Aussi clair</button><button class="btn sec" data-a="0">⚠️ À retravailler</button></div>`;
+    document.querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => {
+      r.auto = b.dataset.a === "1";
+      prof.i++; prof.i < prof.items.length ? etapeProf(1) : finProf();
+    }));
+  };
+}
+async function finProf() {
+  const res = prof.res.filter((r) => r.diag !== undefined);
+  if (!res.length) return accueil();
+  const c = (k) => res.filter((r) => r[k]).length, tot = res.length;
+  S.profVu = S.profVu || {};
+  res.forEach((r) => (S.profVu[r.id] = (S.profVu[r.id] || 0) + 1));
+  S.prof.push({ date: new Date().toISOString(), niveau: nivProf, total: tot, diag: c("diag"), rem: c("rem"), auto: c("auto"), items: res.map((r) => ({ id: r.id, diag: !!r.diag, rem: !!r.rem, auto: !!r.auto, texte: r.texte || "" })) });
+  const ok = await sauverSuivi();
+  const byId = Object.fromEntries(P.items.map((x) => [x.id, x]));
+  const aRevoir = res.filter((r) => !r.diag || !r.rem || !r.auto);
+  $app.innerHTML = `<div class="card" style="text-align:center"><p class="mute" style="margin:0">Mode prof · ${esc(nivProf)}</p>
+      <p style="font-size:18px;margin:8px 0">🔎 Diagnostic <b>${c("diag")}/${tot}</b> · 🛠️ Remédiation <b>${c("rem")}/${tot}</b> · ✍️ Explication <b>${c("auto")}/${tot}</b></p>
+      <p style="margin:0">${c("diag") + c("rem") + c("auto") === 3 * tot ? "Posture de prof acquise sur ces copies !" : "Relis les analyses ci-dessous, puis redis à voix haute les explications modèles."}</p></div>
+    ${aRevoir.length ? `<div class="card"><h2>À retravailler</h2><ul>${aRevoir.map((r) => { const it = byId[r.id]; return `<li style="margin-bottom:10px"><b>${esc(it.production)}</b><br>
+      ${r.diag ? "" : `<span class="ko">Diagnostic :</span> ${esc(it.diag[0])}<br>`}${r.rem ? "" : `<span class="ko">Remédiation :</span> ${esc(it.rem[0])}<br>`}<span class="mute">Modèle :</span> ${esc(it.modele)}</li>`; }).join("")}</ul></div>` : ""}
+    <div class="card"><p class="mute" style="margin:0 0 8px">${ok ? "Série enregistrée." : "⚠️ Enregistrement en ligne impossible (gardé sur cet appareil)."}</p>
+      <div class="row"><button class="btn" id="encore">5 autres copies</button><button class="btn sec" id="acc">Accueil</button></div></div>`;
+  document.getElementById("encore").onclick = () => lancerProf(5);
+  document.getElementById("acc").onclick = accueil;
+}
+
 async function chargerSuivi() {
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?key=eq.${CLE}&select=value`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
@@ -284,6 +383,7 @@ function accueil() {
     <h1>🎓 Entraînement Acadomia</h1>
     <p class="sub">Soutien scolaire collège · français, maths, anglais, histoire</p>
     ${intensifHtml()}
+    ${profHtml()}
     <div class="card">
       <h2>🗣️ Séance format entretien : ${n ? `séance n°${n + 1}` : "première séance"}</h2>
       <p class="mute" style="margin:0 0 6px">10 QCM + 2 explications à rédiger, comme le jour J.</p>
@@ -295,6 +395,7 @@ function accueil() {
     </div>`;
   document.getElementById("go").onclick = () => { seance = tirer(); question(); };
   brancherIntensif();
+  brancherProf();
 }
 
 function question() {
@@ -417,10 +518,14 @@ async function terminer(sc, ratees) {
     B = await (await fetch("./banque_questions.json?v=" + Date.now())).json();
     S = await chargerSuivi();
     S.statsThemes = S.statsThemes || {}; S.seances = S.seances || []; S.themesFaibles = S.themesFaibles || [];
-    S.college = S.college || { q: {}, chap: {} }; S.college.q = S.college.q || {}; S.college.chap = S.college.chap || {}; S.intensif = S.intensif || [];
+    S.college = S.college || { q: {}, chap: {} }; S.college.q = S.college.q || {}; S.college.chap = S.college.chap || {}; S.intensif = S.intensif || []; S.prof = S.prof || [];
     try { C = await (await fetch("./banque_college.json?v=" + Date.now())).json(); } catch (e) { C = null; }
     try { const bc = await (await fetch("../crpe/diagnostic/banque-complet.json?v=2")).json(); LAB = bc.themes || {}; } catch (e) {}
+    try { P = await (await fetch("./banque_prof.json?v=" + Date.now())).json(); } catch (e) { P = null; }
+    const u = new URLSearchParams(location.search);
+    if (u.get("niv") && NIVS_PROF.includes(u.get("niv"))) nivProf = u.get("niv");
     accueil();
+    if (u.get("prof") && P) lancerProf(5);
   } catch (e) { $app.innerHTML = `<p class="ko">Impossible de charger l'entraînement : ${esc(e.message)}</p>`; }
 })();
 </script>
