@@ -364,7 +364,7 @@ const HOME_LEAVE_MS = 420;
 
 // Raccourcis sous une carte de l'accueil (15/12/2026, demande explicite : « dès la première page, sous
 // l'espace personnel de Clément, je peux déjà cliquer sur Apprentissage »).
-const HOME_SHORTCUTS = { clement: [{ tab: "apprentissage", label: "📚 Apprentissage" }] };
+const HOME_SHORTCUTS = { clement: [{ tab: "apprentissage", label: "📚 Apprentissage" }, { tab: "cours", label: "👩‍🏫 Cours particuliers" }] };
 
 function HomeScreen({ onSelect }) {
   // Espace choisi pendant l'animation de sortie : on laisse l'accueil glisser avant de changer d'écran.
@@ -482,6 +482,7 @@ function HomeScreen({ onSelect }) {
 const CLEMENT_TABS = [
   { key: "accueil", label: "Agenda", accent: COLORS.gold },
   { key: "apprentissage", label: "Apprentissage", accent: "#A088BB" },
+  { key: "cours", label: "Cours particuliers", accent: "#2FA39A" },
   { key: "musculation", label: "Musculation", accent: "#E63B2E" },
   { key: "streaming", label: "Streaming", accent: "#9146FF" },
 ];
@@ -1452,6 +1453,7 @@ function App() {
         )}
         {active === "carriere" && <CarriereTab offerStatus={offerStatus || {}} setOfferStatus={setOfferStatus} />}
         {active === "apprentissage" && <ApprentissageTab />}
+        {active === "cours" && <CoursParticuliersTab />}
         {active === "musculation" && <MusculationTab />}
         {active === "chatchats-accueil" && <ChatchatsAccueilTab offerStatus={offerStatus || {}} onNavigate={setActive} />}
         {active === "administratif" && <AdministratifTab />}
@@ -1473,6 +1475,7 @@ function App() {
           active !== "culture" &&
           active !== "carriere" &&
           active !== "apprentissage" &&
+          active !== "cours" &&
           active !== "musculation" &&
           active !== "streaming" &&
           active !== "chatchats-accueil" &&
@@ -1586,21 +1589,168 @@ function QuizFrame({ src, title, intro, allow }) {
 }
 
 // Espace élèves (17/12/2026) : suivi des élèves Acadomia. Les données d'enfants ne vont jamais sur ce site
-// public : l'appli est un artefact Claude privé, ce bouton n'en est qu'un lien.
+// public : l'appli est un artefact Claude privé, l'onglet Cours particuliers n'en a qu'un lien.
 const ESPACE_ELEVES_URL = "https://claude.ai/artifact/FGY9cpsKqqVwc8m7cg83h1";
+
+// Cours particuliers (17/12/2026, demande explicite) : onglet séparé de l'Apprentissage (CRPE).
+// Règle : rien de nominatif ici (site public). Les fiches élèves vivent dans l'appli privée.
+const COURS_SECTIONS = [
+  { key: "eleves", label: "Mes élèves", accent: "#2FA39A" },
+  { key: "preparer", label: "Préparer un cours", accent: "#D98E04" },
+  { key: "kit", label: "Kit 1er cours", accent: "#C0567A" },
+];
+
+const COURS_TRAMES = [
+  { duree: "1 h", etapes: ["5 min : accueil, cahier de textes, ce qui s'est passé en classe", "10 min : réactivation (2-3 questions sur la séance précédente)", "25 min : la notion du jour (exemple guidé, puis l'élève explique avec ses mots)", "15 min : entraînement en autonomie, du plus facile au plus dur", "5 min : bilan oral, ce qui est acquis, ce qu'on reprendra (« à préparer »)"] },
+  { duree: "1 h 30", etapes: ["10 min : accueil, devoirs à faire pour la semaine", "15 min : réactivation / calcul mental ou dictée flash", "30 min : notion du jour (exemple guidé, reformulation)", "25 min : entraînement + aide aux devoirs", "10 min : bilan et « à préparer » noté dans la fiche"] },
+  { duree: "2 h", etapes: ["10 min : accueil, devoirs", "20 min : réactivation", "35 min : notion 1", "10 min : pause / jeu court", "35 min : notion 2 ou devoirs", "10 min : bilan et « à préparer »"] },
+];
+
+const COURS_PROGRAMMES = [
+  {
+    niveau: "CM1 (cycle 3)",
+    blocs: [
+      { matiere: "Mathématiques", points: ["Grands nombres (jusqu'au million) : lire, écrire, comparer, décomposer", "Fractions simples : partage, droite graduée, fraction d'une quantité", "Nombres décimaux : dixièmes, centièmes, lien avec les fractions", "Les 4 opérations posées, division euclidienne, calcul mental", "Problèmes, dont proportionnalité simple", "Mesures : longueurs, masses, durées, périmètre, aire", "Géométrie : droites perpendiculaires et parallèles, polygones, cercle, symétrie axiale"] },
+      { matiere: "Français", points: ["Lecture : compréhension, inférences, fluence (lecture à voix haute chronométrée)", "Phrase : sujet, verbe, compléments ; nature des mots", "Accords dans le groupe nominal et sujet-verbe", "Conjugaison : présent, imparfait, futur, passé composé, passé simple (3e pers.)", "Homophones : a/à, et/est, son/sont, on/ont, ces/ses…", "Écriture : produire un court texte, le relire et l'améliorer"] },
+    ],
+  },
+  {
+    niveau: "5e (cycle 4)",
+    blocs: [
+      { matiere: "Mathématiques", points: ["Nombres relatifs : repérage, addition, soustraction", "Fractions : égalité, comparaison, addition de même dénominateur", "Priorités opératoires et calcul littéral (premières expressions, tester une égalité)", "Proportionnalité, pourcentages, échelles", "Statistiques (moyenne, effectifs) et premières probabilités", "Triangles : inégalité triangulaire, somme des angles, constructions", "Parallélogramme, symétrie centrale, angles (alternes-internes)", "Aires, volumes des prismes et cylindres"] },
+      { matiere: "Français", points: ["Thèmes : le voyage et l'aventure, héros et héroïsme, avec autrui, imaginer des univers nouveaux, l'Homme et la nature", "Classes et fonctions des mots (COD, COI, attribut du sujet, compléments circonstanciels)", "Phrase simple / complexe : juxtaposition, coordination, subordination", "Temps du récit : passé simple / imparfait ; présent du subjonctif", "Accord du participe passé avec être et avoir (COD placé avant)", "Écriture : récit d'aventure, description, justification d'une réponse"] },
+    ],
+  },
+];
+
+const COURS_KIT_LIENS = [
+  { label: "Guide du 1er cours (primaire)", url: "https://www.cdn.acadomia.fr/docs/guide-enseignant-1-er-cours-Acadomia-primaire.pdf" },
+  { label: "Trame du 1er cours avec évaluation (collège)", url: "https://www.cdn.acadomia.fr/docs/trame-premier-cours-avec-evaluation.pdf" },
+  { label: "Bilan diagnostique maths 5e", url: "https://www.cdn.acadomia.fr/docs/bilan-mathematiques-cinquieme-enseignant.pdf" },
+  { label: "Bilan diagnostique français 5e", url: "https://www.cdn.acadomia.fr/docs/bilan-francais-cinquieme-enseignant.pdf" },
+  { label: "Vidéo : les étapes du 1er cours", url: "https://youtu.be/xWSXJBRJbXQ" },
+];
+
+const COURS_CHECK_APPEL = [
+  "Se présenter (prénom, parcours, préparation du CRPE)",
+  "Fixer la date et l'heure du 1er cours (créneau régulier ensuite)",
+  "Demander les bulletins, derniers contrôles, cahiers et manuels utilisés",
+  "Écouter les attentes de la famille et les difficultés repérées",
+  "Noter : adresse exacte, digicode, étage, parking",
+  "Saisir la date du 1er cours dans l'appli Acadomia (sous 48 h après la fiche)",
+];
+
+const COURS_CHECK_SEANCE1 = [
+  "Faire connaissance : ce que l'élève aime, ce qui lui coûte, comment il travaille",
+  "Passer le bilan diagnostique (ou exercices courts par notion)",
+  "Repérer 2-3 points forts et 2-3 points à travailler",
+  "Fixer avec l'élève et la famille 2-3 objectifs clairs",
+  "Expliquer le cadre : rythme, devoirs, ce qu'on fera à chaque séance",
+  "Remplir la fiche dans l'Espace élèves, puis faire le point avec le référent",
+];
+
+function CoursCard({ title, children }) {
+  return (
+    <div style={{ marginBottom: 16, border: `1px solid ${COLORS.cardBorder}`, borderRadius: 10, background: COLORS.card, padding: "14px 16px" }}>
+      <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 16, color: COLORS.text, margin: "0 0 10px" }}>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+function CoursListe({ items }) {
+  return (
+    <ul style={{ margin: 0, paddingLeft: 20, color: COLORS.text, fontSize: 14, lineHeight: 1.6 }}>
+      {items.map((t) => <li key={t}>{t}</li>)}
+    </ul>
+  );
+}
+
+function CoursParticuliersTab() {
+  const [section, setSection] = useState("eleves");
+  const link = { color: COLORS.text, fontSize: 14 };
+  return (
+    <div>
+      <PillTabs options={COURS_SECTIONS} activeKey={section} onSelect={setSection} accentOf={(s) => s.accent} />
+
+      {section === "eleves" && (
+        <div>
+          <CoursCard title="👩‍🏫 Espace élèves (privé)">
+            <p style={{ color: COLORS.muted, fontSize: 14, lineHeight: 1.6, margin: "0 0 12px" }}>
+              Fiches élèves, séances, objectifs, alertes de premier cours (48 h) et revenus nets. Les données sont
+              visibles par toi seul (connexion Claude) et ne sont jamais stockées sur ce site.
+            </p>
+            <a href={ESPACE_ELEVES_URL} target="_blank" rel="noreferrer"
+              style={{ display: "inline-block", padding: "10px 16px", borderRadius: 10, background: "#2FA39A", color: "#fff", fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
+              Ouvrir l'Espace élèves ↗
+            </a>
+          </CoursCard>
+          <CoursCard title="Tarifs et repères">
+            <CoursListe items={[
+              "Primaire (CP–CM2) : 15,50 € net de l'heure",
+              "Collège (6e–3e) : 16 € net de l'heure",
+              "Trajets non payés : l'Espace élèves calcule le net réel de l'heure, trajets compris",
+              "Date du 1er cours à saisir dans l'appli Acadomia sous 48 h après la fiche",
+            ]} />
+          </CoursCard>
+        </div>
+      )}
+
+      {section === "preparer" && (
+        <div>
+          <CoursCard title="Trames de séance">
+            {COURS_TRAMES.map((t) => (
+              <div key={t.duree} style={{ marginBottom: 12 }}>
+                <p style={{ fontWeight: 600, color: COLORS.text, fontSize: 14, margin: "0 0 4px" }}>Séance de {t.duree}</p>
+                <CoursListe items={t.etapes} />
+              </div>
+            ))}
+          </CoursCard>
+          {COURS_PROGRAMMES.map((n) => (
+            <CollapsibleSection key={n.niveau} title={`Repères de programme : ${n.niveau}`} accent="#D98E04" defaultOpen={false}>
+              <div style={{ padding: "0 16px 14px" }}>
+                {n.blocs.map((b) => (
+                  <div key={b.matiere} style={{ marginBottom: 10 }}>
+                    <p style={{ fontWeight: 600, color: COLORS.text, fontSize: 14, margin: "0 0 4px" }}>{b.matiere}</p>
+                    <CoursListe items={b.points} />
+                  </div>
+                ))}
+              </div>
+            </CollapsibleSection>
+          ))}
+          <p style={{ color: COLORS.muted, fontSize: 13, lineHeight: 1.6 }}>
+            Bonus CRPE : préparer ces notions, c'est aussi réviser la didactique (fractions, proportionnalité,
+            phrase complexe…). Tes fiches : <a href="./crpe/sommaire.html" target="_blank" rel="noreferrer" style={link}>sommaire CRPE ↗</a>
+          </p>
+        </div>
+      )}
+
+      {section === "kit" && (
+        <div>
+          <CoursCard title="Documents Acadomia">
+            <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>
+              {COURS_KIT_LIENS.map((l) => (
+                <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer" style={link}>{l.label} ↗</a></li>
+              ))}
+            </ul>
+          </CoursCard>
+          <CoursCard title="📞 Appel à la famille (le jour de la fiche)">
+            <CoursListe items={COURS_CHECK_APPEL} />
+          </CoursCard>
+          <CoursCard title="🎒 Première séance (conseillé : 2 h)">
+            <CoursListe items={COURS_CHECK_SEANCE1} />
+          </CoursCard>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ApprentissageTab() {
   const [section, setSection] = useState("entrainement");
   return (
     <div>
       <PillTabs options={APPRENTISSAGE_SECTIONS} activeKey={section} onSelect={setSection} accentOf={(s) => s.accent} />
-      <p style={{ margin: "0 0 16px" }}>
-        <a href={ESPACE_ELEVES_URL} target="_blank" rel="noreferrer"
-          style={{ display: "inline-block", padding: "8px 14px", borderRadius: 10, border: `1px solid ${COLORS.border}`, color: COLORS.text, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
-          👩‍🏫 Espace élèves ↗
-        </a>{" "}
-        <span style={{ color: COLORS.muted, fontSize: 12 }}>Appli privée, visible par toi seul (connexion Claude).</span>
-      </p>
       {section === "crpe" && <EnseignementTab />}
       {section === "entrainement" && (
         <QuizFrame
