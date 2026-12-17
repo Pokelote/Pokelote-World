@@ -1585,11 +1585,22 @@ function QuizFrame({ src, title, intro, allow }) {
   );
 }
 
+// Espace élèves (17/12/2026) : suivi des élèves Acadomia. Les données d'enfants ne vont jamais sur ce site
+// public : l'appli est un artefact Claude privé, ce bouton n'en est qu'un lien.
+const ESPACE_ELEVES_URL = "https://claude.ai/artifact/FGY9cpsKqqVwc8m7cg83h1";
+
 function ApprentissageTab() {
   const [section, setSection] = useState("entrainement");
   return (
     <div>
       <PillTabs options={APPRENTISSAGE_SECTIONS} activeKey={section} onSelect={setSection} accentOf={(s) => s.accent} />
+      <p style={{ margin: "0 0 16px" }}>
+        <a href={ESPACE_ELEVES_URL} target="_blank" rel="noreferrer"
+          style={{ display: "inline-block", padding: "8px 14px", borderRadius: 10, border: `1px solid ${COLORS.border}`, color: COLORS.text, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
+          👩‍🏫 Espace élèves ↗
+        </a>{" "}
+        <span style={{ color: COLORS.muted, fontSize: 12 }}>Appli privée, visible par toi seul (connexion Claude).</span>
+      </p>
       {section === "crpe" && <EnseignementTab />}
       {section === "entrainement" && (
         <QuizFrame
