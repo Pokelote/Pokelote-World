@@ -1600,6 +1600,13 @@ const COURS_SECTIONS = [
   { key: "kit", label: "Kit 1er cours", accent: "#C0567A" },
 ];
 
+// Eduscol (17/12/2026, liens donnés par Clément) : ressources officielles par cycle, pour le CRPE et les cours.
+const EDUSCOL_CYCLES = [
+  { cycle: "Cycle 2", niveaux: "CP, CE1, CE2", url: "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2" },
+  { cycle: "Cycle 3", niveaux: "CM1, CM2, 6e", url: "https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3" },
+  { cycle: "Cycle 4", niveaux: "5e, 4e, 3e", url: "https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4" },
+];
+
 const COURS_TRAMES = [
   { duree: "1 h", etapes: ["5 min : accueil, cahier de textes, ce qui s'est passé en classe", "10 min : réactivation (2-3 questions sur la séance précédente)", "25 min : la notion du jour (exemple guidé, puis l'élève explique avec ses mots)", "15 min : entraînement en autonomie, du plus facile au plus dur", "5 min : bilan oral, ce qui est acquis, ce qu'on reprendra (« à préparer »)"] },
   { duree: "1 h 30", etapes: ["10 min : accueil, devoirs à faire pour la semaine", "15 min : réactivation / calcul mental ou dictée flash", "30 min : notion du jour (exemple guidé, reformulation)", "25 min : entraînement + aide aux devoirs", "10 min : bilan et « à préparer » noté dans la fiche"] },
@@ -1698,6 +1705,16 @@ function CoursParticuliersTab() {
 
       {section === "preparer" && (
         <div>
+          <CoursCard title="📚 Ressources officielles Eduscol">
+            <p style={{ color: COLORS.muted, fontSize: 13, lineHeight: 1.6, margin: "0 0 8px" }}>
+              Programmes, attendus de fin d'année, repères de progression et ressources d'accompagnement : choisis le cycle de l'élève.
+            </p>
+            <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>
+              {EDUSCOL_CYCLES.map((c) => (
+                <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer" style={link}>{c.cycle} ↗</a> <span style={{ color: COLORS.muted, fontSize: 13 }}>({c.niveaux})</span></li>
+              ))}
+            </ul>
+          </CoursCard>
           <CoursCard title="Trames de séance">
             {COURS_TRAMES.map((t) => (
               <div key={t.duree} style={{ marginBottom: 12 }}>
@@ -8928,6 +8945,15 @@ function CrpeFichiersContent() {
         <a href="./crpe/polycopies-a-imprimer.pdf" target="_blank" rel="noreferrer" style={{ color: ENSEIGNEMENT_ACCENT }}>
           🖨️ Polycopiés à imprimer
         </a>
+      </p>
+      <p style={{ fontSize: 14, marginTop: -12, marginBottom: 24 }}>
+        <span style={{ color: COLORS.muted }}>Eduscol (programmes et ressources officielles) : </span>
+        {EDUSCOL_CYCLES.map((c, i) => (
+          <span key={c.url}>
+            {i > 0 && <span style={{ color: COLORS.muted }}> · </span>}
+            <a href={c.url} target="_blank" rel="noreferrer" style={{ color: ENSEIGNEMENT_ACCENT }}>{c.cycle} ↗</a>
+          </span>
+        ))}
       </p>
 
       {CRPE_FICHIERS.length === 0 && (
