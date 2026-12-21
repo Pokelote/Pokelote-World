@@ -364,7 +364,8 @@ const HOME_LEAVE_MS = 420;
 
 // Raccourcis sous une carte de l'accueil (15/12/2026, demande explicite : « dès la première page, sous
 // l'espace personnel de Clément, je peux déjà cliquer sur Apprentissage »).
-const HOME_SHORTCUTS = { clement: [{ tab: "apprentissage", label: "📚 Apprentissage" }, { tab: "cours", label: "👩‍🏫 Cours particuliers" }] };
+// L'apprentissage (CRPE) et les cours particuliers vivent désormais dans « Mon Espace Pédagogique » (privé, hors de ce site public).
+const HOME_SHORTCUTS = { clement: [{ href: "https://claude.ai/artifact/QPRUKWjiTtuTEfxLQsuW9z", label: "🎓 Mon Espace Pédagogique" }] };
 
 function HomeScreen({ onSelect }) {
   // Espace choisi pendant l'animation de sortie : on laisse l'accueil glisser avant de changer d'écran.
@@ -449,9 +450,9 @@ function HomeScreen({ onSelect }) {
           </button>
           {(HOME_SHORTCUTS[space.key] || []).map((sc) => (
             <button
-              key={sc.tab}
+              key={sc.tab || sc.href}
               className="home-shortcut"
-              onClick={() => handleSelect(space.key, sc.tab)}
+              onClick={() => (sc.href ? window.open(sc.href, "_blank", "noopener,noreferrer") : handleSelect(space.key, sc.tab))}
               style={{
                 cursor: "pointer", fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: COLORS.text,
                 background: "rgba(20, 31, 51, 0.55)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
@@ -481,8 +482,6 @@ function HomeScreen({ onSelect }) {
 //  - nouvel onglet Streaming.
 const CLEMENT_TABS = [
   { key: "accueil", label: "Agenda", accent: COLORS.gold },
-  { key: "apprentissage", label: "Apprentissage", accent: "#A088BB" },
-  { key: "cours", label: "Cours particuliers", accent: "#2FA39A" },
   { key: "musculation", label: "Musculation", accent: "#E63B2E" },
   { key: "streaming", label: "Streaming", accent: "#9146FF" },
 ];
