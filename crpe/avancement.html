@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suivi d'avancement CRPE</title>
+<!-- Suivi d'avancement (21/12/2026) : tableau de bord en LECTURE SEULE de tout ce qui est déjà enregistré
+     par le site (entraînement, boîtes, diagnostics, fiches, parcours, Acadomia). Aucune écriture : il ne peut
+     rien modifier ni écraser. Aucune donnée d'élève ici : les élèves restent dans l'espace privé. -->
+<style>
+:root{--bg:#0D1420;--card:#141F33;--ink:#F4F5F7;--mute:#98A2B3;--line:#2B3C57;--acc:#7C99B8;--acc2:#2E86DE;--ok:#2E9E5B;--ko:#D64545;--warn:#F0C14B;--or:#E8963A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px 16px 70px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{color:var(--mute);font-size:13px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.bar .l{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis}
+.bar .t{flex:1;height:10px;background:#0f1828;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px}
+.bar .v{flex:0 0 74px;text-align:right}
+a.btn{display:inline-block;background:var(--acc2);color:#fff;border-radius:10px;padding:10px 16px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+a.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font-size:11px}
+.ok{color:var(--ok)}.ko{color:var(--ko)}.warn{color:var(--warn)}
+.note{border-left:3px solid var(--acc2);padding:8px 12px;background:#0f1828;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>📈 Suivi d'avancement</h1>
+  <p class="mute" id="maj">Chargement des données…</p>
+  <div id="app"></div>
+</main>
+<script>
+const SUPABASE_URL = "https://tgaivklxkpiqrqwvlzso.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Y4DMRmC5QKXAho9fZ_FyKw_8JR4lFg_";
+const H = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dk = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
+const plusJours = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return dk(d); };
+const AUJ = dk(new Date());
+let enLigne = true;
+
+// Lecture seule : Supabase d'abord, copie locale du navigateur en secours. On n'écrit JAMAIS.
+async function lire(cle, defaut) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/app_state?key=eq.${encodeURIComponent(cle)}&select=value`, { headers: H, cache: "no-store" });
+    if (!r.ok) throw new Error("http " + r.status);
+    const rows = await r.json();
+    if (rows.length) return JSON.parse(rows[0].value);
+    return defaut;
+  } catch (e) {
+    enLigne = false;
+    try { const l = localStorage.getItem("portail:" + cle); if (l) return JSON.parse(l); } catch (x) {}
+    return defaut;
+  }
+}
+const pc = (p) => (p === null || p === undefined || isNaN(p) ? "—" : Math.round(p * 100) + " %");
+const coul = (p) => (p === null || isNaN(p) ? "var(--mute)" : p >= 0.8 ? "var(--ok)" : p >= 0.6 ? "var(--or)" : "var(--ko)");
+const barre = (label, p, droite, sous) => `<div class="bar"><span class="l">${esc(label)}${sous ? `<br><small class="mute">${esc(sous)}</small>` : ""}</span><span class="t"><i style="width:${Math.max(0, Math.min(100, (p || 0) * 100))}%;background:${coul(p)}"></i></span><span class="v"><b style="color:${coul(p)}">${droite !== undefined ? droite : pc(p)}</b></span></div>`;
+
+function colonnes(items, unite) {
+  if (!items.length) return `<p class="mute">Pas encore de données.</p>`;
+  const W = 640, Hh = 170, L = 34, B = 24, T = 12, mx = Math.max(1, ...items.map((i) => i.v)), bw = (W - L - 8) / items.length;
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Histogramme">${[0, .5, 1].map((f) => { const y = T + (Hh - T - B) * (1 - f); return `<line x1="${L}" x2="${W - 8}" y1="${y}" y2="${y}" stroke="#2B3C57"/><text x="${L - 5}" y="${y + 4}" text-anchor="end">${Math.round(mx * f)}${unite || ""}</text>`; }).join("")}
+  ${items.map((it, i) => { const h = (Hh - T - B) * it.v / mx; return `<rect x="${L + i * bw + bw * .2}" y="${Hh - B - h}" width="${bw * .6}" height="${h}" rx="3" fill="#2E86DE"><title>${esc(it.l)} : ${it.v}${unite || ""}</title></rect><text x="${L + i * bw + bw / 2}" y="${Hh - 8}" text-anchor="middle">${esc(it.l)}</text>`; }).join("")}</svg>`;
+}
+const COULS = ["#2E86DE", "#2E9E5B", "#E8963A", "#D64545", "#a78bfa", "#6aa6a0"];
+function courbes(series, semaines) {
+  const noms = Object.keys(series).filter((n) => series[n].some((v) => v !== null));
+  if (!noms.length || semaines.length < 2) return `<p class="mute">Il faut au moins deux semaines de bilan pour tracer une évolution. Elles s'enregistrent chaque fois que tu ouvres « 📊 Bilan » dans l'entraînement.</p>`;
+  const W = 640, Hh = 190, L = 34, B = 24, T = 12, n = semaines.length;
+  const X = (i) => L + i * (W - L - 12) / (n - 1), Y = (v) => T + (Hh - T - B) * (1 - v / 100);
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Évolution par épreuve">${[0, 50, 100].map((v) => `<line x1="${L}" x2="${W - 12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2B3C57"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${v} %</text>`).join("")}
+  ${noms.map((nom, k) => { const pts = series[nom].map((v, i) => (v === null ? null : [X(i), Y(v)])); let d = "", pen = false; pts.forEach((p) => { if (!p) { pen = false; return; } d += (pen ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); pen = true; }); return `<path d="${d}" fill="none" stroke="${COULS[k % 6]}" stroke-width="2.5"/>${pts.map((p, i) => p ? `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${COULS[k % 6]}"><title>${esc(nom)} · ${esc(semaines[i])} : ${series[nom][i]} %</title></circle>` : "").join("")}`; }).join("")}
+  ${semaines.map((s, i) => (n <= 8 || i % 2 === 0) ? `<text x="${X(i)}" y="${Hh - 8}" text-anchor="middle">${esc(s.slice(-3))}</text>` : "").join("")}</svg>
+  <div class="mute" style="margin-top:6px">${noms.map((nom, k) => `<span style="color:${COULS[k % 6]}">●</span> ${esc(nom)}`).join(" &nbsp; ")}</div>`;
+}
+
+(async function () {
+  const [ETAT, DIAG, LOG, ACA, fichiers, parcours, historique, themes] = await Promise.all([
+    lire("crpe-boites", {}), lire("crpe-diagnostic", { passages: [] }), lire("crpe-entrainement", { log: [] }), lire("acadomia-suivi", {}),
+    lire("crpe-fichiers-statut", {}), lire("crpe-parcours-statut", {}), lire("crpe-bilan-historique", {}),
+    fetch("./diagnostic/banque.json?v=2").then((r) => r.json()).then((b) => b.themes).catch(() => ({})),
+  ]);
+  const etat = ETAT || {}, log = ((LOG || {}).log || []).filter((l) => l && l.d), passages = (DIAG || {}).passages || [], A = ACA || {};
+  const label = (t) => (themes[t] && themes[t].label) || t || "(sans thème)";
+  const repondus = log.filter((l) => l.juste !== null && l.juste !== undefined);
+  const jours = new Set([...log.map((l) => l.d.slice(0, 10)), ...(A.seances || []).map((s) => s.date.slice(0, 10)), ...(A.intensif || []).map((s) => s.date.slice(0, 10)), ...(A.prof || []).map((s) => s.date.slice(0, 10))]);
+  const actifs14 = [...Array(14)].filter((_, i) => jours.has(plusJours(-i))).length;
+  // série en cours (jours consécutifs avec activité, en comptant aujourd'hui seulement s'il y en a)
+  let serie = 0; for (let i = jours.has(AUJ) ? 0 : 1; jours.has(plusJours(-i)); i++) serie++;
+  const cartes = Object.values(etat), dues = cartes.filter((c) => c.next && c.next <= AUJ).length, sues = cartes.filter((c) => c.next > AUJ && (c.ok || 0) > 0).length;
+  const fich = Object.values(fichiers || {}), parc = Object.values(parcours || {});
+  const taux = repondus.length ? repondus.filter((l) => +l.juste >= 0.5).length / repondus.length : null;
+  // semaines (lundi) : réponses par semaine, 10 dernières
+  const lundi = (s) => { const d = new Date(s.slice(0, 10) + "T12:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dk(d); };
+  const parSem = {}; log.forEach((l) => { const w = lundi(l.d); parSem[w] = (parSem[w] || 0) + 1; });
+  const sems = Object.keys(parSem).sort().slice(-10).map((w) => ({ l: w.slice(8) + "/" + w.slice(5, 7), v: parSem[w] }));
+  // réussite par matière et par thème
+  const mat = {}, th = {};
+  repondus.forEach((l) => { const m = l.matiere || "autre"; (mat[m] = mat[m] || { n: 0, ok: 0 }).n++; mat[m].ok += +l.juste >= 0.5 ? 1 : 0; const t = l.theme || ""; (th[t] = th[t] || { n: 0, ok: 0 }).n++; th[t].ok += +l.juste >= 0.5 ? 1 : 0; });
+  const NOMS = { maths: "Maths", francais: "Français", hgemc: "Histoire-géo-EMC", didac: "Didactique", autre: "Autre" };
+  const themesTries = Object.entries(th).filter(([, v]) => v.n >= 4).map(([k, v]) => ({ k, n: v.n, p: v.ok / v.n })).sort((a, b) => a.p - b.p);
+  // évolution des bilans hebdomadaires
+  const H0 = historique || {}, semaines = Object.keys(H0).sort().slice(-12);
+  const noms = [...new Set(semaines.flatMap((s) => Object.keys(H0[s]).filter((k) => k !== "date" && k !== "reponses")))];
+  const series = {}; noms.forEach((nom) => { series[nom] = semaines.map((s) => (typeof H0[s][nom] === "number" ? H0[s][nom] : null)); });
+  const dern = passages.slice(-5).reverse();
+  document.getElementById("maj").innerHTML = enLigne ? "Données lues en direct sur ta synchronisation. Cette page ne modifie rien." : `<span class="warn">Hors connexion : affichage de la copie enregistrée sur cet appareil.</span>`;
+  document.getElementById("app").innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><b>${repondus.length}</b><span>réponses enregistrées</span></div>
+      <div class="kpi"><b style="color:${coul(taux)}">${pc(taux)}</b><span>de réussite globale</span></div>
+      <div class="kpi"><b>${actifs14}<small style="font-size:15px"> / 14</small></b><span>jours actifs (14 derniers jours)</span></div>
+      <div class="kpi"><b>${serie}</b><span>jour${serie > 1 ? "s" : ""} d'affilée</span></div>
+      <div class="kpi"><b>${dues}</b><span>carte${dues > 1 ? "s" : ""} à revoir aujourd'hui</span></div>
+      <div class="kpi"><b>${sues}</b><span>cartes mises de côté</span></div>
+      <div class="kpi"><b>${fich.filter((v) => v === "termine").length}</b><span>fiches recopiées (${fich.filter((v) => v === "en-cours").length} en cours)</span></div>
+      <div class="kpi"><b>${parc.filter((v) => v === "fait").length}</b><span>étapes du parcours faites</span></div>
+    </div>
+    <div class="card"><h2>📅 Activité par semaine</h2>${colonnes(sems, "")}<p class="mute" style="margin:6px 0 0">Nombre de réponses (QCM, cartes, quiz), 10 dernières semaines.</p></div>
+    <div class="card"><h2>📈 Évolution par épreuve</h2>${courbes(series, semaines)}</div>
+    <div class="card"><h2>🎯 Réussite par matière</h2>${Object.entries(mat).sort((a, b) => b[1].n - a[1].n).map(([m, v]) => barre(NOMS[m] || m, v.ok / v.n, pc(v.ok / v.n), v.n + " réponse" + (v.n > 1 ? "s" : ""))).join("") || `<p class="mute">Pas encore de réponses.</p>`}</div>
+    <div class="card"><h2>🧭 Thèmes à reprendre en priorité</h2>${themesTries.slice(0, 6).map((t) => barre(label(t.k), t.p, pc(t.p), t.n + " réponses")).join("") || `<p class="mute">Il faut au moins 4 réponses par thème pour établir un classement.</p>`}</div>
+    <div class="card"><h2>💪 Thèmes les plus solides</h2>${themesTries.slice(-5).reverse().filter((t) => t.p >= 0.7).map((t) => barre(label(t.k), t.p, pc(t.p), t.n + " réponses")).join("") || `<p class="mute">Aucun thème au-dessus de 70 % pour l'instant.</p>`}</div>
+    <div class="card"><h2>🧪 Derniers diagnostics</h2>${dern.map((p) => `<div class="bar"><span class="l">${esc(String(p.date || "").slice(0, 10))}${p.ignore ? " (ignoré)" : ""}</span><span class="v" style="flex:1;text-align:right">${esc(p.titre || p.nom || p.type || "Diagnostic")}${typeof p.score === "number" ? " · " + Math.round(p.score * (p.score <= 1 ? 100 : 1)) + (p.score <= 1 ? " %" : "") : ""}</span></div>`).join("") || `<p class="mute">Aucun diagnostic passé.</p>`}<p class="mute" style="margin:6px 0 0">${passages.length} au total.</p></div>
+    <div class="card"><h2>🎓 Préparation Acadomia (entretien)</h2><div class="bar"><span class="l">Séances de questions</span><span class="v" style="flex:1;text-align:right"><b>${(A.seances || []).length}</b></span></div><div class="bar"><span class="l">Révisions intensives</span><span class="v" style="flex:1;text-align:right"><b>${(A.intensif || []).length}</b></span></div><div class="bar"><span class="l">Séances « mode prof »</span><span class="v" style="flex:1;text-align:right"><b>${(A.prof || []).length}</b></span></div></div>
+    <div class="note">Pour le détail complet (forces, faiblesses, conseils de la semaine) : <a class="btn sec" href="../entrainement/index.html?vue=progres" target="_top">📊 Ouvrir le bilan concours</a><a class="btn sec" href="./diagnostic/index.html" target="_top">🧪 Passer un diagnostic</a></div>`;
+})();
+</script>
+</body>
+</html>

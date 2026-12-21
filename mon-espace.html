@@ -5901,12 +5901,14 @@ function EnseignementTab() {
       <PillTabs options={ENSEIGNEMENT_SECTIONS} activeKey={section} onSelect={setSection} accentOf={() => ENSEIGNEMENT_ACCENT} />
       {section === "suivi" && (
         <div>
-          <div style={{ background: COLORS.card, borderRadius: 10, padding: "14px 16px", borderLeft: `3px solid ${ENSEIGNEMENT_ACCENT}`, marginBottom: 28 }}>
-            <div style={{ fontSize: 15, fontWeight: 600, color: COLORS.text, marginBottom: 4 }}>Suivi & planning : à reconstruire</div>
-            <p style={{ fontSize: 13, color: COLORS.muted, lineHeight: 1.6, margin: 0 }}>
-              Remis à zéro le 15/12/2026, à retravailler après l'entretien Acadomia. En attendant, le programme du jour arrive chaque matin
-              dans l'agenda (créneaux « 📖 CRPE ») et tes résultats sont dans « Diagnostic · où j'en suis ».
-            </p>
+          {/* Suivi d'avancement (21/12/2026) : remplace le bloc « à reconstruire ». Tableau de bord en lecture
+              seule de la progression déjà enregistrée (entraînement, boîtes, diagnostics, fiches, parcours, Acadomia). */}
+          <div style={{ marginBottom: 28 }}>
+            <QuizFrame
+              src="./crpe/avancement.html?v=20261221"
+              title="Suivi d'avancement CRPE"
+              intro="Où tu en es : activité, réussite par matière, thèmes à reprendre, évolution par épreuve. Les données viennent de ce que tu fais déjà dans l'entraînement, les boîtes et les diagnostics."
+            />
           </div>
           <InscriptionPratiquesContent />
         </div>
