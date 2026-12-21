@@ -1590,7 +1590,7 @@ function QuizFrame({ src, title, intro, allow }) {
 
 // Espace élèves (17/12/2026) : suivi des élèves Acadomia. Les données d'enfants ne vont jamais sur ce site
 // public : l'appli est un artefact Claude privé, l'onglet Cours particuliers n'en a qu'un lien.
-const ESPACE_ELEVES_URL = "https://claude.ai/artifact/FGY9cpsKqqVwc8m7cg83h1";
+const ESPACE_ELEVES_URL = "https://claude.ai/artifact/QPRUKWjiTtuTEfxLQsuW9z";
 
 // Cours particuliers (17/12/2026, demande explicite) : onglet séparé de l'Apprentissage (CRPE).
 // Règle : rien de nominatif ici (site public). Les fiches élèves vivent dans l'appli privée.
@@ -1682,14 +1682,14 @@ function CoursParticuliersTab() {
 
       {section === "eleves" && (
         <div>
-          <CoursCard title="👩‍🏫 Espace élèves (privé)">
+          <CoursCard title="👩‍🏫 Mon Espace Pédagogique (privé)">
             <p style={{ color: COLORS.muted, fontSize: 14, lineHeight: 1.6, margin: "0 0 12px" }}>
-              Fiches élèves, séances, objectifs, alertes de premier cours (48 h) et revenus nets. Les données sont
+              Élèves, séances, agenda, préparations de cours et révisions CRPE (notions, cartes, QCM, ressources). Les données sont
               visibles par toi seul (connexion Claude) et ne sont jamais stockées sur ce site.
             </p>
             <a href={ESPACE_ELEVES_URL} target="_blank" rel="noreferrer"
               style={{ display: "inline-block", padding: "10px 16px", borderRadius: 10, background: "#2FA39A", color: "#fff", fontWeight: 600, fontSize: 14, textDecoration: "none" }}>
-              Ouvrir l'Espace élèves ↗
+              Ouvrir Mon Espace Pédagogique ↗
             </a>
           </CoursCard>
           <CoursCard title="Tarifs et repères">
